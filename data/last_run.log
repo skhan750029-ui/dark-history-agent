@@ -1,1 +1,111 @@
-[01:41:12] Today's documentary already uploaded - this backup run has nothing to do
+[22:09:03] Shorts-only day - documentaries are made on Monday, Wednesday, Friday
+[22:09:04] Music: track.mp3 ['Music: "Echoes of Time v2" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[22:09:11] Facts source: Wikipedia 'Mount Erebus disaster' (33689 chars)
+[22:09:11] Short 1 (on_this_day): Mount Erebus disaster (Wikipedia 'Mount Erebus disaster')
+[22:09:11] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[22:09:13] AI writer ok: groq openai/gpt-oss-120b
+[22:09:19] Fact fix line 0: Incorrect verb; the flight crashed rather than vanished.
+[22:09:19] Fact fix line 2: Mischaracterizes crew experience; they were not "never before over Antarctica".
+[22:09:19] Fact check: 2 line(s) corrected (118 -> 117 words)
+[22:09:32] Short too long (54.8s) - writing it again
+[22:09:32] Waiting 42s for openai/gpt-oss-120b token budget
+[22:10:23] Fact fix line 0: Incorrect description of crash as vanishing
+[22:10:23] Fact fix line 2: Statement that crew had never flown to Antarctica is inaccurate
+[22:10:23] Fact check: 2 line(s) corrected (117 -> 117 words)
+[22:10:27] Title not backed by the facts: 'What Sent a Plane Into a Frozen Volcano' (no proof in the article)
+[22:10:30] Waiting 51s for openai/gpt-oss-120b token budget
+[22:11:22] Title not backed by the facts: 'What Sent a Plane Into a Frozen Volcano' (no proof in the article)
+[22:11:26] Title backed by the facts after rewriting: 'What Sent a Plane Into a Frozen Volcano'
+[22:11:35] Short (on_this_day) failed: Short too long (52.0s)
+[22:11:36] Facts source: Wikipedia 'Tacoma Narrows Bridge (1940)' (30569 chars)
+[22:11:36] Short 1 (one_night): Night of the Tacoma Narrows Collapse (Wikipedia 'Tacoma Narrows Bridge (1940)')
+[22:11:39] Waiting 28s for openai/gpt-oss-120b token budget
+[22:12:13] Waiting 20s for openai/gpt-oss-120b token budget
+[22:12:35] Fact check: 0 line(s) corrected (98 -> 98 words)
+[22:12:49] Commons film skip File:Tacoma Narrows Bridge destruction.ogv: could not convert string to float: 'N/A'
+[22:12:51] Scene 0 archive failed: HTTP Error 429: Your bot is making too many requests. Please reduce your request rate or contact bot-traffic@wikimedia.org (f263c81)
+[22:12:51] Visuals 1/8
+[22:12:55] Commons film skip File:Opening Ceremony featuring Wikimedian of the Year – Wikimania 2025 in Nairobi, Kenya.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:12:55] Commons film skip File:Saber Guardian 25- Opening Ceremony (966010).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:12:55] Commons film skip File:Opening nieuwe brug.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:12:55] Commons film skip File:Christine Pullar Bridge name unveiling.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:12:55] Commons film skip File:HEROPENING VAN DE KATERVEERBRUG-PGM4011953.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:12:56] Commons film skip File:Heropening van de Katerveerbrug-519175.ogv: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:12:56] Commons film skip File:【遠洋練習航海】令和４年度遠洋練習航海.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:12:58] Commons film skip File:PTERA - Modular Aircraft Flight Test (AFRC16-11090-PTERA Final).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:12:58] Commons film skip File:Fly Above Alaskan Glaciers in 360 Y2eysSmn9VU.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:13:01] Commons film skip File:Crew continue to remove debris and wreckage in wake of Francis Scott Key Bridge collapse (241004-G-SF967-1002).webm: could not convert string to float: 'N/A'
+[22:13:01] Commons film skip File:Crew continue to remove debris and wreckage in wake of Francis Scott Key Bridge collpapse (241004-G-SF967-1001).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:13:01] Commons film skip File:NTSB B-Roll - Aerial Imagery of Francis Scott Key Bridge and Cargo Ship Dali.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:13:01] Commons film skip File:CCTV footage of the Crimean Bridge explosion on October 8, 2022.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:13:01] Commons film skip File:Various agencies assist in operations assessing damage at the Francis Scott Key Bridge (240327-A-SE916-1046).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:13:01] Commons film skip File:President Biden Delivers Remarks on the Francis Scott Key Bridge and Reopening the Port of Baltimore.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:13:01] Commons film skip File:Various agencies assist in operations assessing damage at the Francis Scott Key Bridge (240327-A-SE916-2426).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:13:02] Commons film skip File:Unified Command continues Key Bridge debris removal (240330-A-PA223-1001).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:13:04] Scene 4 archive failed: HTTP Error 429: Your bot is making too many requests. Please reduce your request rate or contact bot-traffic@wikimedia.org (f263c81)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+[22:13:14] Visuals for 8/8 scenes - historical film 0, stock video 4, archive photos 1, other pictures 3 (AI-made 0)
+[22:13:14] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[22:14:14] Short ready: short0.mp4 (41.8s, 8 lines, 'What Drove Galloping Gertie to Collapse?')
+[22:14:15] Facts source: Wikipedia 'Chernobyl disaster' (69617 chars)
+[22:14:15] Short 2 (strange_accident): The Anguish of the Chernobyl Reactor (Wikipedia 'Chernobyl disaster')
+[22:14:22] Waiting 31s for openai/gpt-oss-120b token budget
+[22:14:55] Fact fix line 0: Incorrect time of the test (midnight vs afternoon)
+[22:14:55] Fact fix line 1: Unsubstantiated claim about xenon‑135 poisoning
+[22:14:55] Fact fix line 6: Incorrect reference to a midnight test
+[22:14:55] Fact check: 3 line(s) corrected (92 -> 94 words)
+[22:14:59] Title not backed by the facts: 'What Ignited the Chernobyl Inferno?' (Implies a specific cause for the fire not stated in facts)
+[22:15:02] Title backed by the facts after rewriting: 'What Triggered the Chernobyl Core Fire?'
+[22:15:13] Visuals 1/7
+[22:15:34] Visuals for 7/7 scenes - historical film 2, stock video 3, archive photos 2, other pictures 0 (AI-made 0)
+[22:15:34] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[22:16:41] Short ready: short1.mp4 (44.3s, 7 lines, 'What Triggered the Chernobyl Core Fire?')
+[22:16:43] Facts source: Wikipedia '1906 San Francisco earthquake' (36359 chars)
+[22:16:43] Short 3 (hidden_truth): San Francisco Earthquake 1906 (Wikipedia '1906 San Francisco earthquake')
+[22:16:52] Waiting 31s for openai/gpt-oss-120b token budget
+[22:17:24] Fact fix line 1: Duration of main shock (forty‑two seconds) not supported by sources.
+[22:17:24] Fact fix line 3: Timing ('Within hours') not supported; fires spread over several days.
+[22:17:24] Fact check: 2 line(s) corrected (93 -> 93 words)
+[22:17:28] Title not backed by the facts: 'When the City Burned From Within' (no proof in the article)
+[22:17:31] Title not backed by the facts: 'When the City Burned From Within' (no proof in the article)
+[22:17:34] Waiting 38s for openai/gpt-oss-120b token budget
+[22:18:13] Title not backed by the facts: 'When the City Burned From Within' (no proof in the article)
+[22:18:13] Short (hidden_truth) failed: title could not be backed by the facts - not uploading: 'When the City Burned From Within'
+[22:18:17] Facts source: Wikipedia 'RMS Carpathia' (20227 chars)
+[22:18:17] Short 3 (vanished): The Sinking of the RMS Carpathia (Wikipedia 'RMS Carpathia')
+[22:18:23] Short script (The Sinking of the RMS Carpathia): main claim not found in the facts - writing again
+[22:18:26] Waiting 32s for openai/gpt-oss-120b token budget
+[22:19:03] Waiting 22s for openai/gpt-oss-120b token budget
+[22:19:26] Fact fix line 4: Incorrect time and side of impact
+[22:19:26] Fact fix line 7: Unsupported depth claim
+[22:19:26] Fact check: 2 line(s) corrected (92 -> 95 words)
+[22:19:40] Visuals 1/8
+[22:19:57] Commons film skip File:Ryou-Un Maru sinking off Alaska 2012.ogv: could not convert string to float: 'N/A'
+[22:19:57] Commons film skip File:The Coast Guard rescues four people aboard a sinking vessel in response to Hurricane Harvey (2017).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:19:57] Commons film skip File:Pd nr 095a-web (1).mpg: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:19:57] Commons film skip File:Tugboat Ocean Wind Becomes an Artificial Reef.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:19:57] Commons film skip File:M-T Kylo Sinking in the Gulf of Oman (1021961).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:19:57] Commons film skip File:Tasnim News Agency - Commodore Khanzadi speaking about sinking of IRIS Damavand (1).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:19:57] Commons film skip File:The Sinking of the Lusitania (1918).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:01] Commons film skip File:Marine Mammal Center sea lion rescue, Fort Bragg, California - October 2022 - Sarah Stierch 12.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:01] Commons film skip File:Marine Mammal Center sea lion rescue, Fort Bragg, California - October 2022 - Sarah Stierch 21.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:01] Commons film skip File:Marine Mammal Center sea lion rescue, Fort Bragg, California - October 2022 - Sarah Stierch 07.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:01] Commons film skip File:Marine Mammal Center sea lion rescue, Fort Bragg, California - October 2022 - Sarah Stierch 09.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:01] Commons film skip File:Marine Mammal Center sea lion rescue, Fort Bragg, California - October 2022 - Sarah Stierch 14.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:02] Commons film skip File:Marine Mammal Center sea lion rescue, Fort Bragg, California - October 2022 - Sarah Stierch 29.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:02] Commons film skip File:Marine Mammal Center sea lion rescue, Fort Bragg, California - October 2022 - Sarah Stierch 17.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:02] Commons film skip File:Marine Mammal Center sea lion rescue, Fort Bragg, California - October 2022 - Sarah Stierch 13.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:04] Commons film skip File:Underwater footage of a school of luderick at Tuncurry Rock Pool, New South Wales.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:04] Commons film skip File:MSC (PTL) - Astronaut Armstrong Underwater EVA Training 1-6G.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:04] Commons film skip File:WiMiUS Action Camera 4K Video 16MP 40M Underwater Cameras Sports.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:04] Commons film skip File:SJCAM 4000 unboxing, review and sample footage.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:04] Commons film skip File:Podmorje P0050.ogv: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:04] Commons film skip File:Greben kod Mostine 0258.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[22:20:04] Visuals for 8/8 scenes - historical film 1, stock video 4, archive photos 3, other pictures 0 (AI-made 0)
+[22:20:04] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[22:21:09] Short ready: short2.mp4 (44.5s, 8 lines, 'What Sank the Hero of Titanic?')
+[22:21:11] Shorts ready: 3
+[22:21:12] Uploaded https://youtu.be/axYEqOaTr-o (private, publishes 2026-11-29T02:21:11Z)
+[22:21:14] Uploaded https://youtu.be/2qaPlsab0jI (private, publishes 2026-11-29T07:21:11Z)
+[22:21:15] Uploaded https://youtu.be/iU0zOUcVheI (private, publishes 2026-11-29T12:21:11Z)
