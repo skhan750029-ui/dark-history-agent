@@ -593,20 +593,29 @@ Return ONLY JSON: {{"thumbnail_text": "..."}}""", keys=("thumbnail_text",), max_
     return " ".join(kept + ([year.group(0)] if year else ["THE", "TRUTH"]))[:40] or "THE TRUTH"
 
 
-def used_topics():
-    """Old topics (topics_done.txt, from before the 6-month rule) + every topic of the last 6 months -
-    documentaries AND Shorts, so a topic never appears in both within 6 months."""
-    f = DATA / "topics_done.txt"
-    old = [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.exists() else []
-    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=REPEAT_DAYS)
-    recent = []
-    for r in topic_log() + shorts_log():
+# a topic told in a Short can become a documentary 30 days later (and the other way round)
+CROSS_GAP_DAYS = int(os.getenv("CROSS_GAP_DAYS") or 30)
+
+
+def logged_topics(rows, days):
+    """Topic names + Wikipedia titles of log rows from the last `days` days."""
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
+    out = []
+    for r in rows:
         try:
             if dt.datetime.fromisoformat(r["date"]) >= since:
-                recent += [r.get("topic", ""), r.get("wikipedia", "")]
-        except (KeyError, ValueError):
+                out += [r.get("topic", ""), r.get("wikipedia", "")]
+        except (KeyError, ValueError, TypeError):
             continue
-    return old + [t for t in recent if t]
+    return [t for t in out if t]
+
+
+def used_topics():
+    """Topics a DOCUMENTARY may not take: old topics (topics_done.txt, from before the 6-month rule), every
+    documentary of the last 6 months, and every Short of the last 30 days."""
+    f = DATA / "topics_done.txt"
+    old = [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.exists() else []
+    return old + logged_topics(topic_log(), REPEAT_DAYS) + logged_topics(shorts_log(), CROSS_GAP_DAYS)
 
 
 def pick_mode(extra_kinds=()):
@@ -2710,15 +2719,10 @@ def shorts_log():
 
 
 def short_used_topics(extra=()):
-    """Topics of every documentary and Short of the last 6 months (+ extra): (normalised set, names)."""
-    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=REPEAT_DAYS)
-    names = [t for t in list(used_topics()) + list(extra) if t]
-    for r in shorts_log():
-        try:
-            if dt.datetime.fromisoformat(r["date"]) >= since:
-                names += [t for t in (r.get("topic", ""), r.get("wikipedia", "")) if t]
-        except (KeyError, ValueError):
-            continue
+    """Topics a SHORT may not take (+ extra, e.g. today's documentary and the promised next one): every
+    Short of the last 6 months and every documentary of the last 30 days. -> (normalised set, names)"""
+    names = (logged_topics(shorts_log(), REPEAT_DAYS) + logged_topics(topic_log(), CROSS_GAP_DAYS)
+             + [t for t in extra if t])
     return {norm_topic(t) for t in names}, names
 
 
@@ -2790,7 +2794,8 @@ Style: {SHORT_STYLES[style]}.
 List 10 REAL, well-documented events of this kind, each with its own English Wikipedia article. Mix famous
 and little-known ones, all before the year 2000. Never: living wars or conflicts, politics, race, religion,
 terrorism, shootings, genocide or massacres.
-Never any of these (already used or kept for our long documentaries): {'; '.join(avoid_names[-200:]) or 'none'}
+Famous stories people search for are welcome. Never any of these (already used recently):
+{'; '.join(avoid_names[-200:]) or 'none'}
 Return ONLY JSON: {{"topics": [{{"name": "short name, 2-5 words", "wikipedia": "exact English Wikipedia article title"}}]}}""",
                        keys=("topics",), max_tokens=1500)
     except Exception as e:
@@ -2808,18 +2813,17 @@ def pick_short_topic(style, used, names):
     (for On This Day: an article about the dark EVENT itself, not about an organisation, place or thing)."""
     otd = style == "on_this_day"
     sensitive = otd_sensitive if otd else SENSITIVE.search
-    reserved = reserved_long_topics()  # famous topics stay for the documentaries
-    for c in short_candidates(style, names + reserved):
+    for c in short_candidates(style, names):
         if {norm_topic(c["name"]), norm_topic(c["wikipedia"])} & used:
             continue
-        if is_used(c["name"], reserved) or is_used(c["wikipedia"], reserved):
-            log(f"Short topic '{c['name']}' kept for a documentary - skipped")
+        # also catches near-names ('Titanic Sinks' / 'Sinking of the Titanic')
+        if is_used(c["name"], names) or is_used(c["wikipedia"], names):
             continue
         if sensitive(f"{c['name']} {c['wikipedia']} {c.get('why', '')}"):
             continue
         full = wiki_extract(c["wikipedia"], chars=60000)
         wt = LAST_WIKI["title"]
-        if len(full) < 1200 or norm_topic(wt) in used or sensitive(wt) or is_used(wt, reserved):
+        if len(full) < 1200 or norm_topic(wt) in used or sensitive(wt) or is_used(wt, names):
             continue
         if otd and not (DARK_EVENT.search(full[:600]) and not LEAD_THING.search(full[:300])):
             log(f"On this day: '{wt}' is not an article about a dark event - skipped")
@@ -2993,8 +2997,6 @@ def make_daily_shorts(story, work, offline):
     nxt = story.get("next") or {}
     used, names = short_used_topics([story.get("topic", ""), story.get("wikipedia", ""),
                                      nxt.get("name") or "", nxt.get("wikipedia") or ""])
-    # the big famous topics are kept for the documentaries (a Short would block them for 6 months)
-    used |= {norm_topic(t) for t in reserved_long_topics()}
     out = []
     # up to 3 rounds over the 5 styles: a style whose topic failed gets another topic in the next round;
     # the day's Shorts always have different styles
@@ -3034,15 +3036,6 @@ def make_daily_shorts(story, work, offline):
     if len(out) < SHORTS_COUNT:
         log(f"Only {len(out)} of {SHORTS_COUNT} Shorts could be made today")
     return out
-
-
-def reserved_long_topics():
-    """Names and Wikipedia titles of the hand-picked famous topics (documentaries only)."""
-    try:
-        items = json.loads(DARK_TOPICS_FILE.read_text(encoding="utf-8"))["topics"]
-    except Exception:
-        return []
-    return [x for t in items for x in (t.get("name"), t.get("wikipedia")) if x]
 
 
 def short_description(sh, credits, doc_vid=""):
