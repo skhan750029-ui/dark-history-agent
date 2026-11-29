@@ -1,80 +1,53 @@
-[18:45:17] Topic promised by the last video: Operation Mincemeat
-[18:45:17] Topic (evergreen, series Secrets of War): Operation Mincemeat - best YouTube video 3,385,446 views, 19 over 100k
-[18:45:17] Famous topic 'General Slocum' skipped: best YouTube video only 422,777 views
-[18:45:17] Topic (evergreen, series Lost at Sea): Andrea Doria - best YouTube video 3,179,125 views, 14 over 100k
-[18:45:17] Facts source: Wikipedia 'SS Andrea Doria' (63483 chars)
-[18:45:17] Facts source: Wikipedia 'Operation Mincemeat' (37537 chars)
-[18:45:17] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[18:45:20] AI writer ok: groq openai/gpt-oss-120b
-[18:45:28] Topic: Operation Mincemeat (evergreen) | Operation Mincemeat: Frozen Feet Nearly Foiled the Ruse | angle: The near‑failure caused by the corpse's frozen feet and the desperate heating solution that saved the deception
-[18:45:31] Waiting 29s for openai/gpt-oss-120b token budget
-[18:46:06] Chapter 1: 12 scenes
-[18:46:06] Chapter 2: 12 scenes
-[18:46:09] Waiting 30s for openai/gpt-oss-120b token budget
-[18:46:45] Chapter 3: 13 scenes
-[18:46:45] Chapter 4: 12 scenes
-[18:46:48] Waiting 25s for openai/gpt-oss-120b token budget
-[18:47:17] Chapter 5: 12 scenes
-[18:47:17] Teaser: 4 lines (38 words)
-[18:47:17] Note: chapter 4 has no exact year in it
-[18:47:20] Waiting 33s for openai/gpt-oss-120b token budget
-[18:47:54] Fact check: 0 line(s) corrected (1349 -> 1349 words)
-[18:47:57] Waiting 49s for openai/gpt-oss-120b token budget
-[18:48:47] Title not backed by the facts: 'Operation Mincemeat: Frozen Feet Nearly Foiled the Ruse' (Implies the frozen feet almost ruined the operation, which is not stated in the facts.)
-[18:48:51] Title not backed by the facts: 'Operation Mincemeat: Did Frozen Feet Threaten the Deception?' (The title claims frozen feet threatened the deception, which is not mentioned in the source facts.)
-[18:48:54] Title not backed by the facts: 'Operation Mincemeat: Did Cold Feet Endanger the Ruse?' (The title implies a claim about "cold feet" endangering the ruse, which is not mentioned in the source facts.)
-[18:48:54] Story attempt 1 failed: title could not be backed by the facts - not uploading: 'Operation Mincemeat: Did Cold Feet Endanger the Ruse?'
-[18:48:54] Topic promised by the last video: Operation Mincemeat
-[18:48:54] Topic (evergreen, series Secrets of War): Operation Mincemeat - best YouTube video 3,385,446 views, 19 over 100k
-[18:48:54] Famous topic 'General Slocum' skipped: best YouTube video only 422,777 views
-[18:48:54] Topic (evergreen, series Lost at Sea): Andrea Doria - best YouTube video 3,179,125 views, 14 over 100k
-[18:48:55] Facts source: Wikipedia 'SS Andrea Doria' (63483 chars)
-[18:48:55] Facts source: Wikipedia 'Operation Mincemeat' (37537 chars)
-[18:48:57] Waiting 40s for openai/gpt-oss-120b token budget
-[18:49:40] Topic: Operation Mincemeat (evergreen) | Operation Mincemeat: The Frozen Feet That Almost Failed | angle: The frozen feet of the corpse forced a last‑minute improvisation that almost doomed the whole deception.
-[18:49:43] Waiting 24s for openai/gpt-oss-120b token budget
-[18:50:14] Chapter 1: 13 scenes
-[18:50:14] Chapter 2: 12 scenes
-[18:50:17] Waiting 34s for openai/gpt-oss-120b token budget
-[18:50:56] Chapter 3: 13 scenes
-[18:50:56] Chapter 4 only 192 of ~330 words, asking for the full length
-[18:50:59] Waiting 37s for openai/gpt-oss-120b token budget
-[18:51:39] Chapter 4: 13 scenes
-[18:51:42] Waiting 41s for openai/gpt-oss-120b token budget
-[18:52:26] Chapter 5: 13 scenes
-[18:52:26] Teaser: 4 lines (42 words)
-[18:52:29] Waiting 41s for openai/gpt-oss-120b token budget
-[18:53:11] Fact check: 0 line(s) corrected (1632 -> 1632 words)
-[18:53:14] Waiting 55s for openai/gpt-oss-120b token budget
-[18:54:10] Title not backed by the facts: 'Operation Mincemeat: The Frozen Feet That Almost Failed' (Implies the frozen feet caused the operation to almost fail, which the facts do not state)
-[18:54:14] Title not backed by the facts: 'Operation Mincemeat: Did Frozen Feet Threaten the Deception?' (The title suggests frozen feet threatened the operation, but the source facts never mention feet or cold conditions.)
-[18:54:18] Title not backed by the facts: 'Operation Mincemeat: Did Cold Feet Endanger the Ruse?' (The title implies a claim about "cold feet" endangering the operation, which is not mentioned in the source facts.)
-[18:54:18] Story attempt 2 failed: title could not be backed by the facts - not uploading: 'Operation Mincemeat: Did Hesitation Threaten the Deception?'
-[18:54:18] Topic promised by the last video: Operation Mincemeat
-[18:54:18] Topic (evergreen, series Secrets of War): Operation Mincemeat - best YouTube video 3,385,446 views, 19 over 100k
-[18:54:18] Famous topic 'General Slocum' skipped: best YouTube video only 422,777 views
-[18:54:18] Topic (evergreen, series Lost at Sea): Andrea Doria - best YouTube video 3,179,125 views, 14 over 100k
-[18:54:19] Facts source: Wikipedia 'SS Andrea Doria' (63483 chars)
-[18:54:19] Facts source: Wikipedia 'Operation Mincemeat' (37537 chars)
-[18:54:21] Waiting 35s for openai/gpt-oss-120b token budget
-[18:55:07] groq openai/gpt-oss-120b: empty answer
-[18:55:10] AI writer ok: groq openai/gpt-oss-20b
-[18:55:10] Topic: Operation Mincemeat (evergreen) | Operation Mincemeat: Frozen Feet Almost Expose Ruse | angle: The frozen feet of the corpse forced a last‑minute improvisation that almost exposed the whole ruse
-[18:55:13] Waiting 26s for openai/gpt-oss-120b token budget
-[18:55:45] AI writer ok: groq openai/gpt-oss-120b
-[18:55:45] Chapter 1: 13 scenes
-[18:55:45] Chapter 2: 13 scenes
-[18:55:48] Waiting 42s for openai/gpt-oss-120b token budget
-[18:56:34] Chapter 3: 14 scenes
-[18:56:34] Chapter 4: 13 scenes
-[18:56:37] Waiting 41s for openai/gpt-oss-120b token budget
-[18:57:21] Chapter 5: 13 scenes
-[18:57:21] Teaser: 4 lines (37 words)
-[18:57:24] Waiting 37s for openai/gpt-oss-120b token budget
-[18:58:04] Fact check: 0 line(s) corrected (1474 -> 1474 words)
-[18:58:08] Title not backed by the facts: 'Operation Mincemeat: Frozen Feet Almost Expose Ruse' (Implies the frozen feet nearly exposed the ruse, which is not stated in the facts.)
-[18:58:11] Waiting 56s for openai/gpt-oss-120b token budget
-[18:59:08] Title not backed by the facts: 'Operation Mincemeat: Did Frozen Feet Threaten the Deception?' (The source never mentions frozen feet or any threat from the body’s condition.)
-[18:59:12] Title not backed by the facts: 'Operation Mincemeat: Did Frozen Feet Threaten the Deception?' (The title implies frozen feet threatened the operation, which is not mentioned in the source facts.)
-[18:59:12] Story attempt 3 failed: title could not be backed by the facts - not uploading: 'Operation Mincemeat: Did Frozen Feet Almost Expose the Ruse?'
-[18:59:12] FAILED: Could not write a story
+[22:09:43] Shorts-only day - documentaries are made on Monday, Wednesday, Friday
+[22:09:44] Music: track.mp3 ['Music: "Unseen Horrors" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[22:09:53] Facts source: Wikipedia 'Korean Air Flight 858' (17637 chars)
+[22:09:53] On this day: 'Korean Air Flight 858' is not an article about a dark event - skipped
+[22:09:53] Facts source: Wikipedia 'Trans-Canada Air Lines Flight 831' (4917 chars)
+[22:09:53] Short 1 (on_this_day, round 1): Trans-Canada Air Lines Flight 831 (Wikipedia 'Trans-Canada Air Lines Flight 831')
+[22:09:53] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[22:09:56] AI writer ok: groq openai/gpt-oss-120b
+[22:09:56] Short script (Trans-Canada Air Lines Flight 831): main claim not found in the facts - writing again
+[22:10:02] Short script (Trans-Canada Air Lines Flight 831): main claim not found in the facts - writing again
+[22:10:10] Short script (Trans-Canada Air Lines Flight 831): main claim not found in the facts - writing again
+[22:10:10] Short (on_this_day) failed: no usable Short script for Trans-Canada Air Lines Flight 831
+[22:10:13] groq openai/gpt-oss-120b: 429 rate limit, waiting 4s then retrying
+[22:10:21] Facts source: Wikipedia 'PS General Slocum' (10898 chars)
+[22:10:21] Short 1 (hidden_truth, round 1): General Slocum Disaster (Wikipedia 'PS General Slocum')
+[22:10:23] Waiting 54s for openai/gpt-oss-120b token budget
+[22:11:22] Short script (General Slocum Disaster): main claim not found in the facts - writing again
+[22:11:31] Waiting 38s for openai/gpt-oss-120b token budget
+[22:12:15] Fact fix line 1: Incorrect tonnage and description of passengers
+[22:12:15] Fact fix line 3: Invented detail about lifeboats never lowering
+[22:12:15] Fact fix line 4: Incorrect reference to gas lamps
+[22:12:15] Fact check: 3 line(s) corrected (90 -> 92 words)
+[22:12:19] Title grammar: 'The Night the River Steamer Became a Inferno' -> 'The Night the River Steamer Became an Inferno'
+[22:12:34] Visuals 1/7
+[22:12:42] Visuals for 7/7 scenes - historical film 0, stock video 5, archive photos 2, other pictures 0 (AI-made 0)
+[22:12:42] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[22:14:04] Short ready: short0.mp4 (41.7s, 7 lines, 'The Night the River Steamer Became an Inferno')
+[22:14:06] Facts source: Wikipedia 'Titanic' (95415 chars)
+[22:14:06] Short 2 (one_night, round 1): Titanic Sinks (Wikipedia 'Titanic')
+[22:14:15] Waiting 37s for openai/gpt-oss-120b token budget
+[22:14:54] Fact fix line 2: The narration says the watertight doors close automatically, which is not supported by the facts; they were operated man
+[22:14:54] Fact check: 1 line(s) corrected (92 -> 93 words)
+[22:15:11] Visuals 1/8
+[22:15:32] Visuals for 8/8 scenes - historical film 0, stock video 4, archive photos 4, other pictures 0 (AI-made 0)
+[22:15:32] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[22:16:58] Short ready: short1.mp4 (44.3s, 8 lines, 'What Crushed the Unsinkable Night?')
+[22:17:00] Facts source: Wikipedia 'St. Francis Dam' (49917 chars)
+[22:17:00] Short 3 (strange_accident, round 1): St. Francis Dam Collapse (Wikipedia 'St. Francis Dam')
+[22:17:09] Waiting 31s for openai/gpt-oss-120b token budget
+[22:17:55] Fact fix line 0: Incorrect location of flooding; the dam burst flooded the Santa Clara Valley, not Los Angeles.
+[22:17:55] Fact fix line 2: Implies Mulholland ignored cracks; he actually inspected them and called them normal.
+[22:17:55] Fact fix line 3: Specifies an exact time not supported by the facts.
+[22:17:55] Fact check: 3 line(s) corrected (82 -> 84 words)
+[22:17:58] Waiting 54s for openai/gpt-oss-120b token budget
+[22:18:56] Title proof found in the article: 'Seconds after it began, little of the dam remained standing, other than the center section and wing wall.'
+[22:19:06] Visuals 1/7
+[22:19:25] Visuals for 7/7 scenes - historical film 0, stock video 4, archive photos 3, other pictures 0 (AI-made 0)
+[22:19:25] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[22:20:49] Short ready: short2.mp4 (41.2s, 7 lines, 'The Night the Concrete Wall Crumbled')
+[22:20:51] Shorts ready: 3
+[22:20:54] Uploaded https://youtu.be/Am2LprH-TRQ (private, publishes 2026-11-30T02:20:51Z)
+[22:20:56] Uploaded https://youtu.be/IrH0ACfEH7k (private, publishes 2026-11-30T07:20:51Z)
+[22:20:58] Uploaded https://youtu.be/b3ziuTnLR-Q (private, publishes 2026-11-30T12:20:51Z)
