@@ -1886,8 +1886,32 @@ def edge_tts_voice(text, path):
     raise RuntimeError(f"edge-tts failed: {last}")
 
 
+def short_sentences(text, limit=180):
+    """Google's voices refuse a sentence that is too long ('sentences that are too long'): a very long
+    sentence is split at a comma, semicolon or dash (else at 'and' / 'but' / 'which') - only for the voice,
+    the captions keep the written line."""
+    out = []
+    for sent in re.split(r"(?<=[.!?…])\s+", text):
+        while len(sent) > limit:
+            cut = -1
+            for sep in ("; ", " - ", " – ", " — ", ", "):
+                cut = max(cut, sent.rfind(sep, 40, limit))
+            if cut < 0:
+                m = list(re.finditer(r"\s(and|but|which|while|when|as|because)\s", sent[40:limit]))
+                cut = 40 + m[-1].start() if m else sent.rfind(" ", 40, limit)
+            if cut <= 0:
+                break
+            head = sent[:cut].rstrip(" ,;-–—")
+            sent = sent[cut:].lstrip(" ,;-–—")
+            out.append(head + ".")
+            sent = sent[:1].upper() + sent[1:]
+        out.append(sent)
+    return " ".join(s for s in out if s)
+
+
 def google_tts(text, path):
     key = os.environ["GOOGLE_TTS_KEY"]
+    text = short_sentences(text)
     rate = float(os.getenv("TTS_RATE") or 1.0)  # Enceladus, picked from the voice samples, at normal pace
     last = None
     for voice in list(TTS_VOICES):
