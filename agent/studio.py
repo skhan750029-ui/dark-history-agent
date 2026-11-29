@@ -928,7 +928,11 @@ def relevant_facts(full, about, limit=7000):
         return (full or "")[:limit]
     words = {w for w in re.findall(r"[a-z0-9]{4,}", (about or "").lower()) if w not in STOP}
     lead = [i for i, (h, _) in enumerate(paras) if not h][:4]
-    score = {i: len(words & set(re.findall(r"[a-z0-9]{4,}", p.lower()))) for i, (_, p) in enumerate(paras)}
+    psets = [set(re.findall(r"[a-z0-9]{4,}", p.lower())) for _, p in paras]
+    # rare words count most: a word found in almost every paragraph (the topic's own name, e.g.
+    # 'operation', 'mincemeat') must not crowd out the one paragraph about 'frozen feet'
+    df = {w: sum(1 for ps in psets if w in ps) for w in words}
+    score = {i: sum(1.0 / df[w] for w in words & ps) for i, ps in enumerate(psets)}
     take, size = set(lead), sum(len(paras[i][1]) for i in lead)
     for i in sorted(score, key=lambda i: -score[i]):
         if i in take or score[i] == 0:
@@ -982,8 +986,13 @@ def verify_title(title, full, name, short=False):
             f"it must start with '{name}: ', max 60 characters, Title Case, and after the name a gripping hook - "
             "best a question about the same idea ('Did Frozen Feet Almost Expose It?') or 'The Night the ...' / "
             "'What Killed ...' / 'The Secret of ...' - never a flat summary or result like 'X Happened, Y Succeeds'")
-    for attempt in range(3):
-        facts = relevant_facts(full, title, 7000)
+    tries = 4
+    for attempt in range(tries):
+        # the facts about the title's own idea (the part after the famous name)
+        facts = relevant_facts(full, title.split(":", 1)[-1], 7000)
+        fresh = ("" if attempt < tries - 2 else
+                 " If this idea cannot be backed, write a NEW title about the main story of the first FACTS "
+                 "paragraph instead (another angle), still gripping and completely true.")
         try:
             got = ask_json(f"""Check this YouTube title against the SOURCE FACTS of a history channel.
 TITLE: {title}
@@ -994,7 +1003,7 @@ SOURCE FACTS (Wikipedia):
 {facts}
 Return ONLY JSON: {{"supported": true or false, "problem": "short reason if not supported",
 "quote": "8-25 words copied EXACTLY from the SOURCE FACTS that back up the title",
-"better_title": "only if not supported: keep the original title's curiosity (often by turning its claim into an honest question), completely true - {rule}"}}""",
+"better_title": "only if not supported: keep the original title's curiosity (often by turning its claim into an honest question), completely true - {rule}.{fresh}"}}""",
                            keys=("supported",), max_tokens=800)
         except Exception as e:
             log(f"Title check failed ({e})")
@@ -1374,6 +1383,7 @@ def normalize_outline(o, n_ch=5):
 
 
 REJECTED = []  # topics turned down in this run (repeated / sensitive), so the retry picks another
+FAILED_ANGLES = []  # angles whose title could not be backed by the article (the retry avoids them)
 GREETING = re.compile(r"\b(welcome|hello|hi there|hey guys|assalam|salaam|in this video|in today's video|"
                       r"subscribe|my name is)\b", re.I)
 
@@ -1446,7 +1456,8 @@ videos on this topic (do NOT copy their angle or titles):
         kind_note = f"""This story is getting attention right now ({text(pick.get('why'), 'trending')}). Popular
 videos on it (do NOT copy their angle or titles):
 {rivals}"""
-    outline_note = ""
+    outline_note = ("These angles were tried and could NOT be backed by the FACTS - choose a different one: "
+                    + "; ".join(FAILED_ANGLES) if FAILED_ANGLES else "")
     for attempt in range(2):
         outline = ask_json(f"""You are the head writer of "{CHANNEL}", a faceless YouTube channel that tells
 true dark and mysterious stories from real history (gripping narrator, suspense, cliffhangers, a final
@@ -1664,7 +1675,11 @@ Return ONLY JSON with one entry per chapter, in order:
     if tfix:
         outline["title"] = tfix
     # the title must be backed by the facts too - rewritten if not; no upload if it can't be fixed
-    outline["title"] = verify_title(outline["title"], full, name)
+    try:
+        outline["title"] = verify_title(outline["title"], full, name)
+    except RuntimeError:
+        FAILED_ANGLES.append(text(outline.get("angle"))[:160])  # the next attempt picks another angle
+        raise
     if scenes and scenes[0].get("cold_open"):
         outline["hook"] = scenes[0]["ur"]  # the Shorts and title checks use the corrected cold open
     # documentary extras (globe place, journey, real people, newspaper words, real statements) - all
