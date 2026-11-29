@@ -1178,6 +1178,30 @@ LATER_WRITER = re.compile(r"\b(?:historian|biographer|scholar|academic|professor
                           r"later wrote|wrote in (?:19|20)\d\d|described (?:it|the operation|the event) as", re.I)
 
 
+SAY = r"(?:said|says|replied|wrote|writes|told|added|declared|remarked|recalled|stated|commented|warned|answered|noted|explained|asked|insisted|ordered|exclaimed)"
+
+
+def speaker_ok(speaker, para, quote):
+    """The article itself must give the words to this speaker: the person who 'replied' / 'said' / 'wrote'
+    right before the quote (or right after it) is the speaker - not just someone named in the paragraph
+    (Churchill's 'another swim' line must not go to Bevan, who is also in that paragraph)."""
+    last = speaker.split()[-1].lower() if speaker else ""
+    at = para.find(quote[:40])
+    if not last or at < 0:
+        return False
+    before, after = para[max(0, at - 220):at], para[at + len(quote): at + len(quote) + 90]
+    before = re.split(r"(?<=[.!?])\s+(?=[A-Z\"“'])", before)[-1]  # only the sentence the quote stands in
+    verbs = list(re.finditer(rf"\b{SAY}\b", before))
+    if verbs:  # 'Churchill replied that "..."' -> the capitalised word just before the last speech verb
+        caps = re.findall(r"\b([A-Z][a-z]+)\b", before[:verbs[-1].start()][-60:])
+        return bool(caps) and caps[-1].lower() == last
+    m = (re.match(rf"^[\W_]*{SAY}\s+((?:[A-Z][a-z]+\s*){{1,3}})", after)       # '"...", wrote Joseph Medill'
+         or re.match(rf"^[\W_]*((?:[A-Z][a-z]+\s+){{1,3}}){SAY}\b", after))   # '"...", Medill wrote'
+    if m:
+        return m.group(1).split()[-1].lower() == last
+    return last in before[-140:].lower()
+
+
 def later_writer(speaker, para):
     """True when the paragraph presents the speaker as someone who wrote about the event later (a historian,
     author, journalist...) - their words are commentary, not a statement of a person in the story."""
@@ -1247,6 +1271,9 @@ guess a speaker; skip quotes by modern historians or writers about the event. Us
         speaker = text(q.get("speaker"))
         last = speaker.split()[-1] if speaker else ""
         if len(last) < 3 or last.lower() not in c["para"].lower() or added >= 3:
+            continue
+        if not speaker_ok(speaker, c["para"], c["quote"]):
+            log(f"Statement skipped: the article does not give these words to {speaker}")
             continue
         if later_writer(speaker, c["para"]):  # historians, authors, journalists writing about it later
             log(f"Statement skipped: {speaker} wrote about the event later (not a person of the story)")
