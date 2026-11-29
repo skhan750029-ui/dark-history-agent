@@ -454,13 +454,20 @@ def newspaper_clipping(name, year, keywords, out, work):
         tries.append((p["url"], f"{p['paper']}, {p['date']} - Chronicling America, Library of Congress",
                       f"{p['paper']}, {p['date']} - Chronicling America, Library of Congress (public domain)"))
     used = set()
-    for q in (f"{name} newspaper {year}", f"{name} front page"):
-        got = S.commons(q, used)
-        if got and re.search(r"newspaper|herald|times|gazette|tribune|journal|front page|headline|news|post|"
-                             r"chronicle|daily|evening|world|sun\b", got[1], re.I):
+    word = (keywords or [name])[0]
+    # Wikimedia Commons: free-licence / public-domain newspaper scans of any year
+    for q in (f"{name} newspaper {year}", f"{name} front page", f"{word} {year} newspaper", f"{word} headline"):
+        for _ in range(2):
+            got = S.commons(q, used)
+            if not got:
+                break
             used.add(got[0])
-            tries.append((got[0], got[1].split(" - ")[0][:90] + " - Wikimedia Commons", got[1]))
-    for k, (url, caption, credit) in enumerate(tries[:6]):
+            if re.search(r"newspaper|herald|times|gazette|tribune|journal|front page|headline|news|post|"
+                         r"chronicle|daily|evening|world|sun\b|mirror|express|telegraph", got[1], re.I):
+                tries.append((got[0], got[1].split(" - ")[0][:90] + " - Wikimedia Commons", got[1]))
+    if not tries:
+        S.log(f"Newspaper: no free page found for {name} ({year})")
+    for k, (url, caption, credit) in enumerate(tries[:8]):
         page = Path(work) / f"news_{Path(out).stem}_{k}.jpg"
         try:
             S.download(url, page)
@@ -683,11 +690,12 @@ QUOTE_RE = re.compile(r"[\"“]([^\"“”]{40,420})[\"”]")
 
 def quote_candidates(full, limit=12):
     """Quoted passages in the article (8-70 words) with the paragraph they stand in."""
-    out = []
+    out, seen = [], set()
     for p in full.split("\n"):
         for m in QUOTE_RE.finditer(p):
             q = m.group(1).strip()
-            if 8 <= len(q.split()) <= 70:
+            if 8 <= len(q.split()) <= 70 and q.lower() not in seen:
+                seen.add(q.lower())
                 out.append({"quote": q, "para": p.strip()})
     out.sort(key=lambda c: -len(c["quote"]))
     return out[:limit]

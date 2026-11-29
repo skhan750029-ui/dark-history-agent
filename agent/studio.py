@@ -978,7 +978,10 @@ def verify_title(title, full, name, short=False):
     """The title must say only what the facts back up (with words copied from the article as proof).
     If not, the AI rewrites it and it is checked again; a title that cannot be backed up stops the upload."""
     rule = ("a secret / question title like 'The Night the ...' or 'What Killed ...', max 50 characters, NOT "
-            f"starting with '{name}'" if short else f"it must start with '{name}: ', max 60 characters, Title Case")
+            f"starting with '{name}'" if short else
+            f"it must start with '{name}: ', max 60 characters, Title Case, and after the name a gripping hook - "
+            "best a question about the same idea ('Did Frozen Feet Almost Expose It?') or 'The Night the ...' / "
+            "'What Killed ...' / 'The Secret of ...' - never a flat summary or result like 'X Happened, Y Succeeds'")
     for attempt in range(3):
         facts = relevant_facts(full, title, 7000)
         try:
@@ -991,7 +994,7 @@ SOURCE FACTS (Wikipedia):
 {facts}
 Return ONLY JSON: {{"supported": true or false, "problem": "short reason if not supported",
 "quote": "8-25 words copied EXACTLY from the SOURCE FACTS that back up the title",
-"better_title": "only if not supported: a gripping, completely true title - {rule}"}}""",
+"better_title": "only if not supported: keep the original title's curiosity (often by turning its claim into an honest question), completely true - {rule}"}}""",
                            keys=("supported",), max_tokens=800)
         except Exception as e:
             log(f"Title check failed ({e})")
@@ -1015,6 +1018,10 @@ Return ONLY JSON: {{"supported": true or false, "problem": "short reason if not 
         elif new and not new.lower().startswith(name.lower()):
             new = f"{name}: " + re.sub(rf"^\W*{re.escape(name)}\W*", "", new, flags=re.I)
         if not new or new == title or len(new) > 60:
+            continue
+        tail = new.split(":", 1)[-1]
+        if not short and "," in tail and "?" not in tail:  # 'X Defrosted, Mission Succeeds': a flat summary
+            log(f"Rewritten title '{new}' is a flat summary - asking again")
             continue
         title = new
     raise RuntimeError(f"title could not be backed by the facts - not uploading: '{title}'")
@@ -1103,6 +1110,22 @@ def teaser_scenes(outline):
     return out
 
 
+LATER_WRITER = re.compile(r"\b(?:historian|biographer|scholar|academic|professor|author|writer|journalist|critic|"
+                          r"researcher|commentator|novelist)s?\b|in (?:his|her|their) (?:book|history|account|study)|"
+                          r"later wrote|wrote in (?:19|20)\d\d|described (?:it|the operation|the event) as", re.I)
+
+
+def later_writer(speaker, para):
+    """True when the paragraph presents the speaker as someone who wrote about the event later (a historian,
+    author, journalist...) - their words are commentary, not a statement of a person in the story."""
+    low = para.lower()
+    for nm in {speaker.lower(), speaker.split()[-1].lower()}:
+        for m in re.finditer(re.escape(nm), low):
+            if LATER_WRITER.search(para[max(0, m.start() - 90): m.end() + 60]):
+                return True
+    return False
+
+
 def doc_extras(outline, scenes, full, name):
     """One AI request, every answer checked against the article:
     place of the story (globe), journey (route line), real people (photo + name card), words a newspaper of
@@ -1138,10 +1161,13 @@ guess a speaker; skip quotes by modern historians or writers about the event. Us
     outline["people"] = [{"name": text(p["name"]), "wikipedia": text(p.get("wikipedia")) or text(p["name"])}
                          for p in people[:4]]
     try:
-        year = int(got.get("year"))
+        year = int(str(got.get("year") or "").strip()[:4])
     except (TypeError, ValueError):
         year = 0
-    outline["year"] = year if year and str(year) in full else 0
+    if not (year and str(year) in full):  # the year from the article itself: first year in its opening
+        m = re.search(r"\b(1[5-9][0-9]{2}|20[0-2][0-9])\b", full[:1500])
+        year = int(m.group(1)) if m else 0
+    outline["year"] = year
     outline["news_words"] = [w for w in (text(x) for x in got.get("news_words") or []) if seen(w)][:3] or \
         [topic_word(name)]
     outline["full_facts"] = full
@@ -1159,8 +1185,14 @@ guess a speaker; skip quotes by modern historians or writers about the event. Us
         last = speaker.split()[-1] if speaker else ""
         if len(last) < 3 or last.lower() not in c["para"].lower() or added >= 3:
             continue
+        if later_writer(speaker, c["para"]):  # historians, authors, journalists writing about it later
+            log(f"Statement skipped: {speaker} wrote about the event later (not a person of the story)")
+            continue
         yr = text(q.get("year"))
         yr = yr if re.fullmatch(r"1[0-9]{3}|20[0-2][0-9]", yr) and yr in c["para"] else ""
+        if yr and outline["year"] and int(yr) > outline["year"] + 10:
+            log(f"Statement skipped: {speaker} said it in {yr}, long after the event")
+            continue
         # after the scene that talks most about the same thing (never inside the teaser / ending)
         words = {w for w in re.findall(r"[a-z]{5,}", c["para"].lower())}
         best, score = None, 0
@@ -1235,7 +1267,13 @@ BAD_CLIP = re.compile(r"cartoon|animat|anime|green.?screen|chroma|blue.?screen|\
                       r"people walking|covid|corona|face mask|vr\b|robot|toy|kids?\b|children playing|wedding|"
                       r"yoga|fitness|workout|cooking|food|coffee|smiling|happy|cheerful|business|"
                       r"lava|liquid|ink\b|paint|macro|kaleidoscope|fractal|tunnel|light.?leak|lens.?flare|"
-                      r"wallpaper|screensaver|visuali[sz]er|psychedelic|colou?rful|rainbow|disco|led\b", re.I)
+                      r"wallpaper|screensaver|visuali[sz]er|psychedelic|colou?rful|rainbow|disco|led\b|"
+                      # today's offices and people at work: never right in a history film
+                      r"meeting|colleague|co-?worker|teamwork|team work|corporate|start-?up|conference|laptop|"
+                      r"computer|smartphone|tablet|cell ?phone|mobile phone|businessm[ae]n|businesswom[ae]n|"
+                      r"employee|workplace|office (?:team|worker|work|desk|staff|building|interior)|coworking|"
+                      r"blazer|headset|whiteboard|presentation|brainstorm|modern|contemporary|plastic bottle|"
+                      r"water bottle|sneaker|jeans|t-?shirt|hoodie|headphone|earbud|car interior|parking", re.I)
 # Archive films that carry a burned-in watermark / timecode from a reseller (e.g. "PF# ... PeriscopeFilm.com").
 BURNED_IN = re.compile(r"periscope|timecode|time code|watermark|preview copy|stock footage library|"
                        r"criticalpast|british pathe|reuters|getty", re.I)
