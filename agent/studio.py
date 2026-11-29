@@ -932,6 +932,27 @@ def fix_grammar(title):
     return t
 
 
+def exact_proof(title, facts, full, tries=2):
+    """Asks for the sentence of the article that backs the title, copied exactly; True if it really is there."""
+    for _ in range(tries):
+        try:
+            got = ask_json(f"""Copy, WORD FOR WORD, the one sentence (or part of it, 8-25 words) of the SOURCE FACTS
+that shows this YouTube title is true. Do not change, shorten or paraphrase a single word.
+TITLE: {title}
+SOURCE FACTS:
+{facts}
+Return ONLY JSON: {{"quote": "...", "found": true or false}}""", keys=("quote",), max_tokens=400)
+        except Exception as e:
+            log(f"Proof request failed ({e})")
+            return False
+        if got.get("found") is False:
+            return False
+        if quote_found(text(got.get("quote")), full):
+            log(f"Title proof found in the article: '{text(got.get('quote'))[:120]}'")
+            return True
+    return False
+
+
 def verify_title(title, full, name, short=False):
     """The title must say only what the facts back up (with words copied from the article as proof).
     If not, the AI rewrites it and it is checked again; a title that cannot be backed up stops the upload."""
@@ -955,6 +976,10 @@ Return ONLY JSON: {{"supported": true or false, "problem": "short reason if not 
             log(f"Title check failed ({e})")
             got = {}
         ok = got.get("supported") is True and quote_found(text(got.get("quote")), full)
+        if got.get("supported") is True and not ok:
+            # the checker agrees the title is true but its proof was not copied word for word: ask only for
+            # the exact sentence again (the title itself is not thrown away)
+            ok = exact_proof(title, facts, full)
         if ok:
             if attempt:
                 log(f"Title backed by the facts after rewriting: '{title}'")
@@ -2765,7 +2790,7 @@ Style: {SHORT_STYLES[style]}.
 List 10 REAL, well-documented events of this kind, each with its own English Wikipedia article. Mix famous
 and little-known ones, all before the year 2000. Never: living wars or conflicts, politics, race, religion,
 terrorism, shootings, genocide or massacres.
-Never any of these (already used): {'; '.join(avoid_names[-80:]) or 'none'}
+Never any of these (already used or kept for our long documentaries): {'; '.join(avoid_names[-200:]) or 'none'}
 Return ONLY JSON: {{"topics": [{{"name": "short name, 2-5 words", "wikipedia": "exact English Wikipedia article title"}}]}}""",
                        keys=("topics",), max_tokens=1500)
     except Exception as e:
@@ -2783,14 +2808,18 @@ def pick_short_topic(style, used, names):
     (for On This Day: an article about the dark EVENT itself, not about an organisation, place or thing)."""
     otd = style == "on_this_day"
     sensitive = otd_sensitive if otd else SENSITIVE.search
-    for c in short_candidates(style, names):
+    reserved = reserved_long_topics()  # famous topics stay for the documentaries
+    for c in short_candidates(style, names + reserved):
         if {norm_topic(c["name"]), norm_topic(c["wikipedia"])} & used:
+            continue
+        if is_used(c["name"], reserved) or is_used(c["wikipedia"], reserved):
+            log(f"Short topic '{c['name']}' kept for a documentary - skipped")
             continue
         if sensitive(f"{c['name']} {c['wikipedia']} {c.get('why', '')}"):
             continue
         full = wiki_extract(c["wikipedia"], chars=60000)
         wt = LAST_WIKI["title"]
-        if len(full) < 1200 or norm_topic(wt) in used or sensitive(wt):
+        if len(full) < 1200 or norm_topic(wt) in used or sensitive(wt) or is_used(wt, reserved):
             continue
         if otd and not (DARK_EVENT.search(full[:600]) and not LEAD_THING.search(full[:300])):
             log(f"On this day: '{wt}' is not an article about a dark event - skipped")
@@ -2799,9 +2828,26 @@ def pick_short_topic(style, used, names):
     return None
 
 
+SHORT_EXAMPLE_TITLES = ["The Night the Mob Came", "What Killed United Air Lines", "What Vanished Over the Atlantic"]
+
+
+def title_taken(title, taken):
+    """Same or nearly the same as a title already used (or one of the prompt's examples)."""
+    import difflib
+    n = norm_topic(title)
+    return any(n == norm_topic(t) or difflib.SequenceMatcher(None, n, norm_topic(t)).ratio() >= 0.8
+               for t in taken if t)
+
+
+def recent_short_titles(n=90):
+    return [r.get("title", "") for r in shorts_log()][-n:]
+
+
 def write_short_script(pick, style, other_titles=()):
-    """One complete Short: 7-9 spoken lines (95-110 words), hook first, every line backed by the facts."""
+    """One complete Short: 6-8 spoken lines (85-95 words, 35-45 s), hook first, every line backed by the
+    facts, a title never used before."""
     facts, note = pick["facts"], ""
+    taken = list(other_titles) + recent_short_titles() + SHORT_EXAMPLE_TITLES
     otd = ""
     if style == "on_this_day":
         otd = ('\n- The hook says it happened on this day, e.g. "On this day in 1912, ..." (the year must be in '
@@ -2813,14 +2859,16 @@ STORY: {pick['name']}{(' - ' + pick['why']) if pick.get('why') else ''}
 It is ONE complete true story on its own - what happened, the twist, the ending. Someone who has never seen
 anything else from us understands all of it. Use ONLY facts from the SOURCE FACTS: no invented names,
 numbers, dates, quotes or scenes; a theory or legend must be called a theory or legend.
-- 7 to 9 short spoken lines, 95 to 110 words in total (35-45 seconds), simple gripping English.
+- 6 to 8 short spoken lines, 85 to 95 words in total - NOT more (the narrator reads slowly: 95 words
+  already take about 43 seconds, and the Short must stay between 35 and 45 seconds). Simple gripping English.
 - Line 1 = the hook, heard on the very first frame: a jolt or a question, max 14 words, says briefly
   who / where / when. No greeting, no "in this video", no slow start. Its "query" is the most dramatic
   shot of the story.{otd}
 - The last line flows straight back into the hook when the Short replays.
-- Title: a secret or a question like our best Shorts "The Night the Mob Came", "What Killed United Air
-  Lines", "What Vanished Over the Atlantic". Max 50 characters. It must NOT start with the famous name.
-  Different from: {'; '.join(other_titles) or 'none'}
+- Title: a secret or a question in the style of our best Shorts ("The Night the ...", "What Killed ...",
+  "What Vanished ...") but NEW words about THIS story - never copy an example. Max 50 characters. It must
+  NOT start with the famous name. It must be clearly different from all of these used titles:
+  {'; '.join(taken[-60:])}
 - For every line a real-footage search: "query" (2-4 English words for stock footage that SHOWS what the
   line says, in the right era - never modern things), "query2" (2-3 more general words), "film" (2-4 words
   to find real old film of it on Wikimedia Commons, or ""), "archive" (2-5 words for a real photo of a
@@ -2839,9 +2887,14 @@ Return ONLY JSON: {{"title": "...", "key_quote": "8-25 words copied EXACTLY from
             note = "Your last script's main claim was not backed by the SOURCE FACTS. Use only what they say."
             log(f"Short script ({pick['name']}): main claim not found in the facts - writing again")
             continue
-        if not (80 <= words <= 125 and len(lines) >= 5):
-            note = f"Your last script had {words} words in {len(lines)} lines - it must be 95-110 words in 7-9 lines."
+        if not (72 <= words <= 102 and len(lines) >= 5):
+            note = (f"Your last script had {words} words in {len(lines)} lines - it must be 85-95 words in "
+                    f"6-8 lines.")
             log(f"Short script ({pick['name']}): {words} words - writing again")
+            continue
+        if title_taken(short_title(text(o.get("title")), pick["name"]), taken):
+            note = f"Your title '{text(o.get('title'))}' was already used - write a completely new title."
+            log(f"Short script ({pick['name']}): title '{text(o.get('title'))}' already used - writing again")
             continue
         break
     else:
@@ -2855,6 +2908,8 @@ Return ONLY JSON: {{"title": "...", "key_quote": "8-25 words copied EXACTLY from
     # the title is checked on its own: rewritten if the facts don't back it, the Short dropped if still not
     title = verify_title(short_title(text(o.get("title")), pick["name"]) or "What Really Happened That Night?",
                          full, pick["name"], short=True)
+    if title_taken(title, taken):  # the title check's rewrite landed on a used title
+        raise RuntimeError(f"title '{title}' was already used by another Short")
     tag = "#" + re.sub(r"[^A-Za-z0-9]", "", text(o.get("hashtag")) or pick["name"])
     return {"title": title, "scenes": scenes, "description": text(o.get("description")), "hashtag": tag}
 
@@ -2938,33 +2993,56 @@ def make_daily_shorts(story, work, offline):
     nxt = story.get("next") or {}
     used, names = short_used_topics([story.get("topic", ""), story.get("wikipedia", ""),
                                      nxt.get("name") or "", nxt.get("wikipedia") or ""])
+    # the big famous topics are kept for the documentaries (a Short would block them for 6 months)
+    used |= {norm_topic(t) for t in reserved_long_topics()}
     out = []
-    for style in pick_short_styles():
-        if len(out) >= SHORTS_COUNT:
-            break
-        try:
-            pick = pick_short_topic(style, used, names)
-            if not pick:
-                log(f"Short ({style}): no new topic found")
+    # up to 3 rounds over the 5 styles: a style whose topic failed gets another topic in the next round;
+    # the day's Shorts always have different styles
+    for rnd in range(3):
+        for style in pick_short_styles():
+            if len(out) >= SHORTS_COUNT:
+                return out
+            if style in {s["style"] for s in out}:
                 continue
-            log(f"Short {len(out) + 1} ({style}): {pick['name']} (Wikipedia '{pick['wikipedia']}')")
-            for attempt in range(2):
-                script = write_short_script(pick, style, [s["title"] for s in out])
-                try:
-                    path, credits = render_story_short(script, work, len(out), offline)
-                    break
-                except RuntimeError as e:
-                    if "Short too" not in str(e) or attempt:
-                        raise
-                    log(f"{e} - writing it again")
-        except Exception as e:
-            log(f"Short ({style}) failed: {str(e)[:300]}")
-            continue
-        used |= {norm_topic(pick["name"]), norm_topic(pick["wikipedia"])}
-        names.append(pick["name"])
-        out.append({"path": path, "credits": credits, "style": style, "topic": pick["name"],
-                    "wikipedia": pick["wikipedia"], **script})
+            pick = None
+            try:
+                pick = pick_short_topic(style, used, names)
+                if not pick:
+                    log(f"Short ({style}): no new topic found")
+                    continue
+                log(f"Short {len(out) + 1} ({style}, round {rnd + 1}): {pick['name']} "
+                    f"(Wikipedia '{pick['wikipedia']}')")
+                for attempt in range(2):
+                    script = write_short_script(pick, style, [s["title"] for s in out])
+                    try:
+                        path, credits = render_story_short(script, work, len(out), offline)
+                        break
+                    except RuntimeError as e:
+                        if "Short too" not in str(e) or attempt:
+                            raise
+                        log(f"{e} - writing it again")
+            except Exception as e:
+                log(f"Short ({style}) failed: {str(e)[:300]}")
+                if pick:  # that topic is not tried again today
+                    used |= {norm_topic(pick["name"]), norm_topic(pick["wikipedia"])}
+                    names.append(pick["name"])
+                continue
+            used |= {norm_topic(pick["name"]), norm_topic(pick["wikipedia"])}
+            names.append(pick["name"])
+            out.append({"path": path, "credits": credits, "style": style, "topic": pick["name"],
+                        "wikipedia": pick["wikipedia"], **script})
+    if len(out) < SHORTS_COUNT:
+        log(f"Only {len(out)} of {SHORTS_COUNT} Shorts could be made today")
     return out
+
+
+def reserved_long_topics():
+    """Names and Wikipedia titles of the hand-picked famous topics (documentaries only)."""
+    try:
+        items = json.loads(DARK_TOPICS_FILE.read_text(encoding="utf-8"))["topics"]
+    except Exception:
+        return []
+    return [x for t in items for x in (t.get("name"), t.get("wikipedia")) if x]
 
 
 def short_description(sh, credits, doc_vid=""):
