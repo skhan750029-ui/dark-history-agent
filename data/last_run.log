@@ -1,53 +1,75 @@
-[22:09:43] Shorts-only day - documentaries are made on Monday, Wednesday, Friday
-[22:09:44] Music: track.mp3 ['Music: "Unseen Horrors" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[22:09:53] Facts source: Wikipedia 'Korean Air Flight 858' (17637 chars)
-[22:09:53] On this day: 'Korean Air Flight 858' is not an article about a dark event - skipped
-[22:09:53] Facts source: Wikipedia 'Trans-Canada Air Lines Flight 831' (4917 chars)
-[22:09:53] Short 1 (on_this_day, round 1): Trans-Canada Air Lines Flight 831 (Wikipedia 'Trans-Canada Air Lines Flight 831')
-[22:09:53] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[22:09:56] AI writer ok: groq openai/gpt-oss-120b
-[22:09:56] Short script (Trans-Canada Air Lines Flight 831): main claim not found in the facts - writing again
-[22:10:02] Short script (Trans-Canada Air Lines Flight 831): main claim not found in the facts - writing again
-[22:10:10] Short script (Trans-Canada Air Lines Flight 831): main claim not found in the facts - writing again
-[22:10:10] Short (on_this_day) failed: no usable Short script for Trans-Canada Air Lines Flight 831
-[22:10:13] groq openai/gpt-oss-120b: 429 rate limit, waiting 4s then retrying
-[22:10:21] Facts source: Wikipedia 'PS General Slocum' (10898 chars)
-[22:10:21] Short 1 (hidden_truth, round 1): General Slocum Disaster (Wikipedia 'PS General Slocum')
-[22:10:23] Waiting 54s for openai/gpt-oss-120b token budget
-[22:11:22] Short script (General Slocum Disaster): main claim not found in the facts - writing again
-[22:11:31] Waiting 38s for openai/gpt-oss-120b token budget
-[22:12:15] Fact fix line 1: Incorrect tonnage and description of passengers
-[22:12:15] Fact fix line 3: Invented detail about lifeboats never lowering
-[22:12:15] Fact fix line 4: Incorrect reference to gas lamps
-[22:12:15] Fact check: 3 line(s) corrected (90 -> 92 words)
-[22:12:19] Title grammar: 'The Night the River Steamer Became a Inferno' -> 'The Night the River Steamer Became an Inferno'
-[22:12:34] Visuals 1/7
-[22:12:42] Visuals for 7/7 scenes - historical film 0, stock video 5, archive photos 2, other pictures 0 (AI-made 0)
-[22:12:42] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[22:14:04] Short ready: short0.mp4 (41.7s, 7 lines, 'The Night the River Steamer Became an Inferno')
-[22:14:06] Facts source: Wikipedia 'Titanic' (95415 chars)
-[22:14:06] Short 2 (one_night, round 1): Titanic Sinks (Wikipedia 'Titanic')
-[22:14:15] Waiting 37s for openai/gpt-oss-120b token budget
-[22:14:54] Fact fix line 2: The narration says the watertight doors close automatically, which is not supported by the facts; they were operated man
-[22:14:54] Fact check: 1 line(s) corrected (92 -> 93 words)
-[22:15:11] Visuals 1/8
-[22:15:32] Visuals for 8/8 scenes - historical film 0, stock video 4, archive photos 4, other pictures 0 (AI-made 0)
-[22:15:32] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[22:16:58] Short ready: short1.mp4 (44.3s, 8 lines, 'What Crushed the Unsinkable Night?')
-[22:17:00] Facts source: Wikipedia 'St. Francis Dam' (49917 chars)
-[22:17:00] Short 3 (strange_accident, round 1): St. Francis Dam Collapse (Wikipedia 'St. Francis Dam')
-[22:17:09] Waiting 31s for openai/gpt-oss-120b token budget
-[22:17:55] Fact fix line 0: Incorrect location of flooding; the dam burst flooded the Santa Clara Valley, not Los Angeles.
-[22:17:55] Fact fix line 2: Implies Mulholland ignored cracks; he actually inspected them and called them normal.
-[22:17:55] Fact fix line 3: Specifies an exact time not supported by the facts.
-[22:17:55] Fact check: 3 line(s) corrected (82 -> 84 words)
-[22:17:58] Waiting 54s for openai/gpt-oss-120b token budget
-[22:18:56] Title proof found in the article: 'Seconds after it began, little of the dam remained standing, other than the center section and wing wall.'
-[22:19:06] Visuals 1/7
-[22:19:25] Visuals for 7/7 scenes - historical film 0, stock video 4, archive photos 3, other pictures 0 (AI-made 0)
-[22:19:25] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[22:20:49] Short ready: short2.mp4 (41.2s, 7 lines, 'The Night the Concrete Wall Crumbled')
-[22:20:51] Shorts ready: 3
-[22:20:54] Uploaded https://youtu.be/Am2LprH-TRQ (private, publishes 2026-11-30T02:20:51Z)
-[22:20:56] Uploaded https://youtu.be/IrH0ACfEH7k (private, publishes 2026-11-30T07:20:51Z)
-[22:20:58] Uploaded https://youtu.be/b3ziuTnLR-Q (private, publishes 2026-11-30T12:20:51Z)
+[22:42:41] Topic promised by the last video: Operation Mincemeat
+[22:42:41] Topic (evergreen, series Secrets of War): Operation Mincemeat - best YouTube video 3,385,446 views, 19 over 100k
+[22:42:42] YouTube views for 'Wilhelm Gustloff sinking': best 3,532,294, 12 videos over 100k
+[22:42:42] Topic (evergreen, series Lost at Sea): Wilhelm Gustloff - best YouTube video 3,532,294 views, 12 over 100k
+[22:42:42] Facts source: Wikipedia 'MV Wilhelm Gustloff' (18403 chars)
+[22:42:42] Facts source: Wikipedia 'Operation Mincemeat' (37537 chars)
+[22:42:42] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[22:42:45] AI writer ok: groq openai/gpt-oss-120b
+[22:42:53] groq openai/gpt-oss-120b: empty answer
+[22:43:00] groq openai/gpt-oss-20b: empty answer
+[22:43:03] AI writer ok: groq qwen/qwen3.8-27b
+[22:43:03] Topic: Operation Mincemeat (evergreen) | Operation Mincemeat: Frozen Feet Almost Failed the Ruse | angle: The icy rescue of the corpse: how frozen feet almost doomed the ruse
+[22:43:06] Waiting 16s for openai/gpt-oss-120b token budget
+[22:43:28] AI writer ok: groq openai/gpt-oss-120b
+[22:43:28] Chapter 1 only 189 of ~330 words, asking for the full length
+[22:43:31] Waiting 21s for openai/gpt-oss-120b token budget
+[22:43:55] Chapter 1: 12 scenes
+[22:43:55] Chapter 2 only 188 of ~330 words, asking for the full length
+[22:43:58] Waiting 31s for openai/gpt-oss-120b token budget
+[22:44:33] Chapter 2: 13 scenes
+[22:44:36] Waiting 26s for openai/gpt-oss-120b token budget
+[22:45:06] Chapter 3 only 196 of ~330 words, asking for the full length
+[22:45:09] Waiting 36s for openai/gpt-oss-120b token budget
+[22:45:49] Chapter 3: 13 scenes
+[22:45:49] Chapter 4 only 188 of ~330 words, asking for the full length
+[22:45:52] Waiting 35s for openai/gpt-oss-120b token budget
+[22:46:31] Chapter 4: 13 scenes
+[22:46:34] Waiting 21s for openai/gpt-oss-120b token budget
+[22:46:58] Chapter 5: 13 scenes
+[22:46:58] Teaser: 4 lines (39 words)
+[22:47:01] Waiting 36s for openai/gpt-oss-120b token budget
+[22:47:40] Fact check: 0 line(s) corrected (1739 -> 1739 words)
+[22:47:43] groq openai/gpt-oss-120b: rate limit needs 165s - trying the next free model
+[22:47:46] AI writer ok: groq openai/gpt-oss-20b
+[22:47:46] Title not backed by the facts: 'Operation Mincemeat: Frozen Feet Almost Failed the Ruse' (Title implies the frozen feet nearly caused failure, which is not stated in the facts.)
+[22:47:49] groq openai/gpt-oss-120b: 429 rate limit, waiting 30s then retrying
+[22:48:21] AI writer ok: groq openai/gpt-oss-120b
+[22:48:21] Title backed by the facts after rewriting: 'Operation Mincemeat: Did Frozen Feet Almost Expose the Ruse?'
+[22:48:24] groq openai/gpt-oss-120b: rate limit needs 1535s - trying the next free model
+[22:48:32] AI writer ok: groq openai/gpt-oss-20b
+[22:48:32] Documentary extras: place -, journey -, people Ewen Montagu, Glyndwr Michael, John Bevan, year 1943
+[22:48:32] Statement read aloud: John Bevan: "in that case we shall have to get the body back and give it another swim..."
+[22:48:32] Story written with 15 AI requests
+[22:48:32] Voice for 70 scenes...
+[22:50:07] Voice: google, 8 requests for 70 scenes
+[22:50:07] Narration: 11.9 min
+[22:50:44] Caption sync: 1687/1776 words matched to the voice
+[22:50:44] Visuals...
+[22:50:44] Visuals 1/70
+[22:50:59] Visuals 11/70
+[22:51:13] Visuals 21/70
+[22:51:29] Visuals 31/70
+[22:51:41] Visuals 41/70
+[22:52:13] Visuals 51/70
+[22:52:37] Visuals 61/70
+[22:52:53] Visuals for 70/70 scenes - historical film 2, stock video 44, archive photos 18, other pictures 6 (AI-made 0)
+[22:52:53] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[22:52:54] Person card: Ewen Montagu (British intelligence analyst (1901–1985))
+[22:52:54] Person card: William Martin (Royal Marines officer) (Persona invented for Operation Mincemeat)
+[22:52:54] No free-licence photo for John Bevan - name card skipped
+[22:53:02] Newspaper: no free page found for Operation Mincemeat (1943)
+[22:53:02] No real newspaper page with the story's words was found - clipping skipped
+[22:53:02] Fact cards: 3
+[22:53:02] Scene clips...
+[22:53:05] Clip 1/70
+[22:53:59] Clip 11/70
+[22:55:00] Clip 21/70
+[22:56:25] Clip 31/70
+[22:57:22] Clip 41/70
+[22:58:28] Clip 51/70
+[22:59:48] Clip 61/70
+[23:01:07] Music: track.mp3 ['Music: "Gathering Darkness" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[23:04:39] Sound effects: boot click, camera click, camera shutter, chair creak, clock ticking, crackling ice, crowd cheers, dark drone, distant artillery, distant gulls, engine cough, engine rev, engine rumble, explosions distant, film projector, footsteps echo, footsteps wood, gavel thud, generator start, harbor bells, hea
+[23:04:43] Final long render...
+[23:36:14] Long video ready: 11.9 min, 0 shorts
