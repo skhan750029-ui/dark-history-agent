@@ -1,96 +1,80 @@
-[18:02:04] Topic promised by the last video: Operation Mincemeat
-[18:02:04] Topic (evergreen, series Secrets of War): Operation Mincemeat - best YouTube video 3,385,446 views, 19 over 100k
-[18:02:04] YouTube views for 'General Slocum disaster': best 422,777, 3 videos over 100k
-[18:02:04] Famous topic 'General Slocum' skipped: best YouTube video only 422,777 views
-[18:02:05] YouTube views for 'Andrea Doria sinking': best 3,179,125, 14 videos over 100k
-[18:02:05] Topic (evergreen, series Lost at Sea): Andrea Doria - best YouTube video 3,179,125 views, 14 over 100k
-[18:02:05] Facts source: Wikipedia 'SS Andrea Doria' (63483 chars)
-[18:02:06] Facts source: Wikipedia 'Operation Mincemeat' (37537 chars)
-[18:02:06] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[18:02:09] AI writer ok: groq openai/gpt-oss-120b
-[18:02:17] groq openai/gpt-oss-120b: empty answer
-[18:02:20] AI writer ok: groq openai/gpt-oss-20b
-[18:02:20] Topic: Operation Mincemeat (evergreen) | Operation Mincemeat: Frozen Feet That Almost Failed | angle: The frozen feet of the corpse forced a last‑minute improvisation that almost exposed the ruse.
-[18:02:23] Waiting 24s for openai/gpt-oss-120b token budget
-[18:02:53] AI writer ok: groq openai/gpt-oss-120b
-[18:02:53] Chapter 1 only 165 of ~330 words, asking for the full length
-[18:02:56] Waiting 21s for openai/gpt-oss-120b token budget
-[18:03:21] Chapter 1: 13 scenes
-[18:03:21] Chapter 2 only 161 of ~330 words, asking for the full length
-[18:03:24] Waiting 40s for openai/gpt-oss-120b token budget
-[18:04:08] Chapter 2: 13 scenes
-[18:04:11] Waiting 21s for openai/gpt-oss-120b token budget
-[18:04:39] Chapter 3: 13 scenes
-[18:04:39] Chapter 4: 12 scenes
-[18:04:42] Waiting 37s for openai/gpt-oss-120b token budget
-[18:05:22] Chapter 5: 13 scenes
-[18:05:22] Teaser: 4 lines (34 words)
-[18:05:22] Note: chapter 4 has no exact year in it
-[18:05:25] Waiting 45s for openai/gpt-oss-120b token budget
-[18:06:13] Fact fix line 5: Rank and title inaccurate
-[18:06:13] Fact fix line 7: No source for temperature warning
-[18:06:13] Fact fix line 8: Heater source not documented
-[18:06:13] Fact fix line 15: Submarine did not surface off Spain on 30 April
-[18:06:13] Fact fix line 17: Date of planning session incorrect
-[18:06:13] Fact fix line 28: Rumor about German spy unsupported
-[18:06:13] Fact fix line 29: Hidden note about Lisbon invented
-[18:06:13] Fact fix line 30: Fisherman's name invented
-[18:06:13] Fact fix line 36: Adolf Clauss and his role not in source
-[18:06:13] Fact fix line 58: Temperature detail not in source
-[18:06:13] Fact fix line 60: Spanish handing of originals to Germans unsupported
-[18:06:13] Fact check: 11 line(s) corrected (1581 -> 1568 words)
-[18:06:17] Title not backed by the facts: 'Operation Mincemeat: Frozen Feet That Almost Failed' (Implies the frozen feet caused the operation to almost fail, which the facts do not state.)
-[18:06:20] Waiting 55s for openai/gpt-oss-120b token budget
-[18:07:16] Title backed by the facts after rewriting: 'Operation Mincemeat: Frozen Feet Defrosted, Mission Succeeds'
-[18:07:21] Documentary extras: place Huelva, journey -, people Ewen Montagu, Charles Cholmondeley, Glyndwr Michael, Winston Churchill, year -
-[18:07:21] Statement read aloud: Bentley Purchase: "I should think bodies are the only commodities not in short supply at the moment..."
-[18:07:21] Statement read aloud: Michael Howard: "perhaps the most successful single deception operation of the entire war..."
-[18:07:21] Story written with 12 AI requests
-[18:07:21] Voice for 71 scenes...
-[18:08:46] Voice: google, 9 requests for 71 scenes
-[18:08:46] Narration: 10.9 min
-[18:09:06] Caption sync: 1538/1630 words matched to the voice
-[18:09:06] Visuals...
-[18:09:07] Visuals 1/71
-[18:09:29] Commons film skip File:Medical aspect, Hiroshima, Japan, 1946-03-23, 342-USAF-11034.ogv: could not convert string to float: 'N/A'
-[18:09:35] Commons film skip File:MT3897 - President Bush is Interviewed Regarding his World War Two Service - 02 June 1992.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:35] Commons film skip File:MT3192 President Bush Discusses His World War Two Experiences During an Address to POW-MIA Families.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:35] Commons film skip File:"The Negro Soldier" 1944.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:35] Commons film skip File:Why We Fight- Prelude to War.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:37] Scene 10 archive failed: HTTP Error 429: Your bot is making too many requests. Please reduce your request rate or contact bot-traffic@wikimedia.org (f263c81)
-[18:09:37] Visuals 11/71
-[18:09:45] Commons film skip File:Hiroshima Aftermath 1946 USAF Film.ogv: could not convert string to float: 'N/A'
-[18:09:52] Commons film skip File:Wallis Island 1943 US navy footage.ogv: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:52] Commons film skip File:"The Negro Soldier" 1944.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:52] Commons film skip File:Why We Fight- Prelude to War.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:52] Commons film skip File:Hiroshima Aftermath 1946 USAF Film.ogv: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:52] Commons film skip File:Physical damage, blast effect, Hiroshima, 1946-03-13 ~ 1946-04-08, 342-USAF-11071.ogv: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:53] Commons film skip File:Biking on Midway Atoll (54654726264).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:09:53] Commons film skip File:Library Stock Shot -253 (Tuskeegee Institute in WWII).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:11:11] Commons film skip File:Landing Craft Repair Base, Wallis Island, 1943.ogv: could not convert string to float: 'N/A'
-[18:11:12] Commons film skip File:"KNOW YOUR ENEMY JAPAN!" WWII TRAINING & PROPAGANDA FILM.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:11:20] Visuals 21/71
-[18:11:38] Visuals 31/71
-[18:11:53] Visuals 41/71
-[18:12:11] Visuals 51/71
-[18:12:24] Visuals 61/71
-[18:12:37] Visuals 71/71
-[18:12:37] Visuals for 71/71 scenes - historical film 1, stock video 46, archive photos 18, other pictures 6 (AI-made 0)
-[18:12:37] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[18:12:54] Globe: zoom to Huelva (37.25, -6.95)
-[18:12:54] Person card: Ewen Montagu (British intelligence analyst (1901–1985))
-[18:12:55] Person card: Winston Churchill (British statesman and writer (1874–1965))
-[18:12:55] Fact cards: 2
-[18:12:55] Scene clips...
-[18:12:56] Clip 1/71
-[18:13:37] Clip 11/71
-[18:14:20] Clip 21/71
-[18:15:06] Clip 31/71
-[18:15:53] Clip 41/71
-[18:16:40] Clip 51/71
-[18:17:31] Clip 61/71
-[18:18:08] Clip 71/71
-[18:18:10] Music: track.mp3 ['Music: "Dark Fog" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[18:21:14] Sound effects: camera click, cigar ash, click clack, clock ticking, cold wind, crowd murmur, dark drone, distant train, engine roar, engine rumble, fabric rustle, fabric swish, footsteps rain, footsteps wood, hissing, map rustle, metal clank, metal clink, murmur crowd, murmuring voices, ocean waves, ominous wind, 
-[18:21:17] Final long render...
-[18:36:57] Long video ready: 10.9 min, 0 shorts
+[18:45:17] Topic promised by the last video: Operation Mincemeat
+[18:45:17] Topic (evergreen, series Secrets of War): Operation Mincemeat - best YouTube video 3,385,446 views, 19 over 100k
+[18:45:17] Famous topic 'General Slocum' skipped: best YouTube video only 422,777 views
+[18:45:17] Topic (evergreen, series Lost at Sea): Andrea Doria - best YouTube video 3,179,125 views, 14 over 100k
+[18:45:17] Facts source: Wikipedia 'SS Andrea Doria' (63483 chars)
+[18:45:17] Facts source: Wikipedia 'Operation Mincemeat' (37537 chars)
+[18:45:17] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[18:45:20] AI writer ok: groq openai/gpt-oss-120b
+[18:45:28] Topic: Operation Mincemeat (evergreen) | Operation Mincemeat: Frozen Feet Nearly Foiled the Ruse | angle: The near‑failure caused by the corpse's frozen feet and the desperate heating solution that saved the deception
+[18:45:31] Waiting 29s for openai/gpt-oss-120b token budget
+[18:46:06] Chapter 1: 12 scenes
+[18:46:06] Chapter 2: 12 scenes
+[18:46:09] Waiting 30s for openai/gpt-oss-120b token budget
+[18:46:45] Chapter 3: 13 scenes
+[18:46:45] Chapter 4: 12 scenes
+[18:46:48] Waiting 25s for openai/gpt-oss-120b token budget
+[18:47:17] Chapter 5: 12 scenes
+[18:47:17] Teaser: 4 lines (38 words)
+[18:47:17] Note: chapter 4 has no exact year in it
+[18:47:20] Waiting 33s for openai/gpt-oss-120b token budget
+[18:47:54] Fact check: 0 line(s) corrected (1349 -> 1349 words)
+[18:47:57] Waiting 49s for openai/gpt-oss-120b token budget
+[18:48:47] Title not backed by the facts: 'Operation Mincemeat: Frozen Feet Nearly Foiled the Ruse' (Implies the frozen feet almost ruined the operation, which is not stated in the facts.)
+[18:48:51] Title not backed by the facts: 'Operation Mincemeat: Did Frozen Feet Threaten the Deception?' (The title claims frozen feet threatened the deception, which is not mentioned in the source facts.)
+[18:48:54] Title not backed by the facts: 'Operation Mincemeat: Did Cold Feet Endanger the Ruse?' (The title implies a claim about "cold feet" endangering the ruse, which is not mentioned in the source facts.)
+[18:48:54] Story attempt 1 failed: title could not be backed by the facts - not uploading: 'Operation Mincemeat: Did Cold Feet Endanger the Ruse?'
+[18:48:54] Topic promised by the last video: Operation Mincemeat
+[18:48:54] Topic (evergreen, series Secrets of War): Operation Mincemeat - best YouTube video 3,385,446 views, 19 over 100k
+[18:48:54] Famous topic 'General Slocum' skipped: best YouTube video only 422,777 views
+[18:48:54] Topic (evergreen, series Lost at Sea): Andrea Doria - best YouTube video 3,179,125 views, 14 over 100k
+[18:48:55] Facts source: Wikipedia 'SS Andrea Doria' (63483 chars)
+[18:48:55] Facts source: Wikipedia 'Operation Mincemeat' (37537 chars)
+[18:48:57] Waiting 40s for openai/gpt-oss-120b token budget
+[18:49:40] Topic: Operation Mincemeat (evergreen) | Operation Mincemeat: The Frozen Feet That Almost Failed | angle: The frozen feet of the corpse forced a last‑minute improvisation that almost doomed the whole deception.
+[18:49:43] Waiting 24s for openai/gpt-oss-120b token budget
+[18:50:14] Chapter 1: 13 scenes
+[18:50:14] Chapter 2: 12 scenes
+[18:50:17] Waiting 34s for openai/gpt-oss-120b token budget
+[18:50:56] Chapter 3: 13 scenes
+[18:50:56] Chapter 4 only 192 of ~330 words, asking for the full length
+[18:50:59] Waiting 37s for openai/gpt-oss-120b token budget
+[18:51:39] Chapter 4: 13 scenes
+[18:51:42] Waiting 41s for openai/gpt-oss-120b token budget
+[18:52:26] Chapter 5: 13 scenes
+[18:52:26] Teaser: 4 lines (42 words)
+[18:52:29] Waiting 41s for openai/gpt-oss-120b token budget
+[18:53:11] Fact check: 0 line(s) corrected (1632 -> 1632 words)
+[18:53:14] Waiting 55s for openai/gpt-oss-120b token budget
+[18:54:10] Title not backed by the facts: 'Operation Mincemeat: The Frozen Feet That Almost Failed' (Implies the frozen feet caused the operation to almost fail, which the facts do not state)
+[18:54:14] Title not backed by the facts: 'Operation Mincemeat: Did Frozen Feet Threaten the Deception?' (The title suggests frozen feet threatened the operation, but the source facts never mention feet or cold conditions.)
+[18:54:18] Title not backed by the facts: 'Operation Mincemeat: Did Cold Feet Endanger the Ruse?' (The title implies a claim about "cold feet" endangering the operation, which is not mentioned in the source facts.)
+[18:54:18] Story attempt 2 failed: title could not be backed by the facts - not uploading: 'Operation Mincemeat: Did Hesitation Threaten the Deception?'
+[18:54:18] Topic promised by the last video: Operation Mincemeat
+[18:54:18] Topic (evergreen, series Secrets of War): Operation Mincemeat - best YouTube video 3,385,446 views, 19 over 100k
+[18:54:18] Famous topic 'General Slocum' skipped: best YouTube video only 422,777 views
+[18:54:18] Topic (evergreen, series Lost at Sea): Andrea Doria - best YouTube video 3,179,125 views, 14 over 100k
+[18:54:19] Facts source: Wikipedia 'SS Andrea Doria' (63483 chars)
+[18:54:19] Facts source: Wikipedia 'Operation Mincemeat' (37537 chars)
+[18:54:21] Waiting 35s for openai/gpt-oss-120b token budget
+[18:55:07] groq openai/gpt-oss-120b: empty answer
+[18:55:10] AI writer ok: groq openai/gpt-oss-20b
+[18:55:10] Topic: Operation Mincemeat (evergreen) | Operation Mincemeat: Frozen Feet Almost Expose Ruse | angle: The frozen feet of the corpse forced a last‑minute improvisation that almost exposed the whole ruse
+[18:55:13] Waiting 26s for openai/gpt-oss-120b token budget
+[18:55:45] AI writer ok: groq openai/gpt-oss-120b
+[18:55:45] Chapter 1: 13 scenes
+[18:55:45] Chapter 2: 13 scenes
+[18:55:48] Waiting 42s for openai/gpt-oss-120b token budget
+[18:56:34] Chapter 3: 14 scenes
+[18:56:34] Chapter 4: 13 scenes
+[18:56:37] Waiting 41s for openai/gpt-oss-120b token budget
+[18:57:21] Chapter 5: 13 scenes
+[18:57:21] Teaser: 4 lines (37 words)
+[18:57:24] Waiting 37s for openai/gpt-oss-120b token budget
+[18:58:04] Fact check: 0 line(s) corrected (1474 -> 1474 words)
+[18:58:08] Title not backed by the facts: 'Operation Mincemeat: Frozen Feet Almost Expose Ruse' (Implies the frozen feet nearly exposed the ruse, which is not stated in the facts.)
+[18:58:11] Waiting 56s for openai/gpt-oss-120b token budget
+[18:59:08] Title not backed by the facts: 'Operation Mincemeat: Did Frozen Feet Threaten the Deception?' (The source never mentions frozen feet or any threat from the body’s condition.)
+[18:59:12] Title not backed by the facts: 'Operation Mincemeat: Did Frozen Feet Threaten the Deception?' (The title implies frozen feet threatened the operation, which is not mentioned in the source facts.)
+[18:59:12] Story attempt 3 failed: title could not be backed by the facts - not uploading: 'Operation Mincemeat: Did Frozen Feet Almost Expose the Ruse?'
+[18:59:12] FAILED: Could not write a story
