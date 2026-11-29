@@ -16,6 +16,15 @@ on:
         type: choice
         options: ["yes", "no"]
         default: "yes"
+      make:
+        description: "What to make: auto (Mon/Wed/Fri documentary, else Shorts) / long / shorts"
+        type: choice
+        options: ["auto", "long", "shorts"]
+        default: "auto"
+      shorts:
+        description: "How many Shorts (empty = 3)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -41,6 +50,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core
+          # free OCR: finds the key line on a real old newspaper page so it can be highlighted
+          sudo apt-get install -y -qq tesseract-ocr || echo "tesseract not installed - no newspaper clippings"
           pip install -q pillow
           # free backup voice (no key, no quota) for when Google TTS fails or its trial/billing ends
           pip install -q edge-tts || echo "edge-tts not installed - no backup voice"
@@ -75,6 +86,8 @@ jobs:
           AI_PICTURES: ${{ vars.AI_PICTURES }}
           TOPIC_MODE: ${{ vars.TOPIC_MODE }}
           MIN_TOP_VIEWS: ${{ vars.MIN_TOP_VIEWS }}
+          MAKE: ${{ inputs.make || 'auto' }}
+          SHORTS_COUNT: ${{ inputs.shorts || vars.SHORTS_COUNT || '3' }}
         # the run's log is also saved to data/last_run.log so it can be read without opening Actions
         run: |
           set -o pipefail

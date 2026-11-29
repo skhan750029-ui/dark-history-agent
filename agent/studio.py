@@ -43,6 +43,18 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import docfx  # noqa: E402  documentary graphics (globe, newspaper clippings, cards, real photos)
+
+
+
+class _Here:  # gives docfx this module's helpers (http, run, log, font, ...) however studio was loaded
+    def __getattr__(self, k):
+        return globals()[k]
+
+
+docfx.bind(_Here())
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = ROOT / "out"
@@ -1073,6 +1085,104 @@ NARRATION:
     return n, ""
 
 
+def teaser_scenes(outline):
+    """The documentary teaser: 3 flash-forward lines (fast, each with a hit) + the big question. The fact
+    check that follows checks them like every other line."""
+    items = [t for t in outline.get("teaser") or [] if isinstance(t, dict) and text(t.get("text"))][:3]
+    q = text(outline.get("big_question"))
+    if len(items) < 2 or not q:
+        return []
+    out = [{"ur": text(t["text"]), "type": "video", "query": text(t.get("query")) or outline.get("hook_query") or
+            "dark storm night", "query2": "dark storm night", "film": text(t.get("film")), "archive": "",
+            "prompt": outline.get("thumbnail_prompt", ""), "sfx": "dark drone", "hit": True, "chapter": 0,
+            "teaser": True} for t in items]
+    out.append({"ur": q if q.endswith("?") else q.rstrip(".") + "?", "type": "video",
+                "query": outline.get("hook_query") or "dark storm night", "query2": "dark fog night",
+                "film": outline.get("hook_film", ""), "archive": "", "prompt": outline.get("thumbnail_prompt", ""),
+                "sfx": "dark drone", "hit": True, "chapter": 0, "teaser": True})
+    return out
+
+
+def doc_extras(outline, scenes, full, name):
+    """One AI request, every answer checked against the article:
+    place of the story (globe), journey (route line), real people (photo + name card), words a newspaper of
+    the time printed (clipping), the year, and real statements quoted in the article (second voice)."""
+    cands = docfx.quote_candidates(full)
+    qlist = "\n".join(f"{k}. \"{c['quote']}\"\n   PARAGRAPH: {c['para'][:500]}" for k, c in enumerate(cands)) or "(none)"
+    got = ask_json(f"""For the history documentary about "{name}", read the FACTS and answer ONLY from them.
+FACTS (Wikipedia):
+{relevant_facts(full, name, 6000)}
+
+QUOTED PASSAGES in the article:
+{qlist}
+
+Return ONLY JSON:
+{{"place": {{"name": "the town/sea/region where it happened, as named in the FACTS", "wikipedia": "its exact English Wikipedia article title"}},
+"route": {{"from": "start place of a journey in the story (or empty if there is no journey)", "from_wikipedia": "...", "to": "destination", "to_wikipedia": "..."}},
+"people": [{{"name": "full name of a real person central to the story, as written in the FACTS", "wikipedia": "exact Wikipedia article title of that person"}}],
+"year": 1912,
+"news_words": ["2-3 single words a newspaper of that time would print about it, e.g. the ship's or town's name"],
+"quotes": [{{"n": 0, "speaker": "full name of the real person who said or wrote it (from its PARAGRAPH)", "year": "year they said it, from the PARAGRAPH, or empty", "gender": "male or female"}}]}}
+Rules: max 4 people, max 3 quotes. A quote only if its PARAGRAPH clearly says WHO said or wrote it - never
+guess a speaker; skip quotes by modern historians or writers about the event. Use empty values when unsure.""",
+                   keys=("place",), max_tokens=1500)
+    low = full.lower()
+    seen = lambda s: bool(s) and s.lower() in low
+    place = got.get("place") if isinstance(got.get("place"), dict) else {}
+    outline["place"] = {"name": text(place.get("name")), "wikipedia": text(place.get("wikipedia"))} \
+        if seen(text(place.get("name"))) else {}
+    r = got.get("route") if isinstance(got.get("route"), dict) else {}
+    outline["route"] = {k: text(r.get(k)) for k in ("from", "from_wikipedia", "to", "to_wikipedia")} \
+        if seen(text(r.get("from"))) and seen(text(r.get("to"))) else {}
+    people = [p for p in got.get("people") or [] if isinstance(p, dict) and seen(text(p.get("name")))]
+    outline["people"] = [{"name": text(p["name"]), "wikipedia": text(p.get("wikipedia")) or text(p["name"])}
+                         for p in people[:4]]
+    try:
+        year = int(got.get("year"))
+    except (TypeError, ValueError):
+        year = 0
+    outline["year"] = year if year and str(year) in full else 0
+    outline["news_words"] = [w for w in (text(x) for x in got.get("news_words") or []) if seen(w)][:3] or \
+        [topic_word(name)]
+    outline["full_facts"] = full
+    log(f"Documentary extras: place {outline['place'].get('name') or '-'}, journey "
+        f"{(outline['route'].get('from') + ' -> ' + outline['route'].get('to')) if outline['route'] else '-'}, "
+        f"people {', '.join(p['name'] for p in outline['people']) or '-'}, year {outline['year'] or '-'}")
+    # real statements: word for word from the article, only with a named speaker in the same paragraph
+    added = 0
+    for q in got.get("quotes") or []:
+        try:
+            c = cands[int(q.get("n"))]
+        except (TypeError, ValueError, IndexError, AttributeError):
+            continue
+        speaker = text(q.get("speaker"))
+        last = speaker.split()[-1] if speaker else ""
+        if len(last) < 3 or last.lower() not in c["para"].lower() or added >= 3:
+            continue
+        yr = text(q.get("year"))
+        yr = yr if re.fullmatch(r"1[0-9]{3}|20[0-2][0-9]", yr) and yr in c["para"] else ""
+        # after the scene that talks most about the same thing (never inside the teaser / ending)
+        words = {w for w in re.findall(r"[a-z]{5,}", c["para"].lower())}
+        best, score = None, 0
+        for i, sc in enumerate(scenes):
+            if sc.get("teaser") or sc.get("cold_open") or sc.get("outro") or sc.get("quote"):
+                continue
+            s = len(words & set(re.findall(r"[a-z]{5,}", sc["ur"].lower())))
+            if s > score:
+                best, score = i, s
+        if best is None or score < 2:
+            continue
+        anchor = scenes[best]
+        scenes.insert(best + 1, {"ur": c["quote"], "type": "archive", "query": anchor.get("query", ""),
+                                 "query2": anchor.get("query2", ""), "film": "", "archive": speaker,
+                                 "prompt": "", "sfx": anchor.get("sfx", "none"), "hit": False,
+                                 "chapter": anchor["chapter"], "voice": "quote",
+                                 "quote": {"speaker": speaker, "year": yr,
+                                           "gender": "female" if text(q.get("gender")).lower() == "female" else "male"}})
+        added += 1
+        log(f"Statement read aloud: {speaker}{' (' + yr + ')' if yr else ''}: \"{c['quote'][:80]}...\"")
+
+
 VISUAL_RULES = """The picture on screen MUST show what the narration of that scene says, in the era and
 place of the story. This is a VIDEO documentary: almost every scene is a real moving video clip.
 For every scene choose the visual:
@@ -1329,6 +1439,9 @@ the scene mid-action), shock fact, direct challenge ("You have heard this story 
 2 points each for: understood in one listen (under 20 words) / creates a question or tension / specific
 (name, date, place) / matches the title + thumbnail promise / true and verifiable. Use the best as "hook";
 if none scores 7+, rewrite until one does.
+TEASER (like a TV documentary): the video opens with 3 short flash-forward lines to the most dramatic TRUE
+moments of later chapters, then the big question - about 20-30 seconds - and only then the story starts
+from the beginning. Every teaser line must be backed by the FACTS.
 TITLE + THUMBNAIL are ONE pair: the title STARTS with the famous name exactly - "{name}: " - then the angle
 (so people searching the name find it), under 60 characters in total. After the name, prefer our two
 best-performing styles when they fit truthfully: "The Night the ..." (e.g. "Hindenburg: The Night the Sky
@@ -1342,6 +1455,8 @@ Return ONLY JSON:
   "angle_quote": "8-25 words copied EXACTLY from the FACTS that support the angle",
   "hooks": [{{"type": "curiosity gap", "text": "...", "score": 8}}, "... 5 in total"],
   "hook": "the best-scoring hook (rules above)",
+  "teaser": [{{"text": "flash-forward line, max 12 words, to one of the most dramatic TRUE moments of a LATER chapter (from the FACTS)", "query": "2-4 English words for stock footage of that moment", "film": "2-4 words for real old film of it on Wikimedia Commons, or empty"}}, "... 3 in total, from 3 different later chapters"],
+  "big_question": "the one big question this video answers, max 14 words, ends with ?",
   "hook_query": "2-4 English words for the most dramatic stock-footage shot to open the video",
   "hook_film": "2-4 English words for real historical film of this event on Wikimedia Commons, or empty",
   "question": "the central question of the video",
@@ -1493,7 +1608,11 @@ Return ONLY JSON with one entry per chapter, in order:
     # cold open: the hook line is always the very first thing heard, over the most dramatic shot
     opening = [s for s in scenes[:4] if s["chapter"] == 0]
     scenes = [s for s in scenes if s not in opening or not (GREETING.search(s["ur"]) or CHANNEL.lower() in s["ur"].lower())]
-    if outline["hook"]:
+    teaser = teaser_scenes(outline)
+    if teaser:  # documentary teaser: 3 flash-forwards to the most dramatic moments + the big question
+        scenes = teaser + scenes
+        log(f"Teaser: {len(teaser)} lines ({sum(len(s['ur'].split()) for s in teaser)} words)")
+    elif outline["hook"]:
         scenes.insert(0, {"ur": outline["hook"], "type": "video", "query": outline["hook_query"],
                           "query2": "dark storm night", "film": outline["hook_film"], "archive": "", "prompt":
                           outline["thumbnail_prompt"], "sfx": "dark drone", "hit": True, "chapter": 0,
@@ -1510,6 +1629,12 @@ Return ONLY JSON with one entry per chapter, in order:
     outline["title"] = verify_title(outline["title"], full, name)
     if scenes and scenes[0].get("cold_open"):
         outline["hook"] = scenes[0]["ur"]  # the Shorts and title checks use the corrected cold open
+    # documentary extras (globe place, journey, real people, newspaper words, real statements) - all
+    # checked against the article; the statements are inserted word for word, after the fact check
+    try:
+        doc_extras(outline, scenes, full, name)
+    except Exception as e:
+        log(f"Documentary extras skipped: {str(e)[:200]}")
     # last words of every video: a true "next time" + a reason to subscribe (added after the fact check,
     # which only knows this story's facts)
     nt = (outline.get("next") or {}).get("teaser")
@@ -1652,12 +1777,35 @@ def google_tts(text, path):
     raise RuntimeError(f"Google TTS failed: {last}")
 
 
+# a real statement from the article is read in a second, different voice (never the narrator's)
+QUOTE_VOICES = {"male": (os.getenv("QUOTE_VOICE_MALE") or "en-GB-Chirp3-HD-Algenib", "en-GB-RyanNeural"),
+                "female": (os.getenv("QUOTE_VOICE_FEMALE") or "en-GB-Chirp3-HD-Gacrux", "en-GB-SoniaNeural")}
+
+
+def quote_tts(text, path, gender="male"):
+    g_voice, e_voice = QUOTE_VOICES.get(gender, QUOTE_VOICES["male"])
+    if os.getenv("GOOGLE_TTS_KEY"):
+        saved = list(TTS_VOICES)
+        try:
+            TTS_VOICES[:] = [g_voice, g_voice.replace("en-GB", "en-US")]
+            return google_tts(text, path)
+        except Exception as e:
+            log(f"Statement voice (Google) failed: {str(e)[:120]} - using the free second voice")
+        finally:
+            TTS_VOICES[:] = saved
+    import asyncio
+    import edge_tts
+    asyncio.run(edge_tts.Communicate(text, e_voice, rate="-4%").save(str(path)))
+
+
 def tts_chunks(scenes):
-    """Groups scenes into passages: same chapter and under the TTS request size limit."""
+    """Groups scenes into passages: same chapter, same voice (a statement read aloud is its own passage)
+    and under the TTS request size limit."""
     chunks, cur, size = [], [], 0
     for i, sc in enumerate(scenes):
         b = len(sc["ur"].encode()) + 1
-        if cur and (scenes[cur[-1]]["chapter"] != sc["chapter"] or size + b > TTS_CHUNK_BYTES):
+        if cur and (scenes[cur[-1]]["chapter"] != sc["chapter"] or size + b > TTS_CHUNK_BYTES
+                    or scenes[cur[-1]].get("voice") != sc.get("voice") or sc.get("voice")):
             chunks.append(cur)
             cur, size = [], 0
         cur.append(i)
@@ -1701,7 +1849,9 @@ def narrate(scenes, work, offline):
             for k, idx in enumerate(chunks):
                 text = " ".join(speakable(scenes[i]["ur"]) for i in idx)
                 raw = work / f"vo_{k:03d}.mp3"
-                if engine == "offline":
+                if scenes[idx[0]].get("voice") == "quote" and engine != "offline":
+                    quote_tts(text, raw, (scenes[idx[0]].get("quote") or {}).get("gender", "male"))
+                elif engine == "offline":
                     run(["ffmpeg", "-y", "-f", "lavfi", "-i", "sine=f=180:r=24000", "-af", "volume=0.05",
                          "-t", f"{max(2.5, len(text) / 14):.2f}", raw])
                 elif engine == "gemini":
@@ -2571,6 +2721,18 @@ def chunk_captions(scenes, starts, durs, t0=0.0, t1=1e9):
     return items
 
 
+def with_overlays(clip, overlays, dur):
+    """The scene clip with its cards burned in (a card problem only loses the card, never the scene)."""
+    if not overlays:
+        return clip
+    out = clip.with_name(clip.stem + "_o.mp4")
+    try:
+        return docfx.apply_overlays(clip, overlays, dur, out)
+    except Exception as e:
+        log(f"Cards on {clip.name} skipped: {str(e)[:200]}")
+        return clip
+
+
 def render_long(story, work, offline):
     scenes = story["scenes"]
     log(f"Voice for {len(scenes)} scenes...")
@@ -2582,25 +2744,31 @@ def render_long(story, work, offline):
 
     log("Visuals...")
     credits = gather_visuals(scenes, work, offline, durs)
+    try:  # documentary graphics: globe, real newspaper clipping, real people, fact/chapter/statement cards
+        credits += docfx.enhance(story, scenes, durs, work, offline)
+    except Exception as e:
+        log(f"Documentary graphics skipped: {str(e)[:300]}")
 
     log("Scene clips...")
     clips = []
     for i, (sc, du) in enumerate(zip(scenes, durs)):
         clip = work / f"c_{i:03d}.mp4"
+        ovs = sc.get("overlays") or []
         if sc["kind"] == "video":
             if sc.get("asset2"):  # two shots in one scene: cut halfway (frame-exact so the timing stays)
                 half = round(du / 2 * FPS) / FPS
                 video_clip(sc["asset"], half, clip, idx=i)
-                clips.append(clip)
+                clips.append(with_overlays(clip, ovs, half))
                 clip = work / f"c_{i:03d}b.mp4"
                 video_clip(sc["asset2"], du - half, clip, idx=i + 1)
+                ovs = []
             else:
                 video_clip(sc["asset"], du, clip, idx=i)
         else:
             fr = work / f"f_{i:03d}.jpg"
             still_frame(sc["asset"], fr, W, H)
             animate_still(fr, du, i, clip)
-        clips.append(clip)
+        clips.append(with_overlays(clip, ovs, du))
         if i % 10 == 0:
             log(f"Clip {i + 1}/{len(scenes)}")
     starts, t = [], 0.0
@@ -3431,7 +3599,8 @@ def main():
     ap.add_argument("--script")
     a = ap.parse_args()
     DATA.mkdir(exist_ok=True)
-    long_day = bool(a.script) or long_video_day()
+    make = (os.getenv("MAKE") or "auto").strip().lower()  # manual runs: "long" / "shorts" / "auto" (schedule)
+    long_day = bool(a.script) or make == "long" or (make != "shorts" and long_video_day())
     log_f = DATA / "upload_log.csv"
     marker = ",long," if long_day else ",short,"
     if (os.getenv("RUN_EVENT") == "schedule" and not (a.no_upload or a.offline or a.script) and log_f.exists()
