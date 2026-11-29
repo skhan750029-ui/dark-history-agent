@@ -1164,7 +1164,7 @@ def teaser_scenes(outline):
         return []
     out = [{"ur": text(t["text"]), "type": "video", "query": text(t.get("query")) or outline.get("hook_query") or
             "dark storm night", "query2": "dark storm night", "film": text(t.get("film")), "archive": "",
-            "prompt": outline.get("thumbnail_prompt", ""), "sfx": "dark drone", "hit": True, "chapter": 0,
+            "prompt": text(t.get("prompt")) or text(t["text"]), "sfx": "dark drone", "hit": True, "chapter": 0,
             "teaser": True} for t in items]
     out.append({"ur": q if q.endswith("?") else q.rstrip(".") + "?", "type": "video",
                 "query": outline.get("hook_query") or "dark storm night", "query2": "dark fog night",
@@ -1272,7 +1272,8 @@ guess a speaker; skip quotes by modern historians or writers about the event. Us
         # when one exists) - never a search for the speaker's name, which finds e.g. a Bentley car
         scenes.insert(best + 1, {"ur": c["quote"], "type": "video", "query": anchor.get("query", ""),
                                  "query2": anchor.get("query2", ""), "film": anchor.get("film", ""), "archive": "",
-                                 "prompt": "", "sfx": anchor.get("sfx", "none"), "hit": False,
+                                 "prompt": anchor.get("prompt", ""), "motion": anchor.get("motion", "none"),
+                                 "sfx": anchor.get("sfx", "none"), "hit": False,
                                  "chapter": anchor["chapter"], "voice": "quote",
                                  "quote": {"speaker": speaker, "year": yr,
                                            "gender": "female" if text(q.get("gender")).lower() == "female" else "male"}})
@@ -1301,8 +1302,12 @@ For every scene choose the visual:
   "1920s steamship harbor", "World War II bomber"). Before 1895 or nothing fitting: "".
 - The clip must SHOW what the line says (the object, place or action named in it), not just a mood.
 - "archive": 2-5 English words to search Wikimedia Commons photos (names, places, years).
-- "prompt": English prompt for an AI picture of the scene (backup only): subject, era, place, lighting.
-  Photorealistic cinematic film still, moody, 35mm. No text, no gore, no real faces in close-up."""
+- "prompt": a DETAILED English prompt (25-45 words) for a painted-realistic picture of exactly what this
+  line says: the subject and action, the era (year), the place, clothing and uniforms of that time, the
+  light (dawn, lamplight, moonlight...), the weather and the mood. NEVER a named real person's face: show
+  real people only from behind, in silhouette, as hands, or show the objects/places instead. Never write a
+  real person's name in the prompt. No text, no gore.
+- "motion": the living detail of the picture: "rain", "snow", "fog", "smoke", "fire", "waves" or "none"."""
 
 SFX_RULES = """Sound design for every scene (like a real documentary editor):
 - "sfx": the real background sound of what is on screen, 1-3 simple English words, e.g.
@@ -1462,6 +1467,7 @@ def scene_list(ch):
         sc["query"] = sc["query"] or sc["query2"] or "dark fog night"
         sc["sfx"] = sc["sfx"] or "dark drone"
         sc["hit"] = sc.get("hit") in (True, "true", "True", 1)
+        sc["motion"] = text(sc.get("motion"), "none").lower()
         out.append(sc)
     return out
 
@@ -1560,7 +1566,7 @@ Return ONLY JSON:
   "angle_quote": "8-25 words copied EXACTLY from the FACTS that support the angle",
   "hooks": [{{"type": "curiosity gap", "text": "...", "score": 8}}, "... 5 in total"],
   "hook": "the best-scoring hook (rules above)",
-  "teaser": [{{"text": "flash-forward line, max 12 words, to one of the most dramatic TRUE moments of a LATER chapter (from the FACTS)", "query": "2-4 English words for stock footage of that moment", "film": "2-4 words for real old film of it on Wikimedia Commons, or empty"}}, "... 3 in total, from 3 different later chapters"],
+  "teaser": [{{"text": "flash-forward line, max 12 words, to one of the most dramatic TRUE moments of a LATER chapter (from the FACTS)", "query": "2-4 English words for stock footage of that moment", "film": "2-4 words for real old film of it on Wikimedia Commons, or empty", "prompt": "25-45 word picture prompt of that moment: subject, era, place, clothing, light, mood - no real person's name or face"}}, "... 3 in total, from 3 different later chapters"],
   "big_question": "the one big question this video answers, max 14 words, ends with ?",
   "hook_query": "2-4 English words for the most dramatic stock-footage shot to open the video",
   "hook_film": "2-4 English words for real historical film of this event on Wikimedia Commons, or empty",
@@ -1673,7 +1679,7 @@ Follow each chapter's ROLE exactly. Every chapter names at least one exact perso
 {SFX_RULES}
 Return ONLY JSON with one entry per chapter, in order:
 {{"chapters": [{{"scenes": [{{"ur": "narration", "type": "video|archive|image", "query": "...", "query2": "...",
-"film": "", "archive": "...", "prompt": "...", "sfx": "...", "hit": false}}]}}]}}""",
+"film": "", "archive": "...", "prompt": "...", "motion": "none", "sfx": "...", "hit": false}}]}}]}}""",
                         max_tokens=min(6000, 1200 + int(len(batch) * words_per_ch * 5)))
         got = part.get("chapters")
         if not isinstance(got, list):  # answer came back as one flat {"scenes": [...]}
@@ -1752,7 +1758,8 @@ Return ONLY JSON with one entry per chapter, in order:
            f"Subscribe to {CHANNEL} for the next true story history tried to forget.")
     last = scenes[-1] if scenes else {}
     scenes.append({"ur": end, "type": "video", "query": last.get("query") or "dark storm night",
-                   "query2": "dark fog night", "film": "", "archive": "", "prompt": outline["thumbnail_prompt"],
+                   "query2": "dark fog night", "film": "", "archive": "",
+                   "prompt": last.get("prompt") or outline["thumbnail_prompt"], "motion": last.get("motion", "fog"),
                    "sfx": "dark drone", "hit": False, "chapter": last.get("chapter", len(chapters) - 1),
                    "outro": True})
     outline["scenes"] = scenes
@@ -2138,7 +2145,7 @@ def stock_video(queries, used, alt=0):
     return None
 
 
-def commons_video(query, used, dur, out):
+def commons_video(query, used, dur, out, need=1):
     """Real historical film (newsreels etc.) from Wikimedia Commons, cut straight from the file."""
     q = urllib.parse.quote(f"{query} filetype:video")
     url = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
@@ -2160,7 +2167,7 @@ def commons_video(query, used, dur, out):
         about = p.get("title", "") + " " + re.sub(r"<[^>]+>", " ", meta.get("ImageDescription", {}).get("value", ""))
         credit_txt = re.sub(r"<[^>]+>", " ", meta.get("Artist", {}).get("value", "") + " "
                             + meta.get("Credit", {}).get("value", ""))
-        if relevance(query, about) < 1 or BAD_CLIP.search(p.get("title", "")) or BURNED_IN.search(about + credit_txt):
+        if relevance(query, about) < need or BAD_CLIP.search(p.get("title", "")) or BURNED_IN.search(about + credit_txt):
             continue
         length = float(ii.get("duration") or 0)
         start = length * 0.12 if length > dur * 2 else 0  # skip title cards at the start of old films
@@ -2201,16 +2208,26 @@ AI_OFF = {"off": False}
 SYNTHETIC = {"on": True}  # safe default until gather_visuals has seen what is really in the video
 
 
-def ai_image(prompt, path, seed):
-    # AI pictures are OFF by default (owner's choice: only real footage/photos, so no synthetic-content
-    # label is needed). Repository variable AI_PICTURES = on brings them back as a last resort.
-    if (os.getenv("AI_PICTURES") or "off").strip().lower() != "on":
+# Long documentaries: every scene is an AI picture made from its own line (one cinematic old-film look),
+# brought to life by docfx.animate_ai; real archive film/photos only when they surely match the line.
+# Shorts keep real footage. LONG_VISUALS = stock switches documentaries back to stock clips.
+LONG_VISUALS = (os.getenv("LONG_VISUALS") or "ai").strip().lower()
+
+
+def ai_ready():
+    return bool(os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN")) and not AI_OFF["off"]
+
+
+def ai_image(prompt, path, seed, force=False, styled=False):
+    # Outside the documentaries AI pictures stay OFF unless the repository variable AI_PICTURES = on.
+    if not force and (os.getenv("AI_PICTURES") or "off").strip().lower() != "on":
         return False
     acc, tok = os.getenv("CF_ACCOUNT_ID"), os.getenv("CF_API_TOKEN")
     if not (acc and tok) or AI_OFF["off"]:
         return False
-    full = (prompt + (f". Setting: {SETTING}" if SETTING else "") + ", photorealistic cinematic film still, dramatic moody lighting, 35mm film, "
-            "high detail, muted colors, 16:9 composition")[:2000]
+    full = (prompt if styled else
+            prompt + (f". Setting: {SETTING}" if SETTING else "") + ", photorealistic cinematic film still, dramatic "
+            "moody lighting, 35mm film, high detail, muted colors, 16:9 composition")[:2000]
     for model in [os.getenv("CF_IMAGE_MODEL") or "@cf/black-forest-labs/flux-1-schnell"]:
         for attempt in range(3):
             try:
@@ -2259,17 +2276,23 @@ def download(url, path):
     Path(path).write_bytes(body)
 
 
-def gather_visuals(scenes, work, offline, durs):
-    """Real video clips for almost every scene; archive photos only for named people/places,
-    AI pictures only as a last resort."""
+def gather_visuals(scenes, work, offline, durs, ai=False, people=()):
+    """Shorts: real video clips for almost every scene; archive photos only for named people/places, AI
+    pictures only as a last resort.
+    Documentaries (ai=True): an AI picture made from each line; real archive film / photos only when they
+    surely match the line; stock clips only if the AI pictures stop working."""
     used_img, used_vid, credits = set(), set(), []
-    stats = {"film": 0, "video": 0, "archive": 0, "image": 0}
+    stats = {"film": 0, "video": 0, "archive": 0, "image": 0, "ai": 0}
     for i, sc in enumerate(scenes):
         want = sc.get("type", "video")
-        order = {"video": ["film", "video", "archive", "image"], "archive": ["archive", "film", "video", "image"],
-                 "image": ["video", "image", "archive"]}.get(want, ["film", "video", "archive", "image"])
-        if i > 0 and scenes[i - 1].get("kind") == "image" and "video" in order:  # never two stills in a row
-            order = ["film", "video"] + [k for k in order if k not in ("film", "video")]
+        if ai:
+            order = (["archive", "film", "ai", "video", "image"] if want == "archive"
+                     else ["film", "ai", "video", "image"])
+        else:
+            order = {"video": ["film", "video", "archive", "image"], "archive": ["archive", "film", "video", "image"],
+                     "image": ["video", "image", "archive"]}.get(want, ["film", "video", "archive", "image"])
+            if i > 0 and scenes[i - 1].get("kind") == "image" and "video" in order:  # never two stills in a row
+                order = ["film", "video"] + [k for k in order if k not in ("film", "video")]
         if not sc.get("prompt"):
             sc["prompt"] = sc.get("query") or sc.get("archive") or ""
         sc["asset"], sc["kind"] = None, None
@@ -2278,11 +2301,17 @@ def gather_visuals(scenes, work, offline, durs):
                 try:
                     if kind == "film" and sc.get("film"):
                         p = work / f"h_{i:03d}.mp4"
-                        got = commons_video(sc["film"], used_vid, durs[i], p)
+                        got = commons_video(sc["film"], used_vid, durs[i], p, need=2 if ai else 1)
                         if got:
                             used_vid.add(got[0])
                             credits.append(got[1])
                             sc["asset"], sc["kind"] = p, "video"
+                    elif kind == "ai":
+                        if ai_ready():
+                            p = work / f"ai_{i:03d}.jpg"
+                            if ai_image(docfx.ai_prompt(sc, people, SETTING), p, 2000 + i, force=True, styled=True):
+                                sc["asset"], sc["kind"], sc["ai_made"], sc["ai_pic"] = p, "image", True, True
+                                sc["motion"] = docfx.motion_for(sc)
                     elif kind == "video":
                         q = sc.get("query") or ""
                         got = stock_video([q, sc.get("query2"), " ".join(q.split()[:2])], used_vid, i)
@@ -2335,8 +2364,8 @@ def gather_visuals(scenes, work, offline, durs):
             log(f"Visuals {i + 1}/{len(scenes)}")
     real = [s for s in scenes if s.get("asset")]
     log(f"Visuals for {len(real)}/{len(scenes)} scenes - historical film {stats['film']}, stock video "
-        f"{stats['video']}, archive photos {stats['archive']}, other pictures {stats['image']} "
-        f"(AI-made {sum(1 for s in scenes if s.get('ai_made'))})")
+        f"{stats['video']}, archive photos {stats['archive']}, AI pictures from the script {stats['ai']}, "
+        f"other pictures {stats['image']} (AI-made {sum(1 for s in scenes if s.get('ai_made'))})")
     if not offline and len(real) < max(5, 0.5 * len(scenes)):
         raise RuntimeError(f"Only {len(real)} real visuals found - refusing to make a low-quality video. "
                            "Add PEXELS_API_KEY / PIXABAY_API_KEY secrets.")
@@ -2871,7 +2900,11 @@ def render_long(story, work, offline):
         align_words(scenes, work / "voice.wav")
 
     log("Visuals...")
-    credits = gather_visuals(scenes, work, offline, durs)
+    use_ai = LONG_VISUALS == "ai" and ai_ready() and not offline
+    if LONG_VISUALS == "ai" and not use_ai and not offline:
+        log("AI pictures not available (CF_ACCOUNT_ID / CF_API_TOKEN or daily limit) - using real footage")
+    credits = gather_visuals(scenes, work, offline, durs, ai=use_ai,
+                             people=[p.get("name", "") for p in story.get("people") or []])
     try:  # documentary graphics: globe, real newspaper clipping, real people, fact/chapter/statement cards
         credits += docfx.enhance(story, scenes, durs, work, offline)
     except Exception as e:
@@ -2895,7 +2928,15 @@ def render_long(story, work, offline):
         else:
             fr = work / f"f_{i:03d}.jpg"
             still_frame(sc["asset"], fr, W, H)
-            animate_still(fr, du, i, clip)
+            done = False
+            if sc.get("ai_pic"):  # the picture comes alive: camera move, parallax, rain / fog / waves ...
+                try:
+                    docfx.animate_ai(fr, du, i, clip, sc.get("motion", "none"), work)
+                    done = True
+                except Exception as e:
+                    log(f"Living picture {i} failed, plain camera move instead: {str(e)[:200]}")
+            if not done:
+                animate_still(fr, du, i, clip)
         clips.append(with_overlays(clip, ovs, du))
         if i % 10 == 0:
             log(f"Clip {i + 1}/{len(scenes)}")

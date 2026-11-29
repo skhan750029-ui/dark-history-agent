@@ -592,7 +592,7 @@ def enhance(story, scenes, durs, work, offline):
             p = globe_clip((coords[0], coords[1], place.get("name") or ""), durs[story_start],
                            work / f"globe_{story_start:03d}.mp4", work)
             if p:
-                scenes[story_start].update(asset=p, kind="video", asset2=None)
+                scenes[story_start].update(asset=p, kind="video", asset2=None, ai_pic=False, ai_made=False)
                 busy.add(story_start)
                 credits.append("Map: Natural Earth (public domain)")
                 S.log(f"Globe: zoom to {place.get('name') or story.get('wikipedia')} {coords}")
@@ -610,7 +610,7 @@ def enhance(story, scenes, durs, work, offline):
                 p = globe_clip((b[0], b[1], route.get("to", "")), durs[i], work / f"route_{i:03d}.mp4", work,
                                route=[(a[0], a[1], route.get("from", "")), (b[0], b[1], route.get("to", ""))])
                 if p:
-                    scenes[i].update(asset=p, kind="video", asset2=None)
+                    scenes[i].update(asset=p, kind="video", asset2=None, ai_pic=False, ai_made=False)
                     busy.add(i)
                     S.log(f"Globe: journey {route.get('from')} -> {route.get('to')}")
             except Exception as e:
@@ -630,7 +630,7 @@ def enhance(story, scenes, durs, work, offline):
             S.log(f"No free-licence photo for {person.get('name')} - name card skipped")
             continue
         path, name, desc, credit = got
-        scenes[i].update(asset=path, kind="image", asset2=None)
+        scenes[i].update(asset=path, kind="image", asset2=None, ai_pic=False, ai_made=False)
         start = 3.6 if scenes[i]["overlays"] else 0.4
         scenes[i]["overlays"].append((name_card(name, desc, work / f"card_name{k}.png"), start, start + 4.0))
         credits.append(credit)
@@ -651,7 +651,7 @@ def enhance(story, scenes, durs, work, offline):
                 got = newspaper_clipping(story.get("topic", ""), int(year), story.get("news_words") or [],
                                          work / f"news_{i:03d}.jpg", work)
                 if got:
-                    scenes[i].update(asset=got[0], kind="image", asset2=None)
+                    scenes[i].update(asset=got[0], kind="image", asset2=None, ai_pic=False, ai_made=False)
                     credits.append(got[1])
                     busy.add(i)
                 else:
@@ -682,7 +682,7 @@ def enhance(story, scenes, durs, work, offline):
             try:
                 got = person_photo(q.get("wikipedia") or q["speaker"], work / f"speaker_{i}.jpg")
                 if got and got[1].split()[-1].lower() == q["speaker"].split()[-1].lower():
-                    sc.update(asset=got[0], kind="image", asset2=None)
+                    sc.update(asset=got[0], kind="image", asset2=None, ai_pic=False, ai_made=False)
                     credits.append(got[3])
             except Exception as e:
                 S.log(f"Speaker photo failed: {str(e)[:120]}")
@@ -690,6 +690,130 @@ def enhance(story, scenes, durs, work, offline):
             sc["overlays"].append((quote_card(q.get("speaker", ""), q.get("year", ""), work / f"card_q{i}.png"),
                                    0.2, durs[i] - 0.1))
     return credits
+
+
+# ---------------------------------------------------------------- living AI pictures (documentaries)
+
+STYLE = ("cinematic still from a 1950s historical documentary reenactment, shot on grainy 35mm film, muted "
+         "desaturated colours with a faint sepia tint, soft vignette, dramatic low-key chiaroscuro lighting, "
+         "atmospheric haze, realistic, wide 16:9 composition, no text, no captions, no watermark, no modern objects")
+MOTIONS = ("rain", "snow", "fog", "smoke", "fire", "waves", "none")
+NAME_RE = re.compile(r"\b([A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?)\s+([A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?)\b")
+NOT_NAMES = {"World War", "Second World", "First World", "Royal Navy", "Royal Air", "Air Force", "United States",
+             "Great Britain", "New York", "South America", "North Atlantic", "Middle East", "Red Cross"}
+
+
+def ai_prompt(sc, people=(), setting=""):
+    """The picture prompt for one scene: the writer's detailed prompt (or the line itself), no real person's
+    name in it, real people only from behind / in silhouette, one shared old-film look for the whole video."""
+    base = (sc.get("prompt") or sc.get("ur") or "").strip()
+    line = sc.get("ur", "")
+    names = {n for n in people if n}
+    names |= {m.group(0) for m in NAME_RE.finditer(line + " " + base) if m.group(0) not in NOT_NAMES}
+    person = False
+    for n in sorted(names, key=len, reverse=True):
+        for part in {n, n.split()[-1]}:
+            if len(part) >= 3 and re.search(rf"\b{re.escape(part)}\b", base + " " + line):
+                person = True
+                base = re.sub(rf"\b{re.escape(part)}(?:'s)?\b", "a figure", base)
+    rule = (" The people are seen only from behind or in silhouette, their faces hidden in shadow - never a "
+            "recognisable face." if person else " Any people are anonymous figures of that time.")
+    return (f"{base}.{(' Era and place: ' + setting + '.') if setting else ''}{rule} Style: {STYLE}")[:1900]
+
+
+def motion_for(sc):
+    """The living detail for the picture: what the writer chose, else what the words suggest."""
+    m = (sc.get("motion") or "").strip().lower()
+    if m in MOTIONS and m != "none":
+        return m
+    t = f"{sc.get('prompt', '')} {sc.get('ur', '')}".lower()
+    for key, words in (("rain", r"rain|storm|downpour"), ("snow", r"snow|blizzard|winter|frozen|ice\b"),
+                       ("fire", r"fire|flame|burn|blaze|inferno|explosion"), ("smoke", r"smoke|ash|chimney"),
+                       ("waves", r"sea\b|ocean|waves|ship|boat|harbou?r|water|river|tide|submarine"),
+                       ("fog", r"fog|mist|night|dark|shadow|dawn|dusk")):
+        if re.search(words, t):
+            return key
+    return "none"
+
+
+def _tex(kind, work):
+    """Transparent effect layers, made once per video: drifting fog / smoke, falling rain / snow, rising
+    embers. Rain, snow and embers repeat seamlessly every screen height."""
+    path = Path(work) / f"tex_{kind}.png"
+    if path.exists():
+        return path
+    import random
+    rnd = random.Random(kind)
+    if kind in ("fog", "smoke"):
+        h = H + 240
+        noise = Image.effect_noise((W * 2 // 48, h // 48), 70).resize((W * 2, h), Image.BICUBIC)
+        noise = noise.filter(ImageFilter.GaussianBlur(60))
+        lo, top = (128, 75) if kind == "fog" else (124, 95)
+        alpha = noise.point(lambda v: max(0, min(255, int((v - lo) * 1.6))) if v > lo else 0)
+        alpha = alpha.point(lambda v: min(v, top))
+        col = (205, 208, 215) if kind == "fog" else (120, 116, 112)
+        img = Image.new("RGBA", (W * 2, h), col + (0,))
+        img.putalpha(alpha)
+        img.save(path)
+        return path
+    tile = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tile)
+    if kind == "rain":
+        for _ in range(900):
+            x, y, ln = rnd.randint(0, W), rnd.randint(0, H), rnd.randint(30, 70)
+            for dy in (0, -H):  # drawn twice so the tile repeats without a seam
+                d.line([(x, y + dy), (x - ln * 0.22, y + dy + ln)], fill=(210, 220, 235, rnd.randint(45, 95)), width=2)
+    elif kind == "snow":
+        for _ in range(650):
+            x, y, r = rnd.randint(0, W), rnd.randint(0, H), rnd.uniform(1.2, 3.8)
+            for dy in (0, -H, H):
+                d.ellipse([x - r, y + dy - r, x + r, y + dy + r], fill=(240, 240, 245, rnd.randint(130, 210)))
+        tile = tile.filter(ImageFilter.GaussianBlur(0.8))
+    else:  # embers
+        for _ in range(170):
+            x, y, r = rnd.randint(0, W), rnd.randint(0, H), rnd.uniform(1.0, 2.8)
+            for dy in (0, -H, H):
+                d.ellipse([x - r, y + dy - r, x + r, y + dy + r], fill=(255, rnd.randint(120, 190), 60, rnd.randint(120, 230)))
+        tile = tile.filter(ImageFilter.GaussianBlur(0.6))
+    img = Image.new("RGBA", (W, H * 2), (0, 0, 0, 0))
+    img.alpha_composite(tile, (0, 0))
+    img.alpha_composite(tile, (0, H))
+    img.save(path)
+    return path
+
+
+def animate_ai(frame, dur, idx, out, motion, work):
+    """Brings one AI picture to life: a slow camera push / pull with parallax (the ground glides faster than
+    the sky), a gentle sway on water, and a light effect layer - rain, snow, fog, smoke or rising embers."""
+    fps = S.FPS
+    n = max(2, int(math.ceil(dur * fps)))
+    d = 1 if idx % 2 == 0 else -1
+    big_w, big_h = 2880, 1620
+    top, bot = d * 0.010 * big_w, d * 0.034 * big_w
+    persp = (f"perspective=x0='{top:.1f}*on/{n}':y0=0:x1='W+{top:.1f}*on/{n}':y1=0:"
+             f"x2='{bot:.1f}*on/{n}':y2=H:x3='W+{bot:.1f}*on/{n}':y3=H:eval=frame")
+    z = f"1.12+0.10*on/{n}" if idx % 3 != 1 else f"1.22-0.10*on/{n}"
+    sway_x = f"+18*sin(on/{fps}*0.9)" if motion == "waves" else ""
+    sway_y = f"+10*sin(on/{fps}*0.7)" if motion == "waves" else ""
+    zp = (f"zoompan=z='{z}':x='iw/2-(iw/zoom/2){sway_x}':y='ih/2-(ih/zoom/2){sway_y}':d=1:"
+          f"s={W}x{H}:fps={fps}")
+    fc = f"[0:v]scale={big_w}:{big_h},{persp},{zp}"
+    if motion == "fire":
+        fc += ",eq=brightness='0.03*sin(2*PI*t*2.1)+0.02*sin(2*PI*t*5.3)':eval=frame"
+    fc += "[b]"
+    ins = ["-loop", "1", "-framerate", fps, "-t", f"{dur + 0.2:.3f}", "-i", frame]
+    layer = {"rain": ("rain", "0", f"'-{H}+mod(t*760,{H})'"), "snow": ("snow", "'14*sin(t*0.8)'", f"'-{H}+mod(t*85,{H})'"),
+             "fog": ("fog", "'-t*26'", "-120"), "smoke": ("smoke", "'-t*14'", "'-120-t*9'"),
+             "fire": ("embers", "0", f"'-mod(t*115,{H})'")}.get(motion)
+    if layer:
+        tex = _tex(layer[0], work)
+        ins += ["-loop", "1", "-framerate", fps, "-t", f"{dur + 0.2:.3f}", "-i", tex]
+        fc += f";[1:v]format=rgba[t];[b][t]overlay=x={layer[1]}:y={layer[2]}:eval=frame:format=auto[c];[c]format=yuv420p[v]"
+    else:
+        fc += ";[b]format=yuv420p[v]"
+    S.run(["ffmpeg", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-frames:v", n,
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-an", out])
+    return out
 
 
 # ---------------------------------------------------------------- real statements in the article
