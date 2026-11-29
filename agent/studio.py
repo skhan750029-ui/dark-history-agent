@@ -1069,6 +1069,8 @@ facts are not. For each wrong line give a corrected line of THE SAME LENGTH that
 facts (or clearly says "according to legend" / "one theory says"): keep the drama and the storytelling,
 replace only the invented detail with a true detail from the facts. Never just shorten the line.
 List ONLY lines that are really wrong - never a line that is fine or "acceptable".
+Words in quotation marks (someone "said" / "whispered" / "wrote") are wrong unless the SOURCE FACTS have
+those exact words - rewrite such a line without the quotation.
 SOURCE FACTS (Wikipedia):
 {facts}
 
@@ -1099,6 +1101,58 @@ NARRATION:
         log(f"Fact check: title changed from '{title}' to '{tfix}'")
         return n, tfix
     return n, ""
+
+
+SPOKEN = re.compile(r"[\"“‘]([^\"“”‘’]{6,})[\"”’]")
+
+
+def made_up_quotes(line, full):
+    """Quoted words in a narration line (3+ words) that the article does not contain word for word."""
+    bad = []
+    for m in SPOKEN.finditer(line):
+        q = m.group(1).strip(" ,.!?")
+        if len(q.split()) >= 3 and not quote_found(q, full):
+            bad.append(q)
+    return bad
+
+
+def fix_fake_quotes(scenes, full):
+    """Nobody's words are invented: a line that puts words in quotation marks that the article does not
+    have is rewritten as true narration without the quote (and, if that fails, the quote is dropped)."""
+    bad = [i for i, s in enumerate(scenes) if not s.get("quote") and made_up_quotes(s["ur"], full)]
+    if not bad:
+        return 0
+    numbered = "\n".join(f"{i}. {scenes[i]['ur']}" for i in bad)
+    try:
+        got = ask_json(f"""These narration lines put words in someone's mouth (in quotation marks) that the SOURCE
+FACTS do not contain. Rewrite each line WITHOUT any quotation - tell what happened in the narrator's own
+words, only with facts from the SOURCE FACTS, about the same length.
+SOURCE FACTS:
+{relevant_facts(full, numbered, 6000)}
+LINES:
+{numbered}
+Return ONLY JSON: {{"lines": [{{"line": 3, "text": "rewritten line"}}]}}""", keys=("lines",), max_tokens=1500)
+        fixes = {int(x["line"]): text(x.get("text")) for x in got.get("lines") or [] if isinstance(x, dict)}
+    except Exception as e:
+        log(f"Quote fix request failed ({e}) - dropping the made-up quotes")
+        fixes = {}
+    n, drop = 0, []
+    for i in bad:
+        new = fixes.get(i, "")
+        if not new or made_up_quotes(new, full):  # still a fake quote: remove the quoted words
+            new = re.sub(r"\s{2,}", " ", SPOKEN.sub("", scenes[i]["ur"]))
+            new = re.sub(r"\s*\b(said|whispered|wrote|told \w+|replied|warned|added|declared)\s*[,:]?\s*([.!?]|$)",
+                         ".", new)
+            new = re.sub(r"\s+([.,!?])", r"\1", new).strip(" ,:")
+        log(f"Made-up quote removed in line {i}: {scenes[i]['ur'][:90]}")
+        n += 1
+        if len(new.split()) < 5:  # nothing true left to say in this line: the line goes
+            drop.append(i)
+        else:
+            scenes[i]["ur"] = new
+    for i in reversed(drop):
+        del scenes[i]
+    return n
 
 
 def teaser_scenes(outline):
@@ -1214,8 +1268,10 @@ guess a speaker; skip quotes by modern historians or writers about the event. Us
         if best is None or score < 2:
             continue
         anchor = scenes[best]
-        scenes.insert(best + 1, {"ur": c["quote"], "type": "archive", "query": anchor.get("query", ""),
-                                 "query2": anchor.get("query2", ""), "film": "", "archive": speaker,
+        # picture: the footage of the scene it belongs to (docfx puts the speaker's own free photo on it
+        # when one exists) - never a search for the speaker's name, which finds e.g. a Bentley car
+        scenes.insert(best + 1, {"ur": c["quote"], "type": "video", "query": anchor.get("query", ""),
+                                 "query2": anchor.get("query2", ""), "film": anchor.get("film", ""), "archive": "",
                                  "prompt": "", "sfx": anchor.get("sfx", "none"), "hit": False,
                                  "chapter": anchor["chapter"], "voice": "quote",
                                  "quote": {"speaker": speaker, "year": yr,
@@ -1672,6 +1728,7 @@ Return ONLY JSON with one entry per chapter, in order:
             log(f"Note: chapter {i + 1} has no exact year in it")
     said_all = " ".join(s["ur"] for s in scenes)
     _, tfix = fact_check(scenes, relevant_facts(full, said_all, 10000), outline["title"])
+    fix_fake_quotes(scenes, full)  # words in quotation marks must be in the article word for word
     if tfix:
         outline["title"] = tfix
     # the title must be backed by the facts too - rewritten if not; no upload if it can't be fixed
@@ -1940,7 +1997,22 @@ def narrate(scenes, work, offline):
 OK_LICENSES = ("public domain", "pd", "cc0", "cc by", "cc-by", "no restrictions")
 
 
-def commons(query, used):
+ARCHIVE_STOP = {"photo", "photograph", "image", "picture", "portrait", "archive", "historic", "historical", "old",
+                "vintage", "black", "white", "with", "from", "the", "and", "near", "during", "after", "before"}
+
+
+def archive_match(query, title):
+    """A Commons photo must really be OF what the line names: its file title shares the query's key words
+    (2 of them when the query has 2+), so 'Royal Marine boots' never brings an unrelated museum object and
+    'Bentley Purchase' never brings a Bentley car."""
+    key = {w for w in re.findall(r"[a-z]{3,}", query.lower()) if w not in ARCHIVE_STOP}
+    if not key:
+        return True
+    have = set(re.findall(r"[a-z]{3,}", title.lower()))
+    return len(key & have) >= min(2, len(key))
+
+
+def commons(query, used, match=True):
     q = urllib.parse.quote(f"{query} filetype:bitmap")
     url = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
            f"&gsrsearch={q}&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=2400")
@@ -1971,6 +2043,9 @@ def commons(query, used):
             continue
         src = ii.get("thumburl") or ii.get("url")
         if not src or src in used or src.lower().endswith((".svg", ".gif", ".tif", ".tiff")):
+            continue
+        desc = re.sub(r"<[^>]+>", " ", meta.get("ImageDescription", {}).get("value", ""))[:300]
+        if match and not archive_match(query, f"{p['title']} {desc}"):
             continue
         artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", ""))[:60].strip() or "Unknown"
         return src, f"{p['title'].replace('File:', '')} - {artist} ({lic}), Wikimedia Commons"
@@ -3130,6 +3205,7 @@ Return ONLY JSON: {{"title": "...", "key_quote": "8-25 words copied EXACTLY from
               for i, l in enumerate(lines)]
     full = pick.get("full") or facts
     fact_check(scenes, relevant_facts(full, " ".join(s["ur"] for s in scenes), 8000))
+    fix_fake_quotes(scenes, full)
     # the title is checked on its own: rewritten if the facts don't back it, the Short dropped if still not
     title = verify_title(short_title(text(o.get("title")), pick["name"]) or "What Really Happened That Night?",
                          full, pick["name"], short=True)

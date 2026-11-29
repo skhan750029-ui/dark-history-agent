@@ -458,7 +458,7 @@ def newspaper_clipping(name, year, keywords, out, work):
     # Wikimedia Commons: free-licence / public-domain newspaper scans of any year
     for q in (f"{name} newspaper {year}", f"{name} front page", f"{word} {year} newspaper", f"{word} headline"):
         for _ in range(2):
-            got = S.commons(q, used)
+            got = S.commons(q, used, match=False)  # newspaper scans: checked by their own rule below
             if not got:
                 break
             used.add(got[0])
@@ -674,9 +674,18 @@ def enhance(story, scenes, durs, work, offline):
             n, last_i = n + 1, i
     if n:
         S.log(f"Fact cards: {n}")
-    # statements read aloud: a card with who said it and when
+    # statements read aloud: the speaker's own free-licence photo when there is one, and a card with who
+    # said it and when
     for i, sc in enumerate(scenes):
         q = sc.get("quote")
+        if q and q.get("speaker"):
+            try:
+                got = person_photo(q.get("wikipedia") or q["speaker"], work / f"speaker_{i}.jpg")
+                if got and got[1].split()[-1].lower() == q["speaker"].split()[-1].lower():
+                    sc.update(asset=got[0], kind="image", asset2=None)
+                    credits.append(got[3])
+            except Exception as e:
+                S.log(f"Speaker photo failed: {str(e)[:120]}")
         if q:
             sc["overlays"].append((quote_card(q.get("speaker", ""), q.get("year", ""), work / f"card_q{i}.png"),
                                    0.2, durs[i] - 0.1))
