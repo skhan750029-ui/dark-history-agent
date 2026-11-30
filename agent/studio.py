@@ -3491,11 +3491,22 @@ def yt_token():
     return r["access_token"]
 
 
-def yt_upload(tok, video, title, desc, tags, publish_at=None, thumb=None, synthetic=None):
+# Documentaries the owner wants to watch before they go public: their video days (the 13:00 UTC slot) are
+# uploaded PRIVATE; Shorts are not affected. 2026-11-30 = the first documentary with AI pictures.
+PRIVATE_LONG_DAYS = {d.strip() for d in (os.getenv("PRIVATE_LONG_DAYS") or "2026-11-30").split(",") if d.strip()}
+
+
+def long_privacy(now=None):
+    day = video_day(now or dt.datetime.now(dt.timezone.utc), 13).isoformat()
+    return "private" if day in PRIVATE_LONG_DAYS else PRIVACY
+
+
+def yt_upload(tok, video, title, desc, tags, publish_at=None, thumb=None, synthetic=None, privacy=None):
     synthetic = SYNTHETIC["on"] if synthetic is None else synthetic
-    status = {"privacyStatus": PRIVACY, "selfDeclaredMadeForKids": False, "embeddable": True,
+    privacy = privacy or PRIVACY
+    status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True,
               "containsSyntheticMedia": bool(synthetic)}  # true only if a realistic AI scene is in it
-    if publish_at and PRIVACY == "public":
+    if publish_at and privacy == "public":
         status["privacyStatus"] = "private"
         status["publishAt"] = publish_at
     meta = {"snippet": {"title": title[:100], "description": desc[:4900], "tags": tags[:15],
@@ -3864,8 +3875,11 @@ def main():
     results, short_rows = [], []
     if not (a.offline or a.no_upload):
         tok = yt_token()
+        priv = long_privacy()
+        if priv != PRIVACY:
+            log(f"Documentary uploaded as {priv.upper()} today (owner checks it first); Shorts stay {PRIVACY}")
         vid, st = yt_upload(tok, long_v, story["title"], description(story, credits, chapter_lines(story, starts)),
-                            story.get("tags", []), thumb=thumb)
+                            story.get("tags", []), thumb=thumb, privacy=priv)
         results.append(("long", story["title"], st, vid))
         if (os.getenv("UPLOAD_CAPTIONS") or "on") != "off":
             yt_captions(tok, vid, srt)
