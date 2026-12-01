@@ -696,7 +696,8 @@ def enhance(story, scenes, durs, work, offline):
 
 STYLE = ("cinematic still from a 1950s historical documentary reenactment, shot on grainy 35mm film, muted "
          "desaturated colours with a faint sepia tint, soft vignette, dramatic low-key chiaroscuro lighting, "
-         "atmospheric haze, realistic, wide 16:9 composition, no text, no captions, no watermark, no modern objects")
+         "atmospheric haze, realistic, wide 16:9 composition with the main subject in the middle band of the frame "
+         "(top and bottom edges are cropped), no text, no captions, no watermark, no modern objects")
 MOTIONS = ("rain", "snow", "fog", "smoke", "fire", "waves", "none")
 NAME_RE = re.compile(r"\b([A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?)\s+([A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?)\b")
 NOT_NAMES = {"World War", "Second World", "First World", "Royal Navy", "Royal Air", "Air Force", "United States",

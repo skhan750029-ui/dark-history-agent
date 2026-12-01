@@ -1189,11 +1189,21 @@ def speaker_ok(speaker, para, quote):
     at = para.find(quote[:40])
     if not last or at < 0:
         return False
-    before, after = para[max(0, at - 220):at], para[at + len(quote): at + len(quote) + 90]
-    before = re.split(r"(?<=[.!?])\s+(?=[A-Z\"“'])", before)[-1]  # only the sentence the quote stands in
+    window = para[max(0, at - 600):at]
+    sents = re.split(r"(?<=[.!?])\s+(?=[A-Z\"“'])", window)
+    before, after = sents[-1][-220:], para[at + len(quote): at + len(quote) + 90]  # the quote's own sentence
     verbs = list(re.finditer(rf"\b{SAY}\b", before))
     if verbs:  # 'Churchill replied that "..."' -> the capitalised word just before the last speech verb
-        caps = re.findall(r"\b([A-Z][a-z]+)\b", before[:verbs[-1].start()][-60:])
+        lead = before[:verbs[-1].start()]
+        if re.search(r"\b(?:was|were|been|being)\s*$", lead):  # 'he was told: "..."' - the speaker isn't named
+            return False
+        caps = re.findall(r"\b([A-Z][a-z]+)\b", lead[-60:])
+        if caps and caps[-1] in ("He", "She"):  # 'He added that "..."' -> the person the last sentence is about
+            prev = sents[-2] if len(sents) > 1 else ""
+            names = [w for w in re.findall(r"\b([A-Z][a-z]+)\b", prev)
+                     if w not in ("The", "When", "In", "On", "At", "After", "Before", "During", "As", "His", "Her",
+                                  "He", "She", "It", "They", "This", "That", "But", "And", "Two", "One", "Then")]
+            return bool(names) and names[0].lower() == last
         return bool(caps) and caps[-1].lower() == last
     m = (re.match(rf"^[\W_]*{SAY}\s+((?:[A-Z][a-z]+\s*){{1,3}})", after)       # '"...", wrote Joseph Medill'
          or re.match(rf"^[\W_]*((?:[A-Z][a-z]+\s+){{1,3}}){SAY}\b", after))   # '"...", Medill wrote'
@@ -2445,10 +2455,12 @@ def grade_img(img):
     return Image.blend(img, tint, 0.08)
 
 
-def still_frame(src, out, w, h):
+def still_frame(src, out, w, h, fill=False):
+    """fill=True (AI pictures): always fill the whole frame (square pictures are cropped to 16:9 instead of
+    sitting between dark side bars)."""
     img = grade_img(Image.open(src))
     ia, ta = img.width / img.height, w / h
-    if max(ia, ta) / min(ia, ta) < 1.5:
+    if fill or max(ia, ta) / min(ia, ta) < 1.5:
         canvas = ImageOps.fit(img, (w * 2, h * 2), Image.LANCZOS, centering=(0.5, 0.42))
     else:  # very different aspect (e.g. portrait archive photo): blurred backdrop
         bg = ImageOps.fit(img, (w * 2, h * 2), Image.LANCZOS)
@@ -2978,7 +2990,7 @@ def render_long(story, work, offline):
                 video_clip(sc["asset"], du, clip, idx=i)
         else:
             fr = work / f"f_{i:03d}.jpg"
-            still_frame(sc["asset"], fr, W, H)
+            still_frame(sc["asset"], fr, W, H, fill=bool(sc.get("ai_pic")))
             done = False
             if sc.get("ai_pic"):  # the picture comes alive: camera move, parallax, rain / fog / waves ...
                 try:
