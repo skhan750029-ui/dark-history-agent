@@ -704,7 +704,7 @@ NOT_NAMES = {"World War", "Second World", "First World", "Royal Navy", "Royal Ai
              "Great Britain", "New York", "South America", "North Atlantic", "Middle East", "Red Cross"}
 
 
-def ai_prompt(sc, people=(), setting=""):
+def ai_prompt(sc, people=(), setting="", vertical=False):
     """The picture prompt for one scene: the writer's detailed prompt (or the line itself), no real person's
     name in it, real people only from behind / in silhouette, one shared old-film look for the whole video."""
     base = (sc.get("prompt") or sc.get("ur") or "").strip()
@@ -719,7 +719,13 @@ def ai_prompt(sc, people=(), setting=""):
                 base = re.sub(rf"\b{re.escape(part)}(?:'s)?\b", "a figure", base)
     rule = (" The people are seen only from behind or in silhouette, their faces hidden in shadow - never a "
             "recognisable face." if person else " Any people are anonymous figures of that time.")
-    return (f"{base}.{(' Era and place: ' + setting + '.') if setting else ''}{rule} Style: {STYLE}")[:1900]
+    style = STYLE
+    if vertical:  # Shorts: a tall frame - the sides get cropped
+        style = style.replace("wide 16:9 composition with the main subject in the middle band of the frame "
+                              "(top and bottom edges are cropped)",
+                              "tall 9:16 vertical composition with the main subject in the centre of the frame "
+                              "(left and right edges are cropped)")
+    return (f"{base}.{(' Era and place: ' + setting + '.') if setting else ''}{rule} Style: {style}")[:1900]
 
 
 def motion_for(sc):
@@ -783,13 +789,14 @@ def _tex(kind, work):
     return path
 
 
-def animate_ai(frame, dur, idx, out, motion, work):
+def animate_ai(frame, dur, idx, out, motion, work, w=W, h=H):
     """Brings one AI picture to life: a slow camera push / pull with parallax (the ground glides faster than
-    the sky), a gentle sway on water, and a light effect layer - rain, snow, fog, smoke or rising embers."""
+    the sky), a gentle sway on water, and a light effect layer - rain, snow, fog, smoke or rising embers.
+    w x h: 1920x1080 for documentaries, 1080x1920 for Shorts."""
     fps = S.FPS
     n = max(2, int(math.ceil(dur * fps)))
     d = 1 if idx % 2 == 0 else -1
-    big_w, big_h = 2880, 1620
+    big_w, big_h = int(w * 1.5), int(h * 1.5)
     top, bot = d * 0.010 * big_w, d * 0.034 * big_w
     persp = (f"perspective=x0='{top:.1f}*on/{n}':y0=0:x1='W+{top:.1f}*on/{n}':y1=0:"
              f"x2='{bot:.1f}*on/{n}':y2=H:x3='W+{bot:.1f}*on/{n}':y3=H:eval=frame")
@@ -797,19 +804,22 @@ def animate_ai(frame, dur, idx, out, motion, work):
     sway_x = f"+18*sin(on/{fps}*0.9)" if motion == "waves" else ""
     sway_y = f"+10*sin(on/{fps}*0.7)" if motion == "waves" else ""
     zp = (f"zoompan=z='{z}':x='iw/2-(iw/zoom/2){sway_x}':y='ih/2-(ih/zoom/2){sway_y}':d=1:"
-          f"s={W}x{H}:fps={fps}")
+          f"s={w}x{h}:fps={fps}")
     fc = f"[0:v]scale={big_w}:{big_h},{persp},{zp}"
     if motion == "fire":
         fc += ",eq=brightness='0.03*sin(2*PI*t*2.1)+0.02*sin(2*PI*t*5.3)':eval=frame"
     fc += "[b]"
     ins = ["-loop", "1", "-framerate", fps, "-t", f"{dur + 0.2:.3f}", "-i", frame]
-    layer = {"rain": ("rain", "0", f"'-{H}+mod(t*760,{H})'"), "snow": ("snow", "'14*sin(t*0.8)'", f"'-{H}+mod(t*85,{H})'"),
+    layer = {"rain": ("rain", "0", f"'-{h}+mod(t*760,{h})'"), "snow": ("snow", "'14*sin(t*0.8)'", f"'-{h}+mod(t*85,{h})'"),
              "fog": ("fog", "'-t*26'", "-120"), "smoke": ("smoke", "'-t*14'", "'-120-t*9'"),
-             "fire": ("embers", "0", f"'-mod(t*115,{H})'")}.get(motion)
+             "fire": ("embers", "0", f"'-mod(t*115,{h})'")}.get(motion)
     if layer:
         tex = _tex(layer[0], work)
         ins += ["-loop", "1", "-framerate", fps, "-t", f"{dur + 0.2:.3f}", "-i", tex]
-        fc += f";[1:v]format=rgba[t];[b][t]overlay=x={layer[1]}:y={layer[2]}:eval=frame:format=auto[c];[c]format=yuv420p[v]"
+        # the layer is sized to this frame: falling layers repeat every frame height (seamless tile)
+        size = f"{max(w, W)}:{2 * h}" if layer[0] in ("rain", "snow", "embers") else f"{2 * max(w, W)}:{h + 240}"
+        fc += (f";[1:v]scale={size},format=rgba[t];[b][t]overlay=x={layer[1]}:y={layer[2]}:eval=frame:"
+               "format=auto[c];[c]format=yuv420p[v]")
     else:
         fc += ";[b]format=yuv420p[v]"
     S.run(["ffmpeg", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-frames:v", n,

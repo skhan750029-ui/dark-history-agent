@@ -2273,6 +2273,7 @@ SYNTHETIC = {"on": True}  # safe default until gather_visuals has seen what is r
 # brought to life by docfx.animate_ai; real archive film/photos only when they surely match the line.
 # Shorts keep real footage. LONG_VISUALS = stock switches documentaries back to stock clips.
 LONG_VISUALS = (os.getenv("LONG_VISUALS") or "ai").strip().lower()
+SHORT_VISUALS = (os.getenv("SHORT_VISUALS") or "ai").strip().lower()  # Shorts too (owner's choice, 2 Dec)
 
 
 def ai_ready():
@@ -2337,7 +2338,7 @@ def download(url, path):
     Path(path).write_bytes(body)
 
 
-def gather_visuals(scenes, work, offline, durs, ai=False, people=()):
+def gather_visuals(scenes, work, offline, durs, ai=False, people=(), vertical=False, setting=None):
     """Shorts: real video clips for almost every scene; archive photos only for named people/places, AI
     pictures only as a last resort.
     Documentaries (ai=True): an AI picture made from each line; real archive film / photos only when they
@@ -2370,7 +2371,8 @@ def gather_visuals(scenes, work, offline, durs, ai=False, people=()):
                     elif kind == "ai":
                         if ai_ready():
                             p = work / f"ai_{i:03d}.jpg"
-                            if ai_image(docfx.ai_prompt(sc, people, SETTING), p, 2000 + i, force=True, styled=True):
+                            prompt = docfx.ai_prompt(sc, people, SETTING if setting is None else setting, vertical)
+                            if ai_image(prompt, p, 2000 + i, force=True, styled=True):
                                 sc["asset"], sc["kind"], sc["ai_made"], sc["ai_pic"] = p, "image", True, True
                                 sc["motion"] = docfx.motion_for(sc)
                     elif kind == "video":
@@ -3070,8 +3072,16 @@ def short_piece(sc, voice, dur, work, out, idx, hit=False):
         video_clip(sc["asset"], dur, v, 1080, 1920, idx=idx + 3)
     else:
         fr = work / f"{out.stem}.jpg"
-        still_frame(sc["asset"], fr, 1080, 1920)
-        animate_still(fr, dur, idx, v, 1080, 1920)
+        still_frame(sc["asset"], fr, 1080, 1920, fill=bool(sc.get("ai_pic")))
+        done = False
+        if sc.get("ai_pic"):  # living picture, as in the documentaries
+            try:
+                docfx.animate_ai(fr, dur, idx, v, sc.get("motion", "none"), work, w=1080, h=1920)
+                done = True
+            except Exception as e:
+                log(f"Living picture (Short) failed, plain camera move instead: {str(e)[:200]}")
+        if not done:
+            animate_still(fr, dur, idx, v, 1080, 1920)
     music = work / "music.wav"
     inputs = ["-i", v, "-i", voice, "-ss", f"{(idx * 13.7) % 60:.1f}", "-stream_loop", "-1", "-i", music]
     fc = (f"[1:a]apad,atrim=0:{dur:.3f}[vo];[2:a]atrim=0:{dur:.3f},volume=0.35,"
@@ -3283,7 +3293,7 @@ SOURCE FACTS (Wikipedia: {pick['wikipedia']}):
 
 Return ONLY JSON: {{"title": "...", "key_quote": "8-25 words copied EXACTLY from the SOURCE FACTS that prove the story's main claim",
 "description": "2-3 true sentences for the YouTube description", "hashtag": "one specific hashtag, e.g. #MaryCeleste",
-"lines": [{{"text": "...", "query": "...", "query2": "...", "film": "...", "archive": "..."}}]}}""",
+"lines": [{{"text": "...", "query": "...", "query2": "...", "film": "...", "archive": "...", "prompt": "25-40 word picture prompt of exactly this line: subject, action, era, place, clothing, light, mood - no real person's name or face", "motion": "rain|snow|fog|smoke|fire|waves|none"}}]}}""",
                      keys=("lines", "title"), max_tokens=2500)
         lines = [l for l in o.get("lines") or [] if isinstance(l, dict) and text(l.get("text"))]
         words = sum(len(text(l["text"]).split()) for l in lines)
@@ -3305,7 +3315,8 @@ Return ONLY JSON: {{"title": "...", "key_quote": "8-25 words copied EXACTLY from
         raise RuntimeError(f"no usable Short script for {pick['name']}")
     scenes = [{"ur": text(l["text"]), "type": "video", "query": text(l.get("query")) or "dark night storm",
                "query2": text(l.get("query2")) or "dark fog", "film": text(l.get("film")),
-               "archive": text(l.get("archive")), "prompt": "", "chapter": 0, "hit": i == 0}
+               "archive": text(l.get("archive")), "prompt": text(l.get("prompt")),
+               "motion": text(l.get("motion"), "none").lower(), "chapter": 0, "hit": i == 0}
               for i, l in enumerate(lines)]
     full = pick.get("full") or facts
     fact_check(scenes, relevant_facts(full, " ".join(s["ur"] for s in scenes), 8000))
@@ -3371,9 +3382,12 @@ def render_story_short(script, work, k, offline):
     durs = [voice_line(sc["ur"], w, work) for sc, w in zip(scenes, wavs)]
     wavs, durs = fit_short_audio(wavs, durs, work)
     saved, old = SYNTHETIC["on"], os.environ.get("AI_PICTURES")
-    os.environ["AI_PICTURES"] = "off"  # Shorts: real footage and photos only, never AI pictures
+    os.environ["AI_PICTURES"] = "off"  # never the old last-resort AI pictures; SHORT_VISUALS decides
+    use_ai = SHORT_VISUALS == "ai" and ai_ready() and not offline
     try:
-        credits = gather_visuals(scenes, sdir, offline, durs)
+        # Shorts: an AI picture made from each line (vertical), archive only on a sure match
+        credits = gather_visuals(scenes, sdir, offline, durs, ai=use_ai, vertical=True, setting="")
+        script["ai"] = any(s.get("ai_made") for s in scenes)  # the Short's own AI label
     finally:
         SYNTHETIC["on"] = saved  # the documentary's own label stays as it was
         if old is None:
@@ -3444,7 +3458,7 @@ def short_description(sh, credits, doc_vid=""):
     body = (f"{sh['description']}\n\nThe true story of {sh['topic']}.\nSource: {src}").strip()
     extra = f"Today's full documentary: https://youtu.be/{doc_vid}\n\n" if doc_vid else ""
     return description({"description": body, "hashtags": [sh["hashtag"], "#darkhistory", "#shorts"]},
-                       credits, extra, synthetic=False)
+                       credits, extra, synthetic=bool(sh.get("ai")))
 
 
 # =============================================================== 5. THUMBNAIL
@@ -3775,7 +3789,7 @@ def upload_shorts(tok, shorts, doc_vid):
         try:
             svid, sst = yt_upload(tok, sh["path"], t, short_description(sh, sh["credits"], doc_vid),
                                   [sh["topic"], "dark history", "history shorts", "true story",
-                                   sh["style"].replace("_", " ")], publish_at=when, synthetic=False)
+                                   sh["style"].replace("_", " ")], publish_at=when, synthetic=bool(sh.get("ai")))
             results.append(("short", t, sst, svid))
             rows.append({"date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                          "style": sh["style"], "topic": sh["topic"], "wikipedia": sh["wikipedia"],

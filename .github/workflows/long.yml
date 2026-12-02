@@ -2,9 +2,14 @@ name: Daily Documentary + Shorts
 
 on:
   schedule:
-    - cron: "13 15 * * *"   # ~16:13 UK summer time; Shorts publish ~4h and ~9h later
-    # backup: GitHub sometimes drops a scheduled run; this one does nothing if today's video is already up
+    - cron: "13 15 * * *"   # ~16:13 UK summer time; Shorts publish ~4h, ~9h and ~14h later
+    # backups: GitHub sometimes drops or delays scheduled runs by many hours (on 1 Dec no run came at all).
+    # A day runs from 13:00 UTC to 13:00 UTC; every backup does nothing if that day's videos are already up.
     - cron: "43 18 * * *"
+    - cron: "17 22 * * *"
+    - cron: "37 2 * * *"
+    - cron: "7 7 * * *"
+    - cron: "47 10 * * *"
   workflow_dispatch:
     inputs:
       privacy:
