@@ -1,1 +1,50 @@
-[15:19:38] Today's documentary already uploaded - this backup run has nothing to do
+[17:18:14] Shorts-only day - documentaries are made on Monday, Wednesday, Friday
+[17:18:16] Music: track.mp3 ['Music: "Dark Walk" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[17:18:22] Facts source: Wikipedia 'The Who concert disaster' (10123 chars)
+[17:18:22] Short 1 (on_this_day, round 1): The Who concert disaster (Wikipedia 'The Who concert disaster')
+[17:18:22] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[17:18:25] AI writer ok: groq openai/gpt-oss-120b
+[17:18:30] Fact fix line 5: Incorrect claim that the next show in Providence was canceled; the Providence show was cancelled later, not the next con
+[17:18:30] Fact check: 1 line(s) corrected (91 -> 92 words)
+[17:18:33] Title not backed by the facts: 'The Crush That Silenced a Rock Legend' (Implies the crush silenced a rock legend, which is not stated in the facts)
+[17:18:36] Waiting 45s for openai/gpt-oss-120b token budget
+[17:19:22] Title backed by the facts after rewriting: 'What Tragedy Struck the Who's 1979 Concert?'
+[17:19:38] Visuals 1/7
+[17:20:09] Visuals for 7/7 scenes - historical film 1, stock video 0, archive photos 0, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[17:20:09] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[17:22:21] Short ready: short0.mp4 (38.4s, 7 lines, 'What Tragedy Struck the Who's 1979 Concert?')
+[17:22:22] Facts source: Wikipedia 'Limnic eruption' (10496 chars)
+[17:22:22] Short 2 (strange_accident, round 1): Lake Nyos Disaster (Wikipedia 'Limnic eruption')
+[17:22:29] Short script (Lake Nyos Disaster): main claim not found in the facts - writing again
+[17:22:35] Short script (Lake Nyos Disaster): main claim not found in the facts - writing again
+[17:22:38] Waiting 44s for openai/gpt-oss-120b token budget
+[17:23:26] Short script (Lake Nyos Disaster): main claim not found in the facts - writing again
+[17:23:26] Short (strange_accident) failed: no usable Short script for Lake Nyos Disaster
+[17:23:32] Facts source: Wikipedia 'Flannan Isles Lighthouse' (11433 chars)
+[17:23:32] Short 2 (vanished, round 1): Flannan Isles Keepers (Wikipedia 'Flannan Isles Lighthouse')
+[17:23:41] Waiting 48s for openai/gpt-oss-120b token budget
+[17:24:33] Fact fix line 1: invented detail "violent stormy gale" not supported
+[17:24:33] Fact fix line 2: beds described as untouched; facts say beds were unmade
+[17:24:33] Fact fix line 3: mentions half‑filled water barrel and torn notebook page, not in facts
+[17:24:33] Fact fix line 5: states the light remains silent; lighthouse is still operational
+[17:24:33] Fact check: 4 line(s) corrected (85 -> 85 words)
+[17:24:41] Title proof found in the article: 'The first record that something was abnormal on the Flannan Isles was on 15 December 1900 when the steamer Archtor, on a'
+[17:24:49] Visuals 1/6
+[17:25:02] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 0, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[17:25:02] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[17:27:35] Short ready: short1.mp4 (35.9s, 6 lines, 'The December Mystery of the Silent Light')
+[17:27:36] Facts source: Wikipedia 'Athletics at the 1904 Summer Olympics – Men's marathon' (9430 chars)
+[17:27:36] Short 3 (hidden_truth, round 1): The 1904 Olympic Marathon Scandal (Wikipedia 'Athletics at the 1904 Summer Olympics – Men's marathon')
+[17:27:46] Waiting 15s for openai/gpt-oss-120b token budget
+[17:28:02] Fact check: 0 line(s) corrected (85 -> 85 words)
+[17:28:06] Title not backed by the facts: 'The Marathon That Turned to a Desert Scandal' (Implies a desert setting not mentioned in facts)
+[17:28:09] Waiting 41s for openai/gpt-oss-120b token budget
+[17:28:51] Title backed by the facts after rewriting: 'What Made the 1904 Olympic Marathon a Scandal?'
+[17:29:03] Visuals 1/7
+[17:29:43] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 0, AI pictures from the script 7, other pictures 0 (AI-made 7)
+[17:29:43] AI-made realistic pictures in the video: 7 scene(s) -> synthetic-content label ON
+[17:32:17] Short ready: short2.mp4 (44.1s, 7 lines, 'What Made the 1904 Olympic Marathon a Scandal?')
+[17:32:18] Shorts ready: 3
+[17:32:20] Uploaded https://youtu.be/nLkH06v-Jr4 (private, publishes 2026-12-03T21:32:18Z)
+[17:32:22] Uploaded https://youtu.be/Rxa_0gpV2KI (private, publishes 2026-12-04T02:32:18Z)
+[17:32:25] Uploaded https://youtu.be/Y9M7th-tieE (private, publishes 2026-12-04T07:32:18Z)
