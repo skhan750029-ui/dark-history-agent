@@ -120,7 +120,10 @@ jobs:
               grep -vxF -f "data/$f" "/tmp/run-data/$f" >> "data/$f" || true
             done
             [ -d /tmp/run-data/previews ] && mkdir -p data/previews && cp /tmp/run-data/previews/* data/previews/
-            [ -f /tmp/run-data/last_run.log ] && cp /tmp/run-data/last_run.log data/
+            # a backup run that had nothing to do keeps the real run's log instead of replacing it
+            if [ -f /tmp/run-data/last_run.log ] && ! grep -q "this backup run has nothing to do" /tmp/run-data/last_run.log; then
+              cp /tmp/run-data/last_run.log data/
+            fi
             git add data/
             git diff --cached --quiet && break
             git commit -q -m "Log daily video" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
