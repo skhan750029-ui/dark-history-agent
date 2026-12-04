@@ -2274,6 +2274,9 @@ SYNTHETIC = {"on": True}  # safe default until gather_visuals has seen what is r
 # Shorts keep real footage. LONG_VISUALS = stock switches documentaries back to stock clips.
 LONG_VISUALS = (os.getenv("LONG_VISUALS") or "ai").strip().lower()
 SHORT_VISUALS = (os.getenv("SHORT_VISUALS") or "ai").strip().lower()  # Shorts too (owner's choice, 2 Dec)
+# Cloudflare's free 10,000 neurons a day make only ~73 pictures (4 Dec: the documentary took 73 and the
+# Shorts got none). A documentary uses at most this many, spread evenly, so ~7 are left for each Short.
+LONG_AI_MAX = int(os.getenv("LONG_AI_MAX") or max(20, 73 - 7 * SHORTS_COUNT))
 
 
 def ai_ready():
@@ -2338,16 +2341,21 @@ def download(url, path):
     Path(path).write_bytes(body)
 
 
-def gather_visuals(scenes, work, offline, durs, ai=False, people=(), vertical=False, setting=None):
+def gather_visuals(scenes, work, offline, durs, ai=False, people=(), vertical=False, setting=None, ai_max=None):
     """Shorts: real video clips for almost every scene; archive photos only for named people/places, AI
     pictures only as a last resort.
     Documentaries (ai=True): an AI picture made from each line; real archive film / photos only when they
-    surely match the line; stock clips only if the AI pictures stop working."""
+    surely match the line; stock clips only if the AI pictures stop working.
+    ai_max: at most this many AI pictures, spread evenly over the scenes (the rest get real footage)."""
     used_img, used_vid, credits = set(), set(), []
     stats = {"film": 0, "video": 0, "archive": 0, "image": 0, "ai": 0}
     for i, sc in enumerate(scenes):
         want = sc.get("type", "video")
-        if ai:
+        # even spread: by scene i at most ai_max * (i + 1) / n pictures may have been made
+        ai_turn = ai and (ai_max is None or stats["ai"] < math.ceil(ai_max * (i + 1) / len(scenes)))
+        if ai and not ai_turn:
+            order = ["archive", "film", "video", "image"] if want == "archive" else ["film", "video", "archive", "image"]
+        elif ai:
             order = (["archive", "film", "ai", "video", "image"] if want == "archive"
                      else ["film", "ai", "video", "image"])
         else:
@@ -2394,7 +2402,7 @@ def gather_visuals(scenes, work, offline, durs, ai=False, people=(), vertical=Fa
                                 sc["asset2"] = p2
                     elif kind == "image" and sc.get("prompt"):
                         p = work / f"i_{i:03d}.jpg"
-                        if ai_image(sc["prompt"], p, 1000 + i):
+                        if (not ai or ai_turn) and ai_image(sc["prompt"], p, 1000 + i):
                             sc["asset"], sc["kind"], sc["ai_made"] = p, "image", True
                         elif sc.get("query"):
                             got = pixabay_image(sc["query"], used_img) or pixabay_image(" ".join(sc["query"].split()[:2]), used_img)
@@ -2969,7 +2977,8 @@ def render_long(story, work, offline):
     if LONG_VISUALS == "ai" and not use_ai and not offline:
         log("AI pictures not available (CF_ACCOUNT_ID / CF_API_TOKEN or daily limit) - using real footage")
     credits = gather_visuals(scenes, work, offline, durs, ai=use_ai,
-                             people=[p.get("name", "") for p in story.get("people") or []])
+                             people=[p.get("name", "") for p in story.get("people") or []],
+                             ai_max=LONG_AI_MAX if SHORTS_COUNT > 0 else None)
     try:  # documentary graphics: globe, real newspaper clipping, real people, fact/chapter/statement cards
         credits += docfx.enhance(story, scenes, durs, work, offline)
     except Exception as e:
