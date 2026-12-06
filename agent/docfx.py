@@ -145,6 +145,23 @@ def quote_card(name, year, path):
     return path
 
 
+def evidence_card(caption, path):
+    """Top-left label on a real photo or document of the case: 'REAL PICTURE' + what it shows."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    f1, f2 = body_font(28), big_font(46)
+    caption = caption[:60]
+    label = "REAL PICTURE  ·  WIKIMEDIA COMMONS"  # a photo, painting, map or document of the time - not AI
+    bw = max(d.textlength(label, font=f1), d.textlength(caption.upper(), font=f2)) + 70
+    x0, y0 = 80, 70
+    d.rounded_rectangle([x0, y0, x0 + bw, y0 + 120], radius=14, fill=(8, 10, 14, 190))
+    d.rectangle([x0, y0 + 14, x0 + 8, y0 + 106], fill=RED)
+    d.text((x0 + 34, y0 + 14), label, font=f1, fill=GOLD)
+    d.text((x0 + 34, y0 + 52), caption.upper(), font=f2, fill=WHITE)
+    img.save(path)
+    return path
+
+
 def apply_overlays(clip, overlays, dur, out):
     """Burns timed transparent cards onto one scene clip (fade in / out). overlays: [(png, t0, t1)]."""
     ins, fc, last, k = ["-i", clip], "", "0:v", 0
@@ -518,6 +535,155 @@ def person_photo(title, out):
     return out, page.get("title", title), desc, f"{fname} - {artist} ({lic}), Wikimedia Commons"
 
 
+# ---------------------------------------------------------------- the case's own real photos
+
+JUNK_FILE = re.compile(r"icon|logo|flag|symbol|wiki|edit[-_ ]|question[-_ ]book|ambox|padlock|portal|crystal|"
+                       r"nuvola|disambig|stub|signature|coat[-_ ]of[-_ ]arms|seal[-_ ]of|locator|location[-_ ]map|"
+                       r"blank|placeholder|commons|button|arrow|star[-_ ]|\.svg$|\.gif$|\.tiff?$|\.webm$|\.ogg$", re.I)
+EVIDENCE_STOP = {"file", "jpg", "jpeg", "png", "photo", "photograph", "image", "picture", "taken", "shows", "showing",
+                 "view", "copy", "original", "public", "domain", "circa", "unknown", "author", "source", "own", "work",
+                 "description", "english", "with", "from", "this", "that", "which", "into", "after", "before", "near"}
+
+
+def _words(s):
+    return {w for w in re.findall(r"[a-z]{4,}", (s or "").lower()) if w not in EVIDENCE_STOP and w not in S.STOP}
+
+
+def case_images(title, limit=40):
+    """Real photos and documents used in the story's own Wikipedia article that are on Wikimedia Commons with a
+    free licence (local 'fair use' files are not on Commons, so they never come back): [{url, caption,
+    words, credit, lead, wide}]."""
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "images|pageimages", "piprop": "name",
+                                "imlimit": 60, "titles": title, "redirects": 1})
+    try:
+        page = next(iter(S.http("https://en.wikipedia.org/w/api.php?" + q, timeout=30)["query"]["pages"].values()))
+    except Exception as e:
+        S.log(f"Case photos lookup failed: {str(e)[:150]}")
+        return []
+    lead = (page.get("pageimage") or "").replace("_", " ")
+    names = [i["title"] for i in page.get("images") or [] if not JUNK_FILE.search(i.get("title", ""))][:limit]
+    if not names:
+        return []
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": "|".join(names[:50]),
+                                "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920})
+    try:
+        pages = S.http("https://commons.wikimedia.org/w/api.php?" + q, timeout=40)["query"]["pages"].values()
+    except Exception as e:
+        S.log(f"Case photos licence check failed: {str(e)[:150]}")
+        return []
+    out = []
+    for p in pages:
+        ii = (p.get("imageinfo") or [None])[0]
+        if not ii or "missing" in p:
+            continue
+        if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 500 or ii.get("height", 0) < 380:
+            continue
+        meta = ii.get("extmetadata", {})
+        lic = meta.get("LicenseShortName", {}).get("value", "")
+        if not any(k in lic.lower() for k in S.OK_LICENSES) or "-nd" in lic.lower() or " nc" in lic.lower():
+            continue
+        fname = p["title"].replace("File:", "")
+        desc = re.sub(r"<[^>]+>", " ", meta.get("ImageDescription", {}).get("value", ""))
+        desc = re.sub(r"\s+", " ", desc).strip()[:300]
+        clean = re.sub(r"\.(jpe?g|png)$", "", fname, flags=re.I).replace("_", " ")
+        clean = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", clean)  # 'SomertonManCode' -> 'Somerton Man Code'
+        clean = re.sub(r"\b(?:restored|retouched|cropped|edited|crop|LOC|stbd|port|bw|hq|hd)\b|\(\s*\)|\b\d+\b",
+                       " ", clean, flags=re.I)
+        clean = re.sub(r"\s+", " ", clean).strip(" -_,.()")
+        first = re.split(r"(?<=[a-z])[.;]\s", desc)[0].strip(" .")
+        if 8 <= len(first) <= 52:
+            caption = first  # the photo's own description says best what it shows
+        elif 4 <= len(clean) <= 48 and len(re.findall(r"[A-Za-z]{3,}", clean)) >= 2:
+            caption = clean
+        else:
+            cut = first[:52].rsplit(" ", 1)[0].rstrip(" ,;:-") if len(first) > 52 else ""
+            caption = cut if len(cut) >= 12 else "From the historical record"
+        caption = re.sub(r"\(\s*[A-Za-z]*-?\s*\)", "", caption)
+        caption = re.sub(r"(?:\s+(?:in|of|the|from|a|an|at|on|to|and|with|by|for))+\s*$", "", caption,
+                         flags=re.I).strip(" ,;:-")
+        artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", ""))[:60].strip() or "Unknown"
+        out.append({"url": ii.get("thumburl") or ii["url"], "caption": caption, "words": _words(f"{clean} {desc}"),
+                    "credit": f"{fname} - {artist} ({lic}), Wikimedia Commons", "lead": fname == lead,
+                    "wide": ii["width"] >= ii["height"]})
+    out.sort(key=lambda c: (not c["lead"], not c["wide"]))
+    return out
+
+
+def case_evidence(story, scenes, durs, work, offline, max_n=10):
+    """Puts the case's own real photos on the scenes that talk about what they show (before the AI pictures
+    are made, so no AI picture is wasted): the article's main photo on the very first line when it does not
+    give the answer away, the others where the narration names what they show (rare shared words), at most
+    one per scene and never two in a row. Returns credits."""
+    if offline or not story.get("wikipedia"):
+        return []
+    imgs = case_images(story["wikipedia"])
+    if not imgs:
+        S.log("No free-licence photos in the article - no real evidence shots")
+        return []
+    work = Path(work)
+    texts = [_words(" ".join([s.get("ur", ""), s.get("archive", ""), s.get("query", "")])) for s in scenes]
+    df = {}
+    for t in texts:
+        for w in t:
+            df[w] = df.get(w, 0) + 1
+    common = {w for w, n in df.items() if n > max(3, len(scenes) * 0.3)}  # the topic's own name etc.
+    try:
+        late = S.answer_tokens(story)
+    except Exception:
+        late = set()
+    story_start = _first(scenes, lambda s: not any(s.get(k) for k in SPECIAL))
+    taken, credits, placed = set(), [], 0
+
+    def free(i):
+        return (0 <= i < len(scenes) and i not in taken and i - 1 not in taken and i + 1 not in taken
+                and durs[i] >= 3.0 and not scenes[i].get("quote") and not scenes[i].get("outro")
+                and i not in (story_start, (story_start or 0) + 1))
+
+    def put(i, img):
+        p = work / f"evidence_{i:03d}.jpg"
+        try:
+            S.download(img["url"], p)
+            Image.open(p).convert("RGB").save(p, quality=94)
+        except Exception as e:
+            S.log(f"Evidence photo download failed: {str(e)[:120]}")
+            return False
+        scenes[i].update(asset=p, kind="image", asset2=None, ai_pic=False, ai_made=False, evidence=True,
+                         evidence_lead=img["lead"])
+        scenes[i].setdefault("overlays", []).append((evidence_card(img["caption"], work / f"card_ev{i}.png"),
+                                                     0.3, min(durs[i] - 0.2, 4.3)))
+        credits.append(img["credit"])
+        taken.add(i)
+        S.log(f"Real evidence on scene {i}: {img['caption']}")
+        return True
+
+    rest = list(imgs)
+    # the first thing seen: the real thing itself (LEMMiNO-style), unless it would give the answer away
+    lead = next((c for c in imgs if c["lead"]), None)
+    if lead and scenes and scenes[0].get("cold_open") and not (lead["words"] & late):
+        if put(0, lead):
+            rest.remove(lead)
+            placed += 1
+    # the others where the narration talks about what they show
+    pairs = []
+    for img in rest:
+        key = img["words"] - common
+        for i, t in enumerate(texts):
+            score = sum(1.0 / df[w] for w in key & t)
+            if score >= 1.0:
+                pairs.append((score, i, id(img), img))
+    done = set()
+    for score, i, k, img in sorted(pairs, key=lambda x: -x[0]):
+        if placed >= max_n:
+            break
+        if k in done or not free(i) or scenes[i].get("teaser"):
+            continue
+        if put(i, img):
+            done.add(k)
+            placed += 1
+    S.log(f"Real evidence shots: {placed} (of {len(imgs)} free photos in the article)")
+    return credits
+
+
 # ---------------------------------------------------------------- facts on screen
 
 DATE_RE = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)? (" + "|".join(MONTHS) + r"),? (1[0-9]{3}|20[0-2][0-9])\b|"
@@ -563,7 +729,7 @@ def enhance(story, scenes, durs, work, offline):
     sets sc['asset'] / sc['kind'] for globe, newspaper and person photos, and sc['overlays'] for cards.
     Returns extra credits for the description. Any single problem only skips that one graphic."""
     work = Path(work)
-    credits, busy = [], set()
+    credits, busy = [], {i for i, s in enumerate(scenes) if s.get("evidence")}  # real case photos stay
     full = story.get("full_facts") or ""
     for sc in scenes:
         sc.setdefault("overlays", [])
@@ -697,7 +863,8 @@ def enhance(story, scenes, durs, work, offline):
 STYLE = ("cinematic still from a 1950s historical documentary reenactment, shot on grainy 35mm film, muted "
          "desaturated colours with a faint sepia tint, soft vignette, dramatic low-key chiaroscuro lighting, "
          "atmospheric haze, realistic, wide 16:9 composition with the main subject in the middle band of the frame "
-         "(top and bottom edges are cropped), no text, no captions, no watermark, no modern objects")
+         "(top and bottom edges are cropped), no text, no letters, no writing, no signs, no newspaper headlines, "
+         "no captions, no watermark, no modern objects")
 MOTIONS = ("rain", "snow", "fog", "smoke", "fire", "waves", "none")
 NAME_RE = re.compile(r"\b([A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?)\s+([A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?)\b")
 NOT_NAMES = {"World War", "Second World", "First World", "Royal Navy", "Royal Air", "Air Force", "United States",

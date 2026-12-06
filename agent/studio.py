@@ -2432,6 +2432,21 @@ def download(url, path):
     Path(path).write_bytes(body)
 
 
+NO_TEXT = ("A picture with absolutely no text, letters, writing, signs, labels, posters or newspapers anywhere "
+           "in it. ")
+
+
+def fake_text(path):
+    """True when OCR reads 2+ word-like groups of letters in an AI picture: AI 'writing' is gibberish
+    ('PELASY YNTIDE RIUDE', '....a ficre Update.') and makes the video look fake. Without tesseract: False."""
+    try:
+        words = [w for ln in docfx.ocr_lines(str(path)) for w in ln["text"].split()
+                 if re.fullmatch(r"[A-Za-z]{4,}[.,:;!?]?", w)]
+    except Exception:
+        return False
+    return len(words) >= 2
+
+
 def gather_visuals(scenes, work, offline, durs, ai=False, people=(), vertical=False, setting=None, ai_max=None):
     """Shorts: real video clips for almost every scene; archive photos only for named people/places, AI
     pictures only as a last resort.
@@ -2442,6 +2457,9 @@ def gather_visuals(scenes, work, offline, durs, ai=False, people=(), vertical=Fa
     stats = {"film": 0, "video": 0, "archive": 0, "image": 0, "ai": 0}
     for i, sc in enumerate(scenes):
         want = sc.get("type", "video")
+        if sc.get("evidence") and sc.get("asset"):  # the case's own real photo was already put here
+            stats["archive"] += 1
+            continue
         # even spread: by scene i at most ai_max * (i + 1) / n pictures may have been made
         ai_turn = ai and (ai_max is None or stats["ai"] < math.ceil(ai_max * (i + 1) / len(scenes)))
         if ai and not ai_turn:
@@ -2471,7 +2489,14 @@ def gather_visuals(scenes, work, offline, durs, ai=False, people=(), vertical=Fa
                         if ai_ready():
                             p = work / f"ai_{i:03d}.jpg"
                             prompt = docfx.ai_prompt(sc, people, SETTING if setting is None else setting, vertical)
-                            if ai_image(prompt, p, 2000 + i, force=True, styled=True):
+                            made = ai_image(prompt, p, 2000 + i, force=True, styled=True)
+                            if made and fake_text(p):  # AI 'writing' is gibberish - one new try, then none
+                                log(f"Scene {i}: AI picture has fake writing in it - making a new one")
+                                made = (ai_image(NO_TEXT + prompt, p, 5000 + i, force=True, styled=True)
+                                        and not fake_text(p))
+                                if not made:
+                                    log(f"Scene {i}: still fake writing - real footage instead")
+                            if made:
                                 sc["asset"], sc["kind"], sc["ai_made"], sc["ai_pic"] = p, "image", True, True
                                 sc["motion"] = docfx.motion_for(sc)
                     elif kind == "video":
@@ -3067,7 +3092,12 @@ def render_long(story, work, offline):
     use_ai = LONG_VISUALS == "ai" and ai_ready() and not offline
     if LONG_VISUALS == "ai" and not use_ai and not offline:
         log("AI pictures not available (CF_ACCOUNT_ID / CF_API_TOKEN or daily limit) - using real footage")
-    credits = gather_visuals(scenes, work, offline, durs, ai=use_ai,
+    try:  # the case's own real photos first, on the lines that talk about them (no AI picture wasted there)
+        evidence = docfx.case_evidence(story, scenes, durs, work, offline)
+    except Exception as e:
+        evidence = []
+        log(f"Real evidence shots skipped: {str(e)[:200]}")
+    credits = evidence + gather_visuals(scenes, work, offline, durs, ai=use_ai,
                              people=[p.get("name", "") for p in story.get("people") or []],
                              ai_max=LONG_AI_MAX if SHORTS_COUNT > 0 else None)
     try:  # documentary graphics: globe, real newspaper clipping, real people, fact/chapter/statement cards
@@ -3567,7 +3597,12 @@ def thumbnail(story, work, offline):
     Wt, Ht = 1280, 720
     base_path = work / "thumb_base.jpg"
     if offline or not ai_image(story.get("thumbnail_prompt", story["title"]), base_path, 7):
-        cand = [s["asset"] for s in story["scenes"] if s.get("kind") == "image"]
+        # one clear real subject first (the case's own main photo, then another real photo of it); an AI
+        # picture only if no fake writing shows in it
+        sc = story["scenes"]
+        cand = ([s["asset"] for s in sc if s.get("evidence_lead")] + [s["asset"] for s in sc if s.get("evidence")]
+                + [s["asset"] for s in sc if s.get("kind") == "image" and not s.get("evidence")
+                   and not (s.get("ai_pic") and fake_text(s["asset"]))])
         base_path = cand[0] if cand else None
         vids = [s["asset"] for s in story["scenes"] if s.get("kind") == "video"]
         if not base_path and vids:  # mostly-video story: use a frame of an early clip
@@ -3636,7 +3671,7 @@ def yt_upload(tok, video, title, desc, tags, publish_at=None, thumb=None, synthe
         status["privacyStatus"] = "private"
         status["publishAt"] = publish_at
     meta = {"snippet": {"title": title[:100], "description": desc[:4900], "tags": tags[:15],
-                        "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "ur"},
+                        "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": LANG},  # the voice is English unless NARRATION_LANG=ur
             "status": status}
     size = Path(video).stat().st_size
     _, hdr = http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
