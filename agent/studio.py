@@ -872,6 +872,41 @@ Return ONLY JSON: {{"title": "..."}}""", keys=("title",), max_tokens=300)
     return title
 
 
+# A documentary title whose hook is a technical cause ('The Coal Delay That Triggered the Blast', 'Did a
+# Frozen Sensor Seal Its Fate?') reads like a report; our 2-38-view documentaries were mostly of this kind.
+DRY_TITLE = re.compile(r"\b(?:trigger(?:ed|s)?|delay|sensor|temperature|factor|issues?|fault|malfunction|"
+                       r"mechanism|deicing|de-icing|calculation|error|partnership)\b", re.I)
+
+
+def human_title(title, name, angle, full):
+    """Replaces a dry technical-cause title with one about a person, a moment or an irony - still true (each
+    candidate brings words copied from the article; verify_title checks the winner again later)."""
+    if not DRY_TITLE.search(title.split(":", 1)[-1]):
+        return title
+    try:
+        got = ask_json(f"""This YouTube documentary title hooks on a dry technical cause: "{title}".
+Write 3 new titles about a PERSON, a MOMENT or an IRONY of the same story instead, in plain words. Each starts
+with "{name}: ", is under 60 characters, is completely true, never gives away the ending, and uses none of
+these words: trigger, delay, sensor, temperature, factor, issue, fault, error. Styles that fit when true:
+"The Night the ...", "What Killed ...", "The Man Who ...", "The Only ... Who ...", "Why Nobody ...".
+Angle of the video: {angle or '-'}
+FACTS:
+{relevant_facts(full, angle or title, 5000)}
+Return ONLY JSON: {{"titles": [{{"title": "...", "quote": "8-25 words copied EXACTLY from the FACTS that back it"}}]}}""",
+                       keys=("titles",), max_tokens=700)
+    except Exception as e:
+        log(f"Title rewrite failed ({e}) - keeping '{title}'")
+        return title
+    for c in got.get("titles") or []:
+        new = text((c or {}).get("title")) if isinstance(c, dict) else ""
+        if (new.lower().startswith(name.lower()) and len(new) <= 60 and not DRY_TITLE.search(new.split(":", 1)[-1])
+                and quote_found(text(c.get("quote")), full)):
+            log(f"Title about a person/moment instead of a technical cause: '{title}' -> '{new}'")
+            return new
+    log(f"No better title found - keeping '{title}'")
+    return title
+
+
 def short_title(title, name):
     """A Shorts title: a secret / question ('The Night the Mob Came'), never starting with the famous name
     (that goes in the description and hashtags), at most 60 characters, never cut mid-word."""
@@ -985,7 +1020,9 @@ def verify_title(title, full, name, short=False):
             f"starting with '{name}'" if short else
             f"it must start with '{name}: ', max 60 characters, Title Case, and after the name a gripping hook - "
             "best a question about the same idea ('Did Frozen Feet Almost Expose It?') or 'The Night the ...' / "
-            "'What Killed ...' / 'The Secret of ...' - never a flat summary or result like 'X Happened, Y Succeeds'")
+            "'What Killed ...' / 'The Man Who ...' - about a person, a moment or an irony; never a dry technical "
+            "cause (trigger, delay, sensor, temperature, fault) and never a flat summary or result like "
+            "'X Happened, Y Succeeds'")
     tries = 4
     for attempt in range(tries):
         # the facts about the title's own idea (the part after the famous name)
@@ -1155,17 +1192,58 @@ Return ONLY JSON: {{"lines": [{{"line": 3, "text": "rewritten line"}}]}}""", key
     return n
 
 
+KEY_TOKEN = re.compile(r"\b(?:1[0-9]{3}|20[0-9]{2}|\d+(?:[.,]\d+)?|[A-Z][a-z]{2,}(?:[-'][A-Z]?[a-z]+)?)\b")
+
+
+def answer_tokens(outline):
+    """Names, years and numbers that first appear in the reveal chapter or later: saying them in the opening
+    would give the answer away (e.g. 'DNA link to Carl Webb in 2022' in a Somerton Man opening)."""
+    chs, rv = outline.get("chapters") or [], outline.get("reveal_chapter") or 0
+    early = " ".join([outline.get("topic", ""), outline.get("title", "")]
+                     + [c.get("title", "") + " " + c.get("summary", "") for c in chs[:rv]])
+    late = " ".join(c.get("title", "") + " " + c.get("summary", "") for c in chs[rv:])
+    seen = {t.lower() for t in KEY_TOKEN.findall(early)}
+    # in the later chapters only real names count (a capital inside a sentence), plus every year / number
+    names = re.findall(r"(?<=[a-z,;:'\"]\s)[A-Z][a-z]{2,}(?:[-'][A-Z]?[a-z]+)?\b", late)
+    nums = re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2}|\d+(?:[.,]\d+)?)\b", late)
+    return {t.lower() for t in names + nums} - seen - STOP
+
+
+def spoils(line, outline, late=None):
+    late = answer_tokens(outline) if late is None else late
+    return sorted({t for t in KEY_TOKEN.findall(line) if t.lower() in late})
+
+
 def teaser_scenes(outline):
-    """The documentary teaser: 3 flash-forward lines (fast, each with a hit) + the big question. The fact
-    check that follows checks them like every other line."""
-    items = [t for t in outline.get("teaser") or [] if isinstance(t, dict) and text(t.get("text"))][:3]
+    """The documentary opening scene: the hook, up to 3 lines in that same early moment that raise the stakes,
+    then the big question (about 30-40 s). A line that gives the answer away is left out. The fact check
+    that follows checks them like every other line."""
+    late = answer_tokens(outline)
+    items = []
+    for t in [t for t in outline.get("teaser") or [] if isinstance(t, dict) and text(t.get("text"))][:3]:
+        bad = spoils(text(t["text"]), outline, late)
+        if bad:
+            log(f"Opening line left out - it gives the answer away ({', '.join(bad)}): {text(t['text'])[:100]}")
+        else:
+            items.append(t)
     q = text(outline.get("big_question"))
+    if q and spoils(q, outline, late):
+        log(f"Big question gives the answer away, using the central question instead: {q[:100]}")
+        q = text(outline.get("question"))
+    hook = text(outline.get("hook"))
+    if hook and spoils(hook, outline, late):
+        log(f"Hook gives the answer away, opening with the first scene line instead: {hook[:100]}")
+        hook = ""
     if len(items) < 2 or not q:
         return []
-    out = [{"ur": text(t["text"]), "type": "video", "query": text(t.get("query")) or outline.get("hook_query") or
-            "dark storm night", "query2": "dark storm night", "film": text(t.get("film")), "archive": "",
-            "prompt": text(t.get("prompt")) or text(t["text"]), "sfx": "dark drone", "hit": True, "chapter": 0,
-            "teaser": True} for t in items]
+    out = [{"ur": hook, "type": "video", "query": outline.get("hook_query") or "dark storm night",
+            "query2": "dark storm night", "film": outline.get("hook_film", ""), "archive": "",
+            "prompt": outline.get("thumbnail_prompt", "") or hook, "sfx": "dark drone", "hit": True, "chapter": 0,
+            "teaser": True, "cold_open": True}] if hook else []
+    out += [{"ur": text(t["text"]), "type": "video", "query": text(t.get("query")) or outline.get("hook_query") or
+             "dark storm night", "query2": "dark storm night", "film": text(t.get("film")), "archive": "",
+             "prompt": text(t.get("prompt")) or text(t["text"]), "sfx": "", "hit": False, "chapter": 0,
+             "teaser": True} for t in items]
     out.append({"ur": q if q.endswith("?") else q.rstrip(".") + "?", "type": "video",
                 "query": outline.get("hook_query") or "dark storm night", "query2": "dark fog night",
                 "film": outline.get("hook_film", ""), "archive": "", "prompt": outline.get("thumbnail_prompt", ""),
@@ -1547,8 +1625,10 @@ def write_story(minutes):
     rivals = "\n".join(f'- "{t}"' for t in (pick.get("demand") or {}).get("titles", [])) or "- (not checked)"
     if pick["kind"] == "evergreen":
         kind_note = f"""This is a FAMOUS story that people search for on YouTube every day, so many viewers know the
-basic version. Give it a NEW ANGLE that is still 100% true: one little-known detail, a newer theory or
-finding, or "what really happened" - and the angle MUST come from the FACTS below. The most viewed
+basic version. Give it a NEW ANGLE that is still 100% true and HUMAN: the person at the centre of it, the
+one moment everything turned, or a true irony or surprise ("the first ... was ...", "the only one who ...") -
+not a dry technical cause (a sensor, a temperature, a delay, a design fault) unless that cause IS the famous
+story. The angle MUST come from the FACTS below. The most viewed
 videos on this topic (do NOT copy their angle or titles):
 {rivals}"""
     else:
@@ -1575,9 +1655,12 @@ investigators concluded: if the angle is a theory, the title asks it as a questi
 never state a disputed theory as proven. {outline_note}
 
 Plan a {minutes:.0f}-minute documentary with {n_ch} chapters, built like the best retention documentaries:
-- COLD OPEN: the very first line is a jolt - a secret or a shocking question with a real name, year or
-  place, max 25 words. No greeting, no "in this video", no channel name. Example of the tone:
-  "In 1980, America built a secret plane to rescue 52 hostages... and then made sure nobody ever heard of it."
+- COLD OPEN: the very first line drops the viewer INTO THE SCENE at the start of the story: the date or year,
+  the place, a named person (if the FACTS name one) and what they are doing or what is at stake - max 25
+  words, plain words, no decoration. No greeting, no "in this video", no channel name. Example of the tone:
+  "January 1919, Boston. A steel tank holding millions of litres of molasses stands over a busy street."
+- NEVER GIVE AWAY THE ANSWER at the start: no outcome, no culprit, no solution, no "later science showed",
+  nothing from the reveal chapter. The opening builds the question; the answer is the reason to stay.
 - Then the central QUESTION the video will answer.
 - Every chapter ends on a cliffhanger; earlier chapters only hint at the answer.
 - The BIGGEST reveal comes in chapter {max(1, int(n_ch * 0.75 + 0.5) - 1) + 1} of {n_ch} (70-80% into the video).
@@ -1585,16 +1668,22 @@ Plan a {minutes:.0f}-minute documentary with {n_ch} chapters, built like the bes
 HOOKS: write 5 cold-open candidates, one of each type: curiosity gap, bold claim, story open (drop into
 the scene mid-action), shock fact, direct challenge ("You have heard this story wrong"). Score each 0-10,
 2 points each for: understood in one listen (under 20 words) / creates a question or tension / specific
-(name, date, place) / matches the title + thumbnail promise / true and verifiable. Use the best as "hook";
-if none scores 7+, rewrite until one does.
-TEASER (like a TV documentary): the video opens with 3 short flash-forward lines to the most dramatic TRUE
-moments of later chapters, then the big question - about 20-30 seconds - and only then the story starts
-from the beginning. Every teaser line must be backed by the FACTS.
+(name, date, place) / matches the title + thumbnail promise / true and verifiable. A hook that gives away the
+answer scores 0. Use the best as "hook"; if none scores 7+, rewrite until one does.
+OPENING SCENE (the first 30-40 seconds): the hook, then 3 short lines that stay IN THAT SAME MOMENT and raise
+the stakes step by step (who is there, what is at risk, what goes wrong), the 3rd line a turn ("But this
+time ...", "Then the signal stopped."), then the big question. These lines come from the FIRST chapters only -
+never the outcome, never the answer, never anything from the reveal chapter or later. Every line must be
+backed by the FACTS.
 TITLE + THUMBNAIL are ONE pair: the title STARTS with the famous name exactly - "{name}: " - then the angle
-(so people searching the name find it), under 60 characters in total. After the name, prefer our two
-best-performing styles when they fit truthfully: "The Night the ..." (e.g. "Hindenburg: The Night the Sky
-Burned") or "What Killed ..." (e.g. "Dyatlov Pass: What Killed the Nine Hikers?"); thumbnail text 2-4 words that
-do NOT repeat any title word and add a second piece of curiosity; together one clear promise the video keeps.
+(so people searching the name find it), under 60 characters in total. After the name, the title is about a
+PERSON, a MOMENT or an IRONY, in plain words - styles that fit, when true: "The Night the ..." (e.g.
+"Hindenburg: The Night the Sky Burned"), "What Killed ..." ("Dyatlov Pass: What Killed the Nine Hikers?"),
+"The Man Who ..." / "The Woman Who ...", "The Only ... Who ...", "Why Nobody ...", or a surprising true fact.
+NEVER a dry technical cause as the hook (no "trigger", "delay", "sensor", "temperature", "factor", "issue",
+"fault" - "Halifax Explosion: The Coal Delay That Triggered the Blast" is the kind to avoid). Thumbnail text
+2-4 words that do NOT repeat any title word and add a second piece of curiosity; together one clear promise
+the video keeps.
 Return ONLY JSON:
 {{"comment_question": "one short question for viewers about THIS story that invites an answer in the comments (e.g. 'Had you heard of this case before?' or 'What do you think really happened?')",
   "next_teaser": "{('one short TRUE line (max 12 words) that makes people want the NEXT video, about: ' + nxt['name'] + ' - e.g. the night a whole town vanished') if nxt else ''}",
@@ -1603,7 +1692,7 @@ Return ONLY JSON:
   "angle_quote": "8-25 words copied EXACTLY from the FACTS that support the angle",
   "hooks": [{{"type": "curiosity gap", "text": "...", "score": 8}}, "... 5 in total"],
   "hook": "the best-scoring hook (rules above)",
-  "teaser": [{{"text": "flash-forward line, max 12 words, to one of the most dramatic TRUE moments of a LATER chapter (from the FACTS)", "query": "2-4 English words for stock footage of that moment", "film": "2-4 words for real old film of it on Wikimedia Commons, or empty", "prompt": "25-45 word picture prompt of that moment: subject, era, place, clothing, light, mood - no real person's name or face"}}, "... 3 in total, from 3 different later chapters"],
+  "teaser": [{{"text": "opening-scene line after the hook, max 14 words, same moment, raises the stakes - from the FIRST chapters, never the outcome or answer", "query": "2-4 English words for stock footage of that moment", "film": "2-4 words for real old film of it on Wikimedia Commons, or empty", "prompt": "25-45 word picture prompt of that moment: subject, era, place, clothing, light, mood - no real person's name or face"}}, "... 3 in total, the 3rd is the turn"],
   "big_question": "the one big question this video answers, max 14 words, ends with ?",
   "hook_query": "2-4 English words for the most dramatic stock-footage shot to open the video",
   "hook_film": "2-4 English words for real historical film of this event on Wikimedia Commons, or empty",
@@ -1630,7 +1719,8 @@ Return ONLY JSON:
     title = text(outline.get("title"), name)
     if not title.lower().startswith(name.lower()):
         title = f"{name}: " + (re.sub(rf"^\W*{re.escape(name)}\W*", "", title, flags=re.I) or title)
-    outline["title"] = fit_title(title, name, text(outline.get("angle")))
+    outline["title"] = fit_title(human_title(title, name, text(outline.get("angle")), full), name,
+                                 text(outline.get("angle")))
     outline = normalize_outline(outline, n_ch)
     outline["series"] = pick["series"]
     q = text(outline.get("comment_question"), f"Had you heard of {name} before this video?")
@@ -1700,9 +1790,10 @@ FACTS (Wikipedia - the parts of the article about these chapters; if the chapter
 them, the facts win):
 {ch_facts or '(none - only use facts you are sure of)'}
 TRUTH RULE: every name, date, time, number, place, quote and event you write must be in these FACTS.
-Where the facts give no detail, tell it with general atmosphere (the dark sea, the waiting, the fear)
-WITHOUT inventing details - no made-up times of day, counts, words someone said, weather, ranks or
-thoughts. Never put words in anyone's mouth unless the FACTS quote them.
+Where the facts give no detail, do NOT fill it with description - no made-up times of day, counts, words
+someone said, weather, light, smells, heartbeats, ranks or thoughts. Tell what people DID and what was at
+stake, in plain words; at most a few words of atmosphere. Never put words in anyone's mouth unless the
+FACTS quote them.
 
 LENGTH: EACH chapter has EXACTLY {n_sc} scenes, every scene 2 full sentences (about 26 words), so each
 chapter is about {words_per_ch} words. Do not shorten - the video must run {minutes:.0f} minutes. {note}
@@ -1757,10 +1848,10 @@ Return ONLY JSON with one entry per chapter, in order:
     opening = [s for s in scenes[:4] if s["chapter"] == 0]
     scenes = [s for s in scenes if s not in opening or not (GREETING.search(s["ur"]) or CHANNEL.lower() in s["ur"].lower())]
     teaser = teaser_scenes(outline)
-    if teaser:  # documentary teaser: 3 flash-forwards to the most dramatic moments + the big question
+    if teaser:  # opening scene: the hook, the stakes rising in that same moment, then the big question
         scenes = teaser + scenes
-        log(f"Teaser: {len(teaser)} lines ({sum(len(s['ur'].split()) for s in teaser)} words)")
-    elif outline["hook"]:
+        log(f"Opening scene: {len(teaser)} lines ({sum(len(s['ur'].split()) for s in teaser)} words)")
+    elif outline["hook"] and not spoils(outline["hook"], outline):
         scenes.insert(0, {"ur": outline["hook"], "type": "video", "query": outline["hook_query"],
                           "query2": "dark storm night", "film": outline["hook_film"], "archive": "", "prompt":
                           outline["thumbnail_prompt"], "sfx": "dark drone", "hit": True, "chapter": 0,
