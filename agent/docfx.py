@@ -390,16 +390,16 @@ def ocr_lines(img_path):
     return [{"text": " ".join(v["words"]), "box": v["box"]} for v in lines.values()]
 
 
-def highlight_clipping(page, keywords, out, caption):
+def highlight_clipping(page, keywords, out, caption, min_hits=1, lines=None):
     """Finds the line with the key words on the real page, crops around it, marks it with a yellow
     highlighter and lays the clipping on a dark desk. False if the words are not on the page."""
-    lines = ocr_lines(page)
+    lines = ocr_lines(page) if lines is None else lines
     kws = [k.lower() for k in keywords if len(k) >= 4]
     best = None
     for ln in lines:
         t = ln["text"].lower()
         hits = sum(1 for k in kws if k in t)
-        if hits and (not best or (hits, len(t)) > best[0]):
+        if hits >= min_hits and (not best or (hits, len(t)) > best[0]):
             best = ((hits, len(t)), ln)
     if not best:
         return False
@@ -647,6 +647,17 @@ def case_evidence(story, scenes, durs, work, offline, max_n=10):
         except Exception as e:
             S.log(f"Evidence photo download failed: {str(e)[:120]}")
             return False
+        # a real document or printed page: mark the line the narration talks about with a highlighter
+        try:
+            lines = [ln for ln in ocr_lines(str(p)) if len(re.findall(r"[A-Za-z]{3,}", ln["text"])) >= 3]
+            if len(lines) >= 4:
+                hl = work / f"evidence_{i:03d}_hl.jpg"
+                if highlight_clipping(str(p), sorted(_words(scenes[i].get("ur", "")) - common), hl,
+                                      img["caption"], min_hits=2, lines=lines):
+                    p = hl
+                    S.log(f"Document line highlighted on scene {i}")
+        except Exception as e:
+            S.log(f"Document highlight skipped: {str(e)[:120]}")
         scenes[i].update(asset=p, kind="image", asset2=None, ai_pic=False, ai_made=False, evidence=True,
                          evidence_lead=img["lead"])
         scenes[i].setdefault("overlays", []).append((evidence_card(img["caption"], work / f"card_ev{i}.png"),

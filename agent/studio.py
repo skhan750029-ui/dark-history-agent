@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Dark History studio (v2) - one run a day makes and uploads:
-  * on Monday, Wednesday and Friday: 1 long documentary (16:9, 8-11 min) on a big famous topic
+  * on Monday and Thursday: 1 long documentary (16:9, 8-11 min) on a big famous topic
   * 2 YouTube Shorts (9:16), each its own complete true story on a different topic (5 rotating styles:
     on this day / vanished / strange accident / the night the... / hidden truth), not cut from the video
 
@@ -539,13 +539,14 @@ def topic_log():
 
 
 # ---------------------------------------------------------------- weekly plan + thumbnail words
-# Documentaries on Monday, Wednesday and Friday only (LONG_DAYS); every day 3 Shorts. A "day" is the daily
+# Documentaries on Monday and Thursday only (LONG_DAYS, owner's choice 6 Dec: fewer, better documentaries);
+# every day 3 Shorts. A "day" is the daily
 # slot from 13:00 UTC (GitHub often starts the run hours late, even after midnight UTC).
 DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
 def long_days():
-    raw = (os.getenv("LONG_DAYS") or "mon,wed,fri").lower()
+    raw = (os.getenv("LONG_DAYS") or "mon,thu").lower()
     if raw.strip() == "all":
         return set(range(7))
     return {i for i, n in enumerate(DAY_NAMES) if n[:3].lower() in raw}
@@ -583,17 +584,17 @@ def fresh_thumb_text(outline):
     """Thumbnail text with no word from the last 10 thumbnails: asks the AI again once, then drops the
     repeated words; never empty."""
     banned = recent_thumb_words()
-    cur = text(outline.get("thumbnail_text"))
+    cur = " ".join(text(outline.get("thumbnail_text")).split()[:3])  # 0-3 clear words on the thumbnail
     rep = lambda t: [w for w in t.split() if norm_word(w) in banned]
     if not rep(cur) and cur:
         return cur
     log(f"Thumbnail text '{cur}' repeats a recent word ({', '.join(rep(cur))}) - asking for a new one")
     try:
-        got = ask_json(f"""Write new thumbnail text (2-4 English words, capitals) for the YouTube documentary
+        got = ask_json(f"""Write new thumbnail text (1-3 short, plain English words, capitals) for the YouTube documentary
 "{outline['title']}". It adds curiosity, does not repeat a word of the title, and uses NONE of these words:
 {', '.join(sorted(banned))}.
 Return ONLY JSON: {{"thumbnail_text": "..."}}""", keys=("thumbnail_text",), max_tokens=200)
-        new = text(got.get("thumbnail_text"))
+        new = " ".join(text(got.get("thumbnail_text")).split()[:3])
         if new and not rep(new):
             return new
     except Exception as e:
@@ -602,7 +603,7 @@ Return ONLY JSON: {{"thumbnail_text": "..."}}""", keys=("thumbnail_text",), max_
     if len(kept) >= 2:
         return " ".join(kept)
     year = re.search(r"\b1[0-9]{3}\b|\b20[0-2][0-9]\b", outline.get("description", "") or "")
-    return " ".join(kept + ([year.group(0)] if year else ["THE", "TRUTH"]))[:40] or "THE TRUTH"
+    return " ".join((kept + ([year.group(0)] if year else ["THE", "TRUTH"]))[:3])[:40] or "THE TRUTH"
 
 
 # a topic told in a Short can become a documentary 30 days later (and the other way round)
@@ -1698,7 +1699,7 @@ Return ONLY JSON:
   "hook_film": "2-4 English words for real historical film of this event on Wikimedia Commons, or empty",
   "question": "the central question of the video",
   "title": "{name}: <angle>, under 60 chars in total, curiosity + truthful",
-  "thumbnail_text": "2-4 English words, none of them in the title, and NONE of these words used on our last thumbnails: {', '.join(sorted(recent_thumb_words())) or '-'}",
+  "thumbnail_text": "1-3 short, plain English words (max 3!), none of them in the title, and NONE of these words used on our last thumbnails: {', '.join(sorted(recent_thumb_words())) or '-'}",
   "setting": "visual setting for all pictures: year/era, place, period details",
   "thumbnail_prompt": "English prompt for a dramatic photorealistic cinematic thumbnail image of the story's key moment, no text",
   "description": "English description: the FIRST 2 LINES carry the hook and the main search keyword (they show in search results), then a 3-5 line summary, then 'Sources:' with 2-4 real sources",
@@ -3079,6 +3080,34 @@ def with_overlays(clip, overlays, dur):
         return clip
 
 
+MAX_STILL = float(os.getenv("MAX_STILL_SECONDS") or 6.0)  # owner's choice: one picture at most 5-6 s
+
+
+def still_parts(du, most=MAX_STILL):
+    """Frame-exact lengths for one picture scene: one part up to `most` seconds, else 2-3 equal parts."""
+    n = max(1, math.ceil(du / most - 1e-6))
+    if n == 1:
+        return [du]
+    each = round(du / n * FPS) / FPS
+    return [each] * (n - 1) + [du - each * (n - 1)]
+
+
+def closeup(src, out, k):
+    """The same picture, a new framing: part 0 the whole picture, then close-ups (about 2/3 of it) on the
+    left / right / centre in turn - a cut every few seconds without a new AI picture or a wrong one."""
+    img = Image.open(src).convert("RGB")
+    if k == 0:
+        img.save(out, quality=94)
+        return out
+    cw, ch = int(img.width * 0.66), int(img.height * 0.66)
+    cx = (0.36, 0.64, 0.5)[(k - 1) % 3] * img.width
+    cy = 0.48 * img.height
+    left = int(min(max(0, cx - cw / 2), img.width - cw))
+    top = int(min(max(0, cy - ch / 2), img.height - ch))
+    img.crop((left, top, left + cw, top + ch)).resize(img.size, Image.LANCZOS).save(out, quality=94)
+    return out
+
+
 def render_long(story, work, offline):
     scenes = story["scenes"]
     log(f"Voice for {len(scenes)} scenes...")
@@ -3123,15 +3152,26 @@ def render_long(story, work, offline):
         else:
             fr = work / f"f_{i:03d}.jpg"
             still_frame(sc["asset"], fr, W, H, fill=bool(sc.get("ai_pic")))
-            done = False
-            if sc.get("ai_pic"):  # the picture comes alive: camera move, parallax, rain / fog / waves ...
-                try:
-                    docfx.animate_ai(fr, du, i, clip, sc.get("motion", "none"), work)
-                    done = True
-                except Exception as e:
-                    log(f"Living picture {i} failed, plain camera move instead: {str(e)[:200]}")
-            if not done:
-                animate_still(fr, du, i, clip)
+            # one framing stays at most ~6 s: a longer scene cuts to a close-up of another part of the picture
+            parts = still_parts(du)
+            pieces = []
+            for k, pdur in enumerate(parts):
+                pf, pc = (fr, clip) if len(parts) == 1 else (work / f"f_{i:03d}_{k}.jpg", work / f"c_{i:03d}_{k}.mp4")
+                if len(parts) > 1:
+                    closeup(fr, pf, k)
+                done = False
+                if sc.get("ai_pic"):  # the picture comes alive: camera move, parallax, rain / fog / waves ...
+                    try:
+                        docfx.animate_ai(pf, pdur, i * 3 + k, pc, sc.get("motion", "none"), work)
+                        done = True
+                    except Exception as e:
+                        log(f"Living picture {i} failed, plain camera move instead: {str(e)[:200]}")
+                if not done:
+                    animate_still(pf, pdur, i * 3 + k, pc)
+                pieces.append(pc)
+            if len(pieces) > 1:
+                (work / f"parts_{i:03d}.txt").write_text("".join(f"file '{c.name}'\n" for c in pieces))
+                run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", work / f"parts_{i:03d}.txt", "-c", "copy", clip])
         clips.append(with_overlays(clip, ovs, du))
         if i % 10 == 0:
             log(f"Clip {i + 1}/{len(scenes)}")
@@ -3612,16 +3652,23 @@ def thumbnail(story, work, offline):
                 log(f"Thumbnail frame failed: {e}")
     if base_path:
         base = ImageOps.fit(Image.open(base_path).convert("RGB"), (Wt, Ht), Image.LANCZOS, centering=(0.6, 0.45))
-        base = ImageEnhance.Contrast(ImageEnhance.Color(base).enhance(1.1)).enhance(1.2)
+        # strong contrast: full black-to-white range, punchier colour and detail (old photos are often flat)
+        base = ImageOps.autocontrast(base, cutoff=1)
+        base = ImageEnhance.Contrast(ImageEnhance.Color(base).enhance(1.15)).enhance(1.35)
+        base = ImageEnhance.Sharpness(base).enhance(1.4)
     else:
         base = Image.new("RGB", (Wt, Ht), (15, 12, 10))
+    words = text(story.get("thumbnail_text")).upper().split()[:3]  # 0-3 clear words
     grad = Image.new("L", (Wt, Ht))
     gd = ImageDraw.Draw(grad)
-    for x in range(Wt):
-        gd.line([(x, 0), (x, Ht)], fill=int(225 * max(0, 1 - x / (Wt * 0.7))))
+    for x in range(Wt):  # dark only behind the words, so the subject keeps its contrast
+        gd.line([(x, 0), (x, Ht)], fill=int((235 if words else 90) * max(0, 1 - x / (Wt * 0.62))))
     base = Image.composite(Image.new("RGB", (Wt, Ht), (0, 0, 0)), base, grad)
     d = ImageDraw.Draw(base)
-    words = (story.get("thumbnail_text") or story["title"]).upper().split()[:5]
+    if not words:
+        out = work / "thumb.jpg"
+        base.save(out, quality=92)
+        return out
     lines, cur = [], ""
     for wd in words:
         if len(cur + " " + wd) > 11 and cur:
@@ -3934,6 +3981,50 @@ def upload_shorts(tok, shorts, doc_vid):
     return results, rows
 
 
+YT = "https://www.googleapis.com/youtube/v3"
+
+
+def fix_old_languages(tok, limit=None):
+    """Old uploads told YouTube their audio was Urdu although the voice is English: sets the language of up to
+    `limit` of them per run to the narration language (each change costs 50 of the 10,000 daily YouTube API
+    units; an upload costs 1,600, so 20 a day fit beside the day's videos). Only title / description / tags /
+    category / language are sent back - unchanged except the language. Returns the number changed."""
+    limit = int(os.getenv("LANG_FIX_PER_RUN") or 20) if limit is None else limit
+    if limit <= 0:
+        return 0
+    h = {"Authorization": f"Bearer {tok}"}
+    up = http(f"{YT}/channels?part=contentDetails&mine=true", headers=h)["items"][0]["contentDetails"][
+        "relatedPlaylists"]["uploads"]
+    ids, page = [], ""
+    while len(ids) < 1000:
+        r = http(f"{YT}/playlistItems?part=contentDetails&maxResults=50&playlistId={up}"
+                 + (f"&pageToken={page}" if page else ""), headers=h)
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        page = r.get("nextPageToken")
+        if not page:
+            break
+    fixed, left = 0, 0
+    for k in range(0, len(ids), 50):
+        for v in http(f"{YT}/videos?part=snippet&id={','.join(ids[k:k + 50])}", headers=h).get("items", []):
+            sn = v.get("snippet", {})
+            if (sn.get("defaultAudioLanguage") or "").split("-")[0] == LANG:
+                continue
+            if fixed >= limit:
+                left += 1
+                continue
+            body = {"id": v["id"], "snippet": {"title": sn["title"], "description": sn.get("description", ""),
+                                               "tags": sn.get("tags", []), "categoryId": sn.get("categoryId", "27"),
+                                               "defaultLanguage": "en", "defaultAudioLanguage": LANG}}
+            try:
+                http(f"{YT}/videos?part=snippet", body, headers=h, method="PUT")
+                fixed += 1
+            except urllib.error.HTTPError as e:
+                log(f"Language fix stopped at '{sn['title'][:50]}': HTTP {e.code} {e.read()[:160]!r}")
+                return fixed
+    log(f"Old videos' audio language set to '{LANG}': {fixed} changed, {left} left for the next runs")
+    return fixed
+
+
 def save_logs(results, short_rows):
     import csv
     if results:
@@ -3960,7 +4051,7 @@ def clean_work(work, keep):
 
 
 def shorts_only_day(a):
-    """Tuesday, Thursday, Saturday, Sunday: no documentary, the day's 3 Shorts only."""
+    """Days without a documentary (not in LONG_DAYS): the day's 3 Shorts only."""
     log(f"Shorts-only day - documentaries are made on {', '.join(DAY_NAMES[i] for i in sorted(long_days()))}")
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     work = OUT / f"{stamp}-shorts"
@@ -3980,7 +4071,12 @@ def shorts_only_day(a):
     log(f"Shorts ready: {len(shorts)}")
     results, short_rows = [], []
     if shorts and not (a.offline or a.no_upload):
-        results, short_rows = upload_shorts(yt_token(), shorts, latest_documentary())
+        tok = yt_token()
+        results, short_rows = upload_shorts(tok, shorts, latest_documentary())
+        try:
+            fix_old_languages(tok)
+        except Exception as e:
+            log(f"Language fix of old videos skipped: {str(e)[:200]}")
     save_logs(results, short_rows)
     clean_work(work, {s["path"].name for s in shorts})
 
@@ -4048,6 +4144,10 @@ def main():
         post_question(tok, vid, story.get("comment_question"))
         more, short_rows = upload_shorts(tok, shorts, vid)
         results += more
+        try:
+            fix_old_languages(tok)
+        except Exception as e:
+            log(f"Language fix of old videos skipped: {str(e)[:200]}")
 
     if results:  # a --no-upload test run does not use up the topic
         import csv

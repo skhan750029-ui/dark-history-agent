@@ -22,7 +22,7 @@ on:
         options: ["yes", "no"]
         default: "yes"
       make:
-        description: "What to make: auto (Mon/Wed/Fri documentary, else Shorts) / long / shorts"
+        description: "What to make: auto (Mon/Thu documentary, else Shorts) / long / shorts"
         type: choice
         options: ["auto", "long", "shorts"]
         default: "auto"
