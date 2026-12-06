@@ -2519,7 +2519,7 @@ def gather_visuals(scenes, work, offline, durs, ai=False, people=(), vertical=Fa
                                 sc["asset2"] = p2
                     elif kind == "image" and sc.get("prompt"):
                         p = work / f"i_{i:03d}.jpg"
-                        if (not ai or ai_turn) and ai_image(sc["prompt"], p, 1000 + i):
+                        if (not ai or ai_turn) and ai_image(sc["prompt"], p, 1000 + i) and not fake_text(p):
                             sc["asset"], sc["kind"], sc["ai_made"] = p, "image", True
                         elif sc.get("query"):
                             got = pixabay_image(sc["query"], used_img) or pixabay_image(" ".join(sc["query"].split()[:2]), used_img)
@@ -2934,6 +2934,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{fname},{size},&H00FFFFFF,&H0000FFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,{max(4, size // 14)},{max(2, size // 30)},5,{w // 12},{w // 12},0,1
 Style: Top,{fname},{int(size * 0.6)},&H0000D7FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,{max(3, size // 18)},2,8,60,60,{int(h * 0.08)},1
+Style: Q,{fname},{int(size * 0.82)},&H00FFFFFF,&H00FFFFFF,&H001A1AC0,&H00000000,-1,0,0,0,100,100,1,0,3,{max(8, size // 7)},0,8,{w // 14},{w // 14},{int(h * 0.15)},1
 """
     lines = [f"Dialogue: 0,{ass_time(s)},{ass_time(e)},{st},,0,0,0,,{t}" for s, e, t, st in items if e - s > 0.05]
     path.write_text(head + "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
@@ -3235,23 +3236,78 @@ def voice_line(line, wav, work):
     return duration(wav)
 
 
+SHORT_CUT = float(os.getenv("SHORT_CUT_SECONDS") or 2.0)  # owner's choice: a new picture every 1.5-2 s
+QUESTION_SECONDS = 1.6  # the big question on the first frame stays this long
+
+
+def screen_question(script):
+    """The big question shown on the first frame of a Short: the script's own (max 7 words), else the hook
+    when it is a question, else the title. Always ends with '?'."""
+    hook = (script.get("scenes") or [{}])[0].get("ur")
+    for cand, must_ask in ((script.get("screen_question"), False), (hook, True), (script.get("title"), False)):
+        q = re.sub(r"[{}\\]", "", text(cand)).strip()
+        if not q or (must_ask and not q.endswith("?")):
+            continue
+        words = q.rstrip("?.!").split()
+        if 2 <= len(words) <= 9:
+            return " ".join(words[:7]).upper() + "?"
+    return ""
+
+
+def reframe_video(src, dur, out, step=None):
+    """Real footage in a Short: a new framing (left / centre / right of a 15% closer shot) every ~1.5-2 s,
+    so the picture keeps changing even inside one long clip."""
+    step = step or SHORT_CUT * 0.9
+    run(["ffmpeg", "-y", "-i", src, "-vf",
+         f"scale=1242:2208,crop=1080:1920:x='(iw-ow)*mod(floor(t/{step:.2f})+1,3)/2':y='(ih-oh)/2',"
+         f"setsar=1,format=yuv420p", "-t", f"{dur:.3f}", "-an", "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "20", out])
+    return out
+
+
 def short_piece(sc, voice, dur, work, out, idx, hit=False):
-    """A 9:16 piece of a Short with its own voice line over a scene's footage, music bed and optional hit."""
+    """A 9:16 piece of a Short with its own voice line over a scene's footage, music bed and optional hit.
+    The picture changes every 1.5-2 s: a picture is cut into close-ups of its parts, a clip is reframed."""
     v = work / f"{out.stem}_v.mp4"
+    d = out.parent
     if sc["kind"] == "video":
-        video_clip(sc["asset"], dur, v, 1080, 1920, idx=idx + 3)
+        raw = d / f"{out.stem}_r.mp4"
+        video_clip(sc["asset"], dur, raw, 1080, 1920, idx=idx + 3)
+        try:
+            reframe_video(raw, dur, v)
+        except Exception as e:
+            log(f"Short reframing failed, plain clip: {str(e)[:150]}")
+            v = raw
     else:
-        fr = work / f"{out.stem}.jpg"
+        fr = d / f"{out.stem}.jpg"
         still_frame(sc["asset"], fr, 1080, 1920, fill=bool(sc.get("ai_pic")))
-        done = False
-        if sc.get("ai_pic"):  # living picture, as in the documentaries
-            try:
-                docfx.animate_ai(fr, dur, idx, v, sc.get("motion", "none"), work, w=1080, h=1920)
-                done = True
-            except Exception as e:
-                log(f"Living picture (Short) failed, plain camera move instead: {str(e)[:200]}")
-        if not done:
-            animate_still(fr, dur, idx, v, 1080, 1920)
+        parts, pieces = still_parts(dur, SHORT_CUT), []
+        for k, pdur in enumerate(parts):
+            # a real document / photo: whole <-> centre (its highlighted line and label stay in view)
+            kk = (0 if k % 2 == 0 else 3) if sc.get("evidence") else k
+            pf, pc = d / f"{out.stem}_{k}.jpg", d / f"{out.stem}_{k}.mp4"
+            closeup(fr, pf, kk)
+            done = False
+            if sc.get("ai_pic"):  # living picture, as in the documentaries
+                try:
+                    docfx.animate_ai(pf, pdur, idx * 3 + k, pc, sc.get("motion", "none"), work, w=1080, h=1920)
+                    done = True
+                except Exception as e:
+                    log(f"Living picture (Short) failed, plain camera move instead: {str(e)[:200]}")
+            if not done:
+                animate_still(pf, pdur, idx * 3 + k, pc, 1080, 1920)
+            pieces.append(pc)
+        if len(pieces) == 1:
+            v = pieces[0]
+        else:
+            lst = d / f"{out.stem}_parts.txt"
+            lst.write_text("".join(f"file '{c.name}'\n" for c in pieces))
+            run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", v])
+    if sc.get("overlays"):  # the 'REAL PICTURE' label on the case's own photo
+        try:
+            v = docfx.apply_overlays(v, sc["overlays"], dur, d / f"{out.stem}_o.mp4")
+        except Exception as e:
+            log(f"Label on Short piece skipped: {str(e)[:150]}")
     music = work / "music.wav"
     inputs = ["-i", v, "-i", voice, "-ss", f"{(idx * 13.7) % 60:.1f}", "-stream_loop", "-1", "-i", music]
     fc = (f"[1:a]apad,atrim=0:{dur:.3f}[vo];[2:a]atrim=0:{dur:.3f},volume=0.35,"
@@ -3271,8 +3327,10 @@ def short_piece(sc, voice, dur, work, out, idx, hit=False):
 # Every Short is its own complete true story - NOT cut from the documentary - on a topic different from the
 # documentary and from the other Short, in one of 5 rotating styles. Facts come from the topic's Wikipedia
 # article and are checked line by line; a topic never comes back within 6 months (documentaries and Shorts
-# together); only real footage and photos (never AI pictures); 35-45 s; secret/question title; the hook
-# line and a big caption on the very first frame.
+# together); the story's own real Wikipedia/Commons photos (at least one when there is one) + AI pictures
+# without fake writing; a new picture every 1.5-2 s; 35-45 s; secret/question title; a big question on screen
+# and a sound hit on the very first frame; the last line loops into the first; public 17:00-01:00 UK time;
+# a question comment under each one; styles and title shapes steered by the weekly (Sunday) study.
 
 SHORT_STYLES = {
     "on_this_day": "ON THIS DAY: a real dark event that happened on this calendar date ({date}) in some past year",
@@ -3312,7 +3370,14 @@ def pick_short_styles():
     last = {}
     for i, r in enumerate(shorts_log()):
         last[r.get("style")] = i
-    return sorted(SHORT_STYLES, key=lambda s: last.get(s, -1))
+    order = sorted(SHORT_STYLES, key=lambda s: last.get(s, -1))
+    # the weekly study's best style moves up to 3 places forward, the weakest none (rotation still gives
+    # every style its turns)
+    w = {s: float((load_trends().get("style_weights") or {}).get(s, 0)) for s in order}
+    lo, hi = min(w.values()), max(w.values())
+    if hi - lo < 0.01:
+        return order
+    return sorted(order, key=lambda s: order.index(s) - 3.0 * (w[s] - lo) / (hi - lo))
 
 
 # On This Day: only real dark EVENTS - accidents, disasters, murders, wartime massacres, disappearances -
@@ -3374,7 +3439,7 @@ Style: {SHORT_STYLES[style]}.
 List 10 REAL, well-documented events of this kind, each with its own English Wikipedia article. Mix famous
 and little-known ones, all before the year 2000. Never: living wars or conflicts, politics, race, religion,
 terrorism, shootings, genocide or massacres.
-Famous stories people search for are welcome. Never any of these (already used recently):
+Famous stories people search for are welcome.{kind_hint()} Never any of these (already used recently):
 {'; '.join(avoid_names[-200:]) or 'none'}
 Return ONLY JSON: {{"topics": [{{"name": "short name, 2-5 words", "wikipedia": "exact English Wikipedia article title"}}]}}""",
                        keys=("topics",), max_tokens=1500)
@@ -3427,6 +3492,283 @@ def recent_short_titles(n=90):
     return [r.get("title", "") for r in shorts_log()][-n:]
 
 
+# ---------------------------------------------------------------- weekly Shorts study (Sundays)
+# Owner's request (6 Dec 2026): every Sunday look at the 20 most-viewed Shorts of the last 30 days on channels
+# like ours (dark history / true crime / documentary; one per channel) and at our own Shorts' views, then lean
+# the coming week's Shorts towards the story kinds, styles and title SHAPES that worked - always with our own
+# true Wikipedia stories: nobody's script, title, clip or voice is copied. YouTube API: 3 searches (100 units
+# each) + a few 1-unit lookups, once a week.
+
+TRENDS = "shorts_trends.json"
+STUDY_QUERIES = [q.strip() for q in (os.getenv("STUDY_QUERIES") or
+                                     "dark history|true crime case|unsolved mystery documentary").split("|") if q.strip()]
+NICHE = re.compile(r"histor|crime|myster|documentar|dark|unsolved|\bcases?\b|disaster|murder|horror|creepy|scary|"
+                   r"\bwar\b|forensic|detective|paranormal|strange|bizarre|unexplained|killer|explained", re.I)
+STYLE_WORDS = [("on_this_day", r"on this day"),
+               ("vanished", r"vanish|disappear|missing|never (?:found|seen|returned)|lost at|gone without"),
+               ("strange_accident", r"accident|disaster|explo|crash|collapse|sank|sinking|fire\b|flood|derail|"
+                                    r"mistake|went wrong"),
+               ("one_night", r"\bnight\b|\bthe day\b|\bhours\b|\bminutes\b"),
+               ("hidden_truth", r"truth|secret|real reason|hidden|dark side|dark history|\bwhy\b|really happened|"
+                                r"behind|nobody (?:knows|talks)")]
+KIND_WORDS = {"murder / killer": r"murder|killer|killed|slain|strangl|stabb|poison",
+              "disappearance": r"vanish|disappear|missing|never found|lost",
+              "disaster / accident": r"disaster|accident|crash|explo|sank|sinking|fire\b|flood|collapse",
+              "prison / execution / punishment": r"execut|hang(?:ed|ing)|prison|torture|punish|guillotine|death row",
+              "mystery / unexplained": r"myster|unsolved|unexplained|strange|weird|creepy|bizarre|haunted",
+              "war / soldiers": r"\bwar\b|soldier|battle|nazi|\bww(?:1|2|i|ii)\b",
+              "crime case / trial": r"\bcase\b|trial|police|detective|arrest|convict|crime",
+              "royals / famous people": r"king|queen|emperor|prince|princess|pharaoh|president|famous"}
+
+
+def yt_key():
+    return os.getenv("YT_API_KEY") or os.getenv("GOOGLE_TTS_KEY")
+
+
+def iso_seconds(d):
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+    if not m:
+        return 0
+    dd, h, mi, s = (int(x or 0) for x in m.groups())
+    return dd * 86400 + h * 3600 + mi * 60 + s
+
+
+def title_style(title):
+    for style, pat in STYLE_WORDS:
+        if re.search(pat, title, re.I):
+            return style
+    return "other"
+
+
+def title_shape(titles):
+    """Plain numbers about how the titles are written."""
+    ts = [re.sub(r"\s*#\w+", "", t).strip() for t in titles if t]
+    if not ts:
+        return {}
+    words = sorted(len(t.split()) for t in ts)
+    chars = sorted(len(t) for t in ts)
+    share = lambda f: round(100 * sum(1 for t in ts if f(t)) / len(ts))  # noqa: E731
+    return {"median_words": words[len(words) // 2], "median_chars": chars[len(chars) // 2],
+            "question_pct": share(lambda t: "?" in t),
+            "number_pct": share(lambda t: re.search(r"\d", t)),
+            "you_pct": share(lambda t: re.search(r"\byou(?:r)?\b", t, re.I)),
+            "starts_the_pct": share(lambda t: t.lower().startswith("the ")),
+            "starts_why_how_what_pct": share(lambda t: re.match(r"(why|how|what|who|where|when)\b", t, re.I)),
+            "caps_word_pct": share(lambda t: re.search(r"\b[A-Z]{3,}\b", t))}
+
+
+def story_kinds(titles):
+    count = {k: sum(1 for t in titles if re.search(p, t, re.I)) for k, p in KIND_WORDS.items()}
+    return sorted(((k, n) for k, n in count.items() if n), key=lambda x: -x[1])
+
+
+def load_trends(max_age_days=14):
+    try:
+        t = json.loads((DATA / TRENDS).read_text(encoding="utf-8"))
+        if (dt.date.today() - dt.date.fromisoformat(t["date"][:10])).days <= max_age_days:
+            return t
+    except Exception:
+        pass
+    return {}
+
+
+def trend_hint():
+    """Extra lines for the Short script prompt from the latest weekly study (empty without one)."""
+    t = load_trends()
+    pats = [p for p in t.get("title_patterns") or [] if p][:4]
+    if not pats:
+        return ""
+    return ("\n- Title SHAPES working this week on similar channels (copy only the shape, with your own new words "
+            f"about THIS story - never anyone's title): {'; '.join(pats)}. Aim for about "
+            f"{t.get('shape', {}).get('median_chars', 40)} characters.")
+
+
+def kind_hint():
+    kinds = [k for k, _ in (load_trends().get("story_kinds") or [])][:3]
+    return (f"\nStory kinds doing best on similar channels this week (prefer them when they fit the style): "
+            f"{', '.join(kinds)}." if kinds else "")
+
+
+def yt_public(path, params, key):
+    return http(f"{YT}/{path}?" + urllib.parse.urlencode({**params, "key": key}), timeout=40)
+
+
+def own_short_views(key, now):
+    """Our own Shorts (public for 2+ days, last 60 days): views per style and per title shape."""
+    rows = []
+    for r in shorts_log():
+        vid = (r.get("video") or "").rsplit("/", 1)[-1]
+        try:
+            when = dt.datetime.fromisoformat(r.get("date", ""))
+        except ValueError:
+            continue
+        if vid and dt.timedelta(days=2) <= now - when <= dt.timedelta(days=60):
+            rows.append({**r, "id": vid})
+    views = {}
+    for k in range(0, len(rows), 50):
+        got = yt_public("videos", {"part": "statistics", "id": ",".join(r["id"] for r in rows[k:k + 50])}, key)
+        views.update({v["id"]: int(v.get("statistics", {}).get("viewCount", 0)) for v in got.get("items", [])})
+    rows = [dict(r, views=views[r["id"]]) for r in rows if r["id"] in views]
+    by = {}
+    for r in rows:
+        by.setdefault(r.get("style") or "other", []).append(r)
+    styles = {s: {"n": len(v), "avg": round(sum(x["views"] for x in v) / len(v)),
+                  "best": max(v, key=lambda x: x["views"])["title"]} for s, v in by.items()}
+    q = [r["views"] for r in rows if "?" in r.get("title", "")]
+    nq = [r["views"] for r in rows if "?" not in r.get("title", "")]
+    return rows, styles, {"question_avg": round(sum(q) / len(q)) if q else None,
+                          "statement_avg": round(sum(nq) / len(nq)) if nq else None}
+
+
+def safe_patterns(pats, titles):
+    """Keeps title SHAPES only: a pattern with a blank, and no 3 words in a row taken from any real title."""
+    out = []
+    for p in pats:
+        p = text(p).strip()
+        if not p or "___" not in p or len(p) > 70:
+            continue
+        pw = re.findall(r"[a-z']+", p.lower())
+        grams = {" ".join(pw[i:i + 3]) for i in range(len(pw) - 2)}
+        if any(g in " ".join(re.findall(r"[a-z']+", t.lower())) for g in grams for t in titles):
+            continue
+        out.append(p)
+    return out[:4]
+
+
+def weekly_shorts_study(now=None, force=False):
+    """Sundays (once a week): the study above -> data/shorts_trends.json (used by the coming week's Shorts)
+    and data/weekly_report.md. Returns the trends dict, or None when not due / not possible."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    day = video_day(now, 13)
+    week = day.strftime("%G-W%V")
+    study_day = DAY_NAMES.index((os.getenv("STUDY_DAY") or "Sunday").strip().title())
+    if not force and day.weekday() != study_day:
+        return None
+    try:
+        if json.loads((DATA / TRENDS).read_text(encoding="utf-8")).get("week") == week and not force:
+            return None
+    except Exception:
+        pass
+    key = yt_key()
+    if not key:
+        log("Weekly Shorts study skipped: no YT_API_KEY")
+        return None
+    after = (now - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ids = []
+    for q in STUDY_QUERIES[:3]:  # 100 units each - the only expensive calls
+        got = yt_public("search", {"part": "snippet", "q": q, "type": "video", "videoDuration": "short",
+                                   "order": "viewCount", "publishedAfter": after, "maxResults": 50,
+                                   "relevanceLanguage": "en"}, key)
+        ids += [i["id"]["videoId"] for i in got.get("items", []) if i.get("id", {}).get("videoId")]
+    ids = list(dict.fromkeys(ids))
+    vids = []
+    for k in range(0, len(ids), 50):
+        vids += yt_public("videos", {"part": "snippet,statistics,contentDetails", "id": ",".join(ids[k:k + 50])},
+                          key).get("items", [])
+    vids = [v for v in vids if 0 < iso_seconds(v.get("contentDetails", {}).get("duration")) <= 180]
+    chans = list(dict.fromkeys(v["snippet"]["channelId"] for v in vids))
+    about = {}
+    for k in range(0, len(chans), 50):
+        for c in yt_public("channels", {"part": "snippet", "id": ",".join(chans[k:k + 50])}, key).get("items", []):
+            sn = c.get("snippet", {})
+            about[c["id"]] = f"{sn.get('title', '')} {sn.get('description', '')[:600]}"
+    top, seen = [], set()
+    for v in sorted(vids, key=lambda v: -int(v.get("statistics", {}).get("viewCount", 0))):
+        sn, cid = v["snippet"], v["snippet"]["channelId"]
+        if cid in seen or cid == CHANNEL_ID["id"] or not NICHE.search(about.get(cid, "")):
+            continue
+        if SENSITIVE.search(sn.get("title", "")):
+            continue
+        seen.add(cid)
+        top.append({"title": html.unescape(sn.get("title", "")), "channel": sn.get("channelTitle", ""),
+                    "views": int(v["statistics"].get("viewCount", 0)),
+                    "seconds": iso_seconds(v["contentDetails"]["duration"]),
+                    "style": title_style(sn.get("title", "")), "id": v["id"]})
+        if len(top) >= 20:
+            break
+    if not top:
+        log("Weekly Shorts study: no matching Shorts found")
+        return None
+    titles = [t["title"] for t in top]
+    shape, kinds = title_shape(titles), story_kinds(titles)
+    try:
+        own_rows, own, own_q = own_short_views(key, now)
+    except Exception as e:
+        log(f"Own Shorts views not read: {str(e)[:150]}")
+        own_rows, own, own_q = [], {}, {}
+    # style weights: half what worked out there, half what worked for us (1.0 = the best style)
+    share = {s: sum(1 for t in top if t["style"] == s) / len(top) for s in SHORT_STYLES}
+    mean = (sum(r["views"] for r in own_rows) / len(own_rows)) if own_rows else 0
+    rel = {s: (own[s]["avg"] / mean if mean and s in own and own[s]["n"] >= 2 else 1.0) for s in SHORT_STYLES}
+    score = {s: 0.5 * share[s] * len(SHORT_STYLES) + 0.5 * rel[s] for s in SHORT_STYLES}
+    best = max(score.values()) or 1
+    weights = {s: round(score[s] / best, 2) for s in SHORT_STYLES}
+    pats = []
+    try:
+        got = ask_json(f"""These are the titles of the most-viewed YouTube Shorts of the last 30 days on dark-history,
+true-crime and documentary channels:
+{chr(10).join('- ' + t for t in titles)}
+Describe 4 title SHAPES that they share, as templates with ___ for the blanks (e.g. "The ___ Nobody Could
+Explain", "Why ___ Was Never ___"). Only the shape: never a full title, a name or 3 words in a row from any of
+them. Also say in one sentence each what kind of story worked best.
+Return ONLY JSON: {{"patterns": ["..."], "story_notes": ["..."]}}""", keys=("patterns",), max_tokens=800)
+        pats = safe_patterns(got.get("patterns") or [], titles)
+        notes = [text(n) for n in got.get("story_notes") or [] if text(n)][:3]
+    except Exception as e:
+        log(f"Title shapes not described: {str(e)[:150]}")
+        notes = []
+    if not pats:  # the plain numbers still give a shape
+        pats = (["Why ___ Was Never ___?", "What Really Happened to ___?"] if shape.get("question_pct", 0) >= 40
+                else ["The ___ Nobody Could Explain", "The Night ___"])
+    trends = {"week": week, "date": day.isoformat(), "style_weights": weights, "title_patterns": pats,
+              "shape": shape, "story_kinds": kinds[:5], "story_notes": notes, "own_styles": own,
+              "own_question_vs_statement": own_q, "top": top}
+    (DATA / TRENDS).write_text(json.dumps(trends, indent=1, ensure_ascii=False), encoding="utf-8")
+    write_weekly_report(trends, len(STUDY_QUERIES[:3]))
+    log(f"Weekly Shorts study: {len(top)} top Shorts from {len(top)} channels; style weights {weights}; "
+        f"title shapes {pats}")
+    return trends
+
+
+def write_weekly_report(t, searches):
+    cell = lambda s: str(s).replace("|", "/").replace("\n", " ")  # noqa: E731
+    order = sorted(t["style_weights"], key=lambda s: -t["style_weights"][s])
+    sh = t.get("shape") or {}
+    out = [f"# Weekly Shorts report - {t['week']} ({t['date']})", "",
+           "## What was checked",
+           f"- {searches} YouTube searches ({searches * 100} of the 10,000 daily API units) for the most-viewed "
+           "Shorts of the last 30 days, plus a few 1-unit lookups (video stats, channel descriptions, our own views).",
+           "- Only dark-history / true-crime / documentary channels, one Short per channel.", "",
+           "## Top 20 Shorts on similar channels (last 30 days)", "",
+           "| # | Views | Channel | Length | Title | Our style |", "|---|---|---|---|---|---|"]
+    out += [f"| {i} | {x['views']:,} | {cell(x['channel'])} | {x['seconds']} s | {cell(x['title'])} | {x['style']} |"
+            for i, x in enumerate(t["top"], 1)]
+    out += ["", "## What worked out there",
+            "- Story kinds: " + (", ".join(f"{k} ({n})" for k, n in t.get("story_kinds") or []) or "no clear kind"),
+            f"- Titles: about {sh.get('median_words', '?')} words / {sh.get('median_chars', '?')} characters; "
+            f"{sh.get('question_pct', 0)}% questions, {sh.get('starts_why_how_what_pct', 0)}% start with "
+            f"Why/How/What/Who, {sh.get('starts_the_pct', 0)}% start with 'The', {sh.get('number_pct', 0)}% have a "
+            f"number, {sh.get('you_pct', 0)}% speak to 'you', {sh.get('caps_word_pct', 0)}% have a CAPS word."]
+    out += [f"- {n}" for n in t.get("story_notes") or []]
+    out += ["", "## Our own Shorts (public 2+ days, last 60 days)", ""]
+    if t.get("own_styles"):
+        out += ["| Style | Shorts | Avg views | Best title |", "|---|---|---|---|"]
+        out += [f"| {s} | {v['n']} | {v['avg']:,} | {cell(v['best'])} |"
+                for s, v in sorted(t["own_styles"].items(), key=lambda x: -x[1]["avg"])]
+        q = t.get("own_question_vs_statement") or {}
+        out += ["", f"- Question titles: {q.get('question_avg')} avg views; other titles: {q.get('statement_avg')}."]
+    else:
+        out += ["- No views to compare yet."]
+    out += ["", "## What changes this week",
+            "- Style order (most used first): " + ", ".join(f"{s} ({t['style_weights'][s]})" for s in order),
+            "- Title shapes given to the script writer: " + "; ".join(t["title_patterns"]),
+            "- Story kinds preferred when picking topics: " + (", ".join(k for k, _ in (t.get("story_kinds") or [])[:3])
+                                                              or "no change"),
+            "- Unchanged: every Short is still our own true story from Wikipedia, fact-checked line by line; no "
+            "script, title, clip, picture or voice of any other channel is copied."]
+    (DATA / "weekly_report.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
 def write_short_script(pick, style, other_titles=()):
     """One complete Short: 6-8 spoken lines (85-95 words, 35-45 s), hook first, every line backed by the
     facts, a title never used before."""
@@ -3448,11 +3790,18 @@ numbers, dates, quotes or scenes; a theory or legend must be called a theory or 
 - Line 1 = the hook, heard on the very first frame: a jolt or a question, max 14 words, says briefly
   who / where / when. No greeting, no "in this video", no slow start. Its "query" is the most dramatic
   shot of the story.{otd}
-- The last line flows straight back into the hook when the Short replays.
+- "screen_question": the big question written on screen during the first second - 3 to 7 plain words,
+  ends with "?", makes people need the answer, never gives it away (e.g. "Why did nobody hear them?").
+- LOOP: the last line is an unfinished sentence whose ending is completed by line 1, so when the Short
+  replays it sounds like one sentence (e.g. last line "...and that is exactly why" + line 1 "Three
+  lighthouse keepers vanished in 1900."). The last line ends WITHOUT a full stop, never says goodbye,
+  "subscribe" or "follow", and line 1 still works on its own.
 - Title: a secret or a question in the style of our best Shorts ("The Night the ...", "What Killed ...",
   "What Vanished ...") but NEW words about THIS story - never copy an example. Max 50 characters. It must
   NOT start with the famous name. It must be clearly different from all of these used titles:
-  {'; '.join(taken[-60:])}
+  {'; '.join(taken[-60:])}{trend_hint()}
+- "comment_question": one short question to viewers about this story for the comments (an opinion or a
+  guess, e.g. "Would you have boarded that ship?"), max 15 words, no spoiler, no emoji.
 - For every line a real-footage search: "query" (2-4 English words for stock footage that SHOWS what the
   line says, in the right era - never modern things), "query2" (2-3 more general words), "film" (2-4 words
   to find real old film of it on Wikimedia Commons, or ""), "archive" (2-5 words for a real photo of a
@@ -3461,7 +3810,7 @@ numbers, dates, quotes or scenes; a theory or legend must be called a theory or 
 SOURCE FACTS (Wikipedia: {pick['wikipedia']}):
 {facts}
 
-Return ONLY JSON: {{"title": "...", "key_quote": "8-25 words copied EXACTLY from the SOURCE FACTS that prove the story's main claim",
+Return ONLY JSON: {{"title": "...", "screen_question": "...", "comment_question": "...", "key_quote": "8-25 words copied EXACTLY from the SOURCE FACTS that prove the story's main claim",
 "description": "2-3 true sentences for the YouTube description", "hashtag": "one specific hashtag, e.g. #MaryCeleste",
 "lines": [{{"text": "...", "query": "...", "query2": "...", "film": "...", "archive": "...", "prompt": "25-40 word picture prompt of exactly this line: subject, action, era, place, clothing, light, mood - no real person's name or face", "motion": "rain|snow|fog|smoke|fire|waves|none"}}]}}""",
                      keys=("lines", "title"), max_tokens=2500)
@@ -3480,6 +3829,11 @@ Return ONLY JSON: {{"title": "...", "key_quote": "8-25 words copied EXACTLY from
             note = f"Your title '{text(o.get('title'))}' was already used - write a completely new title."
             log(f"Short script ({pick['name']}): title '{text(o.get('title'))}' already used - writing again")
             continue
+        if attempt < 2 and not loops_back(lines):
+            note = ("Your last line was a finished sentence. The LAST line must be an unfinished sentence that "
+                    "line 1 completes, so the Short loops.")
+            log(f"Short script ({pick['name']}): no loop ending - writing again")
+            continue
         break
     else:
         raise RuntimeError(f"no usable Short script for {pick['name']}")
@@ -3491,13 +3845,29 @@ Return ONLY JSON: {{"title": "...", "key_quote": "8-25 words copied EXACTLY from
     full = pick.get("full") or facts
     fact_check(scenes, relevant_facts(full, " ".join(s["ur"] for s in scenes), 8000))
     fix_fake_quotes(scenes, full)
+    if loops_back(lines):  # a fact-check rewrite must not close the loop with a full stop
+        scenes[-1]["ur"] = re.sub(r"(?<!\.)\.$", "", scenes[-1]["ur"].strip())
     # the title is checked on its own: rewritten if the facts don't back it, the Short dropped if still not
     title = verify_title(short_title(text(o.get("title")), pick["name"]) or "What Really Happened That Night?",
                          full, pick["name"], short=True)
     if title_taken(title, taken):  # the title check's rewrite landed on a used title
         raise RuntimeError(f"title '{title}' was already used by another Short")
     tag = "#" + re.sub(r"[^A-Za-z0-9]", "", text(o.get("hashtag")) or pick["name"])
-    return {"title": title, "scenes": scenes, "description": text(o.get("description")), "hashtag": tag}
+    ask = text(o.get("comment_question")).strip()
+    if not ask.endswith("?") or len(ask.split()) > 18:
+        ask = "What do you think really happened? Tell me below."
+    return {"title": title, "scenes": scenes, "description": text(o.get("description")), "hashtag": tag,
+            "wikipedia": pick["wikipedia"], "screen_question": text(o.get("screen_question")),
+            "comment_question": ask}
+
+
+LOOP_BAD = re.compile(r"\b(subscribe|follow|like and|comment below|thanks for watching|rest in peace|goodbye)\b", re.I)
+
+
+def loops_back(lines):
+    """The Short's last line is an unfinished sentence that the hook completes (no full stop, no goodbye)."""
+    last = text((lines or [{}])[-1].get("text")).strip()
+    return bool(last) and not re.search(r"[.!]$", last) and not LOOP_BAD.search(last)
 
 
 def fit_short_audio(wavs, durs, work):
@@ -3555,8 +3925,15 @@ def render_story_short(script, work, k, offline):
     os.environ["AI_PICTURES"] = "off"  # never the old last-resort AI pictures; SHORT_VISUALS decides
     use_ai = SHORT_VISUALS == "ai" and ai_ready() and not offline
     try:
-        # Shorts: an AI picture made from each line (vertical), archive only on a sure match
-        credits = gather_visuals(scenes, sdir, offline, durs, ai=use_ai, vertical=True, setting="")
+        # the story's own real photos first (at least one when its Wikipedia article has a free one), then an
+        # AI picture from each other line (vertical; any with fake writing in it is made again or dropped)
+        ev = []
+        try:
+            ev = docfx.case_evidence({"wikipedia": script.get("wikipedia", "")}, scenes, durs, sdir, offline,
+                                     max_n=2, short=True)
+        except Exception as e:
+            log(f"Real pictures for the Short skipped: {str(e)[:200]}")
+        credits = ev + gather_visuals(scenes, sdir, offline, durs, ai=use_ai, vertical=True, setting="")
         script["ai"] = any(s.get("ai_made") for s in scenes)  # the Short's own AI label
     finally:
         SYNTHETIC["on"] = saved  # the documentary's own label stays as it was
@@ -3565,6 +3942,10 @@ def render_story_short(script, work, k, offline):
         else:
             os.environ["AI_PICTURES"] = old
     parts, caps, t = [], [], 0.0
+    # the very first frame: a big question on screen + a sound hit (the hook is heard at the same time)
+    q = screen_question(script)
+    if q:
+        caps.append((0.0, min(QUESTION_SECONDS, durs[0] - 0.05), q, "Q"))
     for i, (sc, w, d) in enumerate(zip(scenes, wavs, durs)):
         parts.append(short_piece(sc, w, d, work, sdir / f"{tag}_p{i:02d}.mp4", i, hit=(i == 0)))
         caps += line_captions(sc["ur"], t, d)
@@ -3857,16 +4238,18 @@ def post_question(tok, vid, question):
     """Posts the comment question under the video as the channel (needs youtube.force-ssl; 50 units).
     YouTube's API cannot pin comments - pin it in YouTube Studio with one click."""
     if not (question and CHANNEL_ID["id"]):
-        return
+        return False
     try:
         yt_api(tok, "commentThreads", {"snippet": {"channelId": CHANNEL_ID["id"], "videoId": vid,
                                                    "topLevelComment": {"snippet": {"textOriginal": question}}}},
                "snippet")
         log(f"Comment posted: {question}")
+        return True
     except urllib.error.HTTPError as e:
         log(f"Comment not posted: HTTP {e.code} {e.read()[:200]!r}{SCOPE_HINT if e.code in (401, 403) else ''}")
     except Exception as e:
         log(f"Comment not posted: {e}")
+    return False
 
 
 def chapter_lines(story, starts):
@@ -3960,12 +4343,82 @@ def latest_documentary():
     return ""
 
 
-def upload_shorts(tok, shorts, doc_vid):
-    """Uploads the day's Shorts, public ~4 h, ~9 h and ~14 h from now (always 5 hours apart)."""
+def uk_offset(utc):
+    """Hours UK time is ahead of UTC: 1 in British Summer Time (last Sunday of March 01:00 UTC to the last
+    Sunday of October 01:00 UTC), else 0."""
+    def last_sunday(month):
+        d = dt.datetime(utc.year, month, 31, 1, 0, tzinfo=dt.timezone.utc)
+        return d - dt.timedelta(days=(d.weekday() + 1) % 7)
+    return 1 if last_sunday(3) <= utc < last_sunday(10) else 0
+
+
+def uk_to_utc(local):
+    """A naive UK wall-clock time -> aware UTC."""
+    guess = local.replace(tzinfo=dt.timezone.utc) - dt.timedelta(hours=1)
+    return local.replace(tzinfo=dt.timezone.utc) - dt.timedelta(hours=uk_offset(guess))
+
+
+PENDING = "pending_comments.json"  # Shorts waiting to go public before their comment can be posted
+
+
+def pending_comments():
+    try:
+        got = json.loads((DATA / PENDING).read_text(encoding="utf-8"))
+        return [p for p in got if isinstance(p, dict) and p.get("video")]
+    except Exception:
+        return []
+
+
+def save_pending(items):
+    (DATA / PENDING).write_text(json.dumps(items, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def when_iso(t):
+    return t.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def from_iso(s):
+    return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+
+
+def short_publish_times(n, now=None, taken=()):
+    """Owner's choice: Shorts go public between 17:00 and 01:00 UK time (BST or GMT). n times on a quarter-hour
+    grid from 17:30 to 00:30, spread over the evening (3 Shorts: 17:30, 21:00, 00:30), never closer than
+    45 min to each other or to a Short already scheduled (`taken`, UTC); a run that starts too late for this
+    evening uses the rest of it and then the next evening."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    uk_now = now + dt.timedelta(hours=uk_offset(now))
+    base = (uk_now - dt.timedelta(hours=1)).date()  # an evening runs until 01:00 the next morning
+    taken, out = [t for t in taken if t > now - dt.timedelta(hours=1)], []
+    gap_min = dt.timedelta(minutes=45)
+    for w in range(5):
+        need = n - len(out)
+        if need <= 0:
+            break
+        start = dt.datetime.combine(base + dt.timedelta(days=w), dt.time(17, 30))
+        free = [g for g in (uk_to_utc(start + dt.timedelta(minutes=15 * j)) for j in range(29))
+                if g >= now + dt.timedelta(minutes=20) and all(abs(g - t) >= gap_min for t in taken + out)]
+        if not free:
+            continue
+        gap = max(gap_min, (free[-1] - free[0]) / max(1, need - 1))
+        picked = []
+        for g in free:
+            if len(picked) >= need:
+                break
+            if not picked or g - picked[-1] >= gap - dt.timedelta(seconds=1):
+                picked.append(g)
+        out += picked
+    return out
+
+
+def upload_shorts(tok, shorts, doc_vid, now=None):
+    """Uploads the day's Shorts, each going public in the UK evening (17:00-01:00 UK time), and queues each
+    Short's question comment for when it is public (a private video can't take comments)."""
     results, rows = [], []
-    now = dt.datetime.now(dt.timezone.utc)
+    queue = pending_comments()
+    times = short_publish_times(len(shorts), now, [from_iso(p["publish_at"]) for p in queue if p.get("publish_at")])
     for k, sh in enumerate(shorts):
-        when = (now + dt.timedelta(hours=4 + 5 * k)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        when = when_iso(times[k])
         t = f"{sh['title']} #shorts"
         # the famous name lives in the description, hashtag and tags (not at the start of the title)
         try:
@@ -3976,9 +4429,39 @@ def upload_shorts(tok, shorts, doc_vid):
             rows.append({"date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                          "style": sh["style"], "topic": sh["topic"], "wikipedia": sh["wikipedia"],
                          "title": sh["title"], "video": f"https://youtu.be/{svid}"})
+            queue.append({"video": svid, "question": sh.get("comment_question") or
+                          "What do you think really happened? Tell me below.", "publish_at": when, "tries": 0})
+            log(f"Short '{sh['title']}' goes public {when} "
+                f"({(times[k] + dt.timedelta(hours=uk_offset(times[k]))).strftime('%H:%M')} UK time)")
         except Exception as e:
             log(f"Short upload failed: {e}")
+    save_pending(queue)
     return results, rows
+
+
+def post_due_comments(tok=None, now=None):
+    """Posts the channel's question under every Short that has gone public since the last run (each run,
+    backups too, so a comment comes within a few hours of the Short going public). Returns the number posted."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    items = pending_comments()
+    due = [p for p in items if from_iso(p.get("publish_at") or "2000-01-01T00:00:00Z") <= now - dt.timedelta(minutes=2)]
+    if not due:
+        return 0
+    tok = tok or yt_token()
+    if not CHANNEL_ID["id"]:
+        CHANNEL_ID["id"] = http(f"{YT}/channels?part=id&mine=true",
+                                headers={"Authorization": f"Bearer {tok}"})["items"][0]["id"]
+    keep, done = [], 0
+    for p in items:
+        if p not in due:
+            keep.append(p)
+        elif post_question(tok, p["video"], p.get("question")):
+            done += 1
+        elif int(p.get("tries") or 0) < 3:  # e.g. not public yet: tried again by the next runs
+            keep.append(dict(p, tries=int(p.get("tries") or 0) + 1))
+    save_pending(keep)
+    log(f"Question comments posted under {done} Short(s); {len(keep)} waiting")
+    return done
 
 
 YT = "https://www.googleapis.com/youtube/v3"
@@ -4058,6 +4541,11 @@ def shorts_only_day(a):
     work.mkdir(parents=True, exist_ok=True)
     pick_music(240, work, stamp)  # music bed + hit for the Shorts (made by the documentary on other days)
     make_hit(work / "hit.wav")
+    if not a.offline:  # Sundays: what worked on similar channels + on ours -> this week's Shorts
+        try:
+            weekly_shorts_study()
+        except Exception as e:
+            log(f"Weekly Shorts study skipped: {str(e)[:300]}")
     try:  # the topic promised for the next documentary stays reserved for it
         nxt = json.loads((DATA / "next_topic.json").read_text(encoding="utf-8"))
     except Exception:
@@ -4088,6 +4576,11 @@ def main():
     ap.add_argument("--script")
     a = ap.parse_args()
     DATA.mkdir(exist_ok=True)
+    if not (a.offline or a.no_upload or a.script):  # Shorts that went public since the last run get their question
+        try:
+            post_due_comments()
+        except Exception as e:
+            log(f"Question comments skipped: {str(e)[:200]}")
     make = (os.getenv("MAKE") or "auto").strip().lower()  # manual runs: "long" / "shorts" / "auto" (schedule)
     long_day = bool(a.script) or make == "long" or (make != "shorts" and long_video_day())
     log_f = DATA / "upload_log.csv"
@@ -4122,6 +4615,11 @@ def main():
     long_v, clean_v, credits, starts, durs, total = render_long(story, work, a.offline)
     srt = make_srt(story["scenes"], starts, durs, work / "captions.srt")
     thumb = thumbnail(story, work, a.offline)
+    if not a.offline:  # only when a documentary day is the study day (normally Sunday is a Shorts-only day)
+        try:
+            weekly_shorts_study()
+        except Exception as e:
+            log(f"Weekly Shorts study skipped: {str(e)[:300]}")
     shorts = make_daily_shorts(story, work, a.offline)  # own stories, not cut from the documentary
 
     frames = [grab(long_v, total * f, work / f"pv{n}.jpg") for n, f in enumerate((0.05, 0.3, 0.55, 0.8))]

@@ -145,15 +145,19 @@ def quote_card(name, year, path):
     return path
 
 
-def evidence_card(caption, path):
-    """Top-left label on a real photo or document of the case: 'REAL PICTURE' + what it shows."""
-    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+def evidence_card(caption, path, w=W, h=H):
+    """Top-left label on a real photo or document of the case: 'REAL PICTURE' + what it shows.
+    A 9:16 Short (h > w): the label sits lower, under YouTube's own top bar, and long captions are cut."""
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     f1, f2 = body_font(28), big_font(46)
     caption = caption[:60]
     label = "REAL PICTURE  ·  WIKIMEDIA COMMONS"  # a photo, painting, map or document of the time - not AI
+    while len(caption) > 8 and d.textlength(caption.upper(), font=f2) > w - 230:
+        caption = caption[:-1]
+    caption = caption.rstrip(" ,;:-")
     bw = max(d.textlength(label, font=f1), d.textlength(caption.upper(), font=f2)) + 70
-    x0, y0 = 80, 70
+    x0, y0 = (80, 70) if h <= w else (60, int(h * 0.13))
     d.rounded_rectangle([x0, y0, x0 + bw, y0 + 120], radius=14, fill=(8, 10, 14, 190))
     d.rectangle([x0, y0 + 14, x0 + 8, y0 + 106], fill=RED)
     d.text((x0 + 34, y0 + 14), label, font=f1, fill=GOLD)
@@ -609,17 +613,21 @@ def case_images(title, limit=40):
     return out
 
 
-def case_evidence(story, scenes, durs, work, offline, max_n=10):
+def case_evidence(story, scenes, durs, work, offline, max_n=10, short=False):
     """Puts the case's own real photos on the scenes that talk about what they show (before the AI pictures
     are made, so no AI picture is wasted): the article's main photo on the very first line when it does not
     give the answer away, the others where the narration names what they show (rare shared words), at most
-    one per scene and never two in a row. Returns credits."""
+    one per scene and never two in a row. Returns credits.
+    short=True (a 9:16 Short): never on the hook (the big question is on screen there), vertical label, and
+    at least one real picture whenever the article has one (the lead photo on the best-matching line)."""
     if offline or not story.get("wikipedia"):
         return []
     imgs = case_images(story["wikipedia"])
     if not imgs:
         S.log("No free-licence photos in the article - no real evidence shots")
         return []
+    if short:
+        imgs.sort(key=lambda c: (not c["lead"], c["wide"]))  # a tall photo fills a vertical Short best
     work = Path(work)
     texts = [_words(" ".join([s.get("ur", ""), s.get("archive", ""), s.get("query", "")])) for s in scenes]
     df = {}
@@ -635,9 +643,12 @@ def case_evidence(story, scenes, durs, work, offline, max_n=10):
     taken, credits, placed = set(), [], 0
 
     def free(i):
+        if short:
+            return 1 <= i < len(scenes) and not {i - 1, i, i + 1} & taken and durs[i] >= 2.0
         return (0 <= i < len(scenes) and i not in taken and i - 1 not in taken and i + 1 not in taken
                 and durs[i] >= 3.0 and not scenes[i].get("quote") and not scenes[i].get("outro")
                 and i not in (story_start, (story_start or 0) + 1))
+    cw, ch = (1080, 1920) if short else (W, H)
 
     def put(i, img):
         p = work / f"evidence_{i:03d}.jpg"
@@ -660,7 +671,7 @@ def case_evidence(story, scenes, durs, work, offline, max_n=10):
             S.log(f"Document highlight skipped: {str(e)[:120]}")
         scenes[i].update(asset=p, kind="image", asset2=None, ai_pic=False, ai_made=False, evidence=True,
                          evidence_lead=img["lead"])
-        scenes[i].setdefault("overlays", []).append((evidence_card(img["caption"], work / f"card_ev{i}.png"),
+        scenes[i].setdefault("overlays", []).append((evidence_card(img["caption"], work / f"card_ev{i}.png", cw, ch),
                                                      0.3, min(durs[i] - 0.2, 4.3)))
         credits.append(img["credit"])
         taken.add(i)
@@ -670,7 +681,7 @@ def case_evidence(story, scenes, durs, work, offline, max_n=10):
     rest = list(imgs)
     # the first thing seen: the real thing itself (LEMMiNO-style), unless it would give the answer away
     lead = next((c for c in imgs if c["lead"]), None)
-    if lead and scenes and scenes[0].get("cold_open") and not (lead["words"] & late):
+    if not short and lead and scenes and scenes[0].get("cold_open") and not (lead["words"] & late):
         if put(0, lead):
             rest.remove(lead)
             placed += 1
@@ -691,6 +702,16 @@ def case_evidence(story, scenes, durs, work, offline, max_n=10):
         if put(i, img):
             done.add(k)
             placed += 1
+    if short and not placed:  # a Short always shows at least one real picture when the article has one
+        spots = [i for i in range(1, len(scenes)) if free(i)]
+        for img in [c for c in imgs if not (c["words"] & late)][:3]:
+            if not spots:
+                break
+            i = max(spots, key=lambda j: (len((img["words"] - common) & texts[j]), -j))
+            if put(i, img):
+                placed += 1
+                break
+            spots.remove(i)
     S.log(f"Real evidence shots: {placed} (of {len(imgs)} free photos in the article)")
     return credits
 
