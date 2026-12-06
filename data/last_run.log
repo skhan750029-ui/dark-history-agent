@@ -1,68 +1,70 @@
-[16:18:39] Shorts-only day - documentaries are made on Monday, Wednesday, Friday
-[16:18:40] Music: track.mp3 ['Music: "Gathering Darkness" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[16:18:47] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[16:18:49] AI writer ok: groq openai/gpt-oss-120b
-[16:18:50] Facts source: Wikipedia 'SS Waratah' (37498 chars)
-[16:18:50] Short 1 (vanished, round 1): SS Waratah (Wikipedia 'SS Waratah')
-[16:18:59] Waiting 28s for openai/gpt-oss-120b token budget
-[16:19:30] Fact fix line 2: The narration claims a dawn sighting by a freighter that positively identified Waratah, which is not supported by the so
-[16:19:30] Fact fix line 4: The narration adds “shifting lead cargo” which is not mentioned in the source facts.
-[16:19:30] Fact check: 2 line(s) corrected (93 -> 97 words)
-[16:19:34] Title not backed by the facts: 'The Night the Ocean Swallowed a Liner' (Implies the ocean definitively swallowed the liner, which is not proven.)
-[16:19:37] Waiting 43s for openai/gpt-oss-120b token budget
-[16:20:23] Title proof found in the article: 'On the night of 27–28 July 1909 and while on only her second voyage, Waratah, along with 92 passengers and a crew of 119'
-[16:20:23] Title backed by the facts after rewriting: 'What Happened on the Night the Waratah Vanished?'
-[16:20:33] Visuals 1/7
-[16:20:56] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 0, AI pictures from the script 7, other pictures 0 (AI-made 7)
-[16:20:56] AI-made realistic pictures in the video: 7 scene(s) -> synthetic-content label ON
-[16:23:07] Short ready: short0.mp4 (40.1s, 7 lines, 'What Happened on the Night the Waratah Vanished?')
-[16:23:09] Facts source: Wikipedia 'Boston Strangler' (9665 chars)
-[16:23:09] Short 2 (hidden_truth, round 1): Boston Strangler Murders (Wikipedia 'Boston Strangler')
-[16:23:16] Short script (Boston Strangler Murders): main claim not found in the facts - writing again
-[16:23:25] Waiting 45s for openai/gpt-oss-120b token budget
-[16:24:11] Fact check: 0 line(s) corrected (95 -> 95 words)
-[16:24:15] Title not backed by the facts: 'What Haunted Boston's Silent Apartments?' (Title suggests a supernatural haunting, which the facts do not mention.)
-[16:24:18] Title not backed by the facts: 'Why Were Boston Apartments Silently Targeted?' (Title claims a specific reason for silent targeting not stated in facts.)
-[16:24:21] Waiting 43s for openai/gpt-oss-120b token budget
-[16:25:05] Title not backed by the facts: 'Why Did the Strangler Choose Boston Apartments?' (Implies a specific reason for choosing apartments not stated in facts)
-[16:25:09] Title not backed by the facts: 'Why Did the Boston Strangler Target Apartments?' (Title asserts a reason ('why') for targeting apartments, which the facts do not provide.)
-[16:25:09] Short (hidden_truth) failed: title could not be backed by the facts - not uploading: 'Why Were Boston Strangler Victims Found in Apartments?'
-[16:25:13] Facts source: Wikipedia '1915 Galveston hurricane' (52487 chars)
-[16:25:13] Short 2 (strange_accident, round 1): The 1915 Galveston Hurricane (Wikipedia '1915 Galveston hurricane')
-[16:25:16] Waiting 37s for openai/gpt-oss-120b token budget
-[16:25:57] Short script (The 1915 Galveston Hurricane): main claim not found in the facts - writing again
-[16:25:59] Waiting 27s for openai/gpt-oss-120b token budget
-[16:26:30] Short script (The 1915 Galveston Hurricane): main claim not found in the facts - writing again
-[16:26:33] Waiting 29s for openai/gpt-oss-120b token budget
-[16:27:08] Waiting 27s for openai/gpt-oss-120b token budget
-[16:27:36] Fact fix line 2: Incorrect location of steamer sinking and death count for Jamaica
-[16:27:36] Fact check: 1 line(s) corrected (95 -> 102 words)
-[16:27:40] Title not backed by the facts: 'The Storm That Saved Galveston' (Title implies the storm saved Galveston, which the facts do not state)
-[16:27:44] Title backed by the facts after rewriting: 'Did the 1915 Storm Spare Galveston?'
-[16:27:52] Short too long (50.6s) - writing it again
-[16:27:52] Waiting 39s for openai/gpt-oss-120b token budget
-[16:28:35] Short script (The 1915 Galveston Hurricane): main claim not found in the facts - writing again
-[16:28:38] Waiting 29s for openai/gpt-oss-120b token budget
-[16:29:14] Waiting 29s for openai/gpt-oss-120b token budget
-[16:29:47] Fact fix line 3: Exaggerates deaths in nearby towns; facts only support dozens of deaths overall, not hundreds.
-[16:29:47] Fact check: 1 line(s) corrected (88 -> 88 words)
-[16:29:51] Title not backed by the facts: 'The Night the Gulf's Fury Swallowed Texas' (Title implies the entire Gulf swallows Texas, which the facts do not state.)
-[16:29:54] Waiting 39s for openai/gpt-oss-120b token budget
-[16:30:34] Title backed by the facts after rewriting: 'What Ravaged Texas Coast in 1915?'
-[16:30:46] Visuals 1/7
-[16:31:05] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 0, AI pictures from the script 7, other pictures 0 (AI-made 7)
-[16:31:05] AI-made realistic pictures in the video: 7 scene(s) -> synthetic-content label ON
-[16:33:16] Short ready: short1.mp4 (43.5s, 7 lines, 'What Ravaged Texas Coast in 1915?')
-[16:33:18] Facts source: Wikipedia 'Great Blizzard of 1888' (4624 chars)
-[16:33:18] Short 3 (one_night, round 1): Great Blizzard of 1888 (Wikipedia 'Great Blizzard of 1888')
-[16:33:27] Waiting 29s for openai/gpt-oss-120b token budget
-[16:33:58] Fact check: 0 line(s) corrected (88 -> 88 words)
-[16:34:05] Title proof found in the article: 'The Great Blizzard of 1888, also known as the Great Blizzard of '88 or the Great White Hurricane (March 11–14, 1888), wa'
-[16:34:16] Visuals 1/7
-[16:34:33] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 0, AI pictures from the script 7, other pictures 0 (AI-made 7)
-[16:34:33] AI-made realistic pictures in the video: 7 scene(s) -> synthetic-content label ON
-[16:38:02] Short ready: short2.mp4 (44.4s, 7 lines, 'When the White Hurricane Froze New York')
-[16:38:03] Shorts ready: 3
-[16:38:05] Uploaded https://youtu.be/QpXNj5QrsvI (private, publishes 2026-12-05T20:38:03Z)
-[16:38:08] Uploaded https://youtu.be/irjwiMFZKD8 (private, publishes 2026-12-06T01:38:03Z)
-[16:38:10] Uploaded https://youtu.be/Mx1Fr403mTw (private, publishes 2026-12-06T06:38:03Z)
+[16:18:35] Shorts-only day - documentaries are made on Monday, Thursday
+[16:18:35] Music: track.mp3 ['Music: "Darkest Child" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[16:18:43] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[16:18:44] AI writer ok: groq openai/gpt-oss-120b
+[16:18:44] Weekly Shorts study: 20 top Shorts from 20 channels; style weights {'on_this_day': 0.54, 'vanished': 0.86, 'strange_accident': 0.64, 'one_night': 0.75, 'hidden_truth': 1.0}; title shapes ['The ___ ___ ___', 'Why ___ ___ ___', '___: The ___ ___ ___', '___ ___: ___ ___']
+[16:18:48] Facts source: Wikipedia 'Winchester Mystery House' (20832 chars)
+[16:18:48] Short 1 (hidden_truth, round 1): The Mystery of the Winchester Mystery House (Wikipedia 'Winchester Mystery House')
+[16:18:58] Waiting 26s for openai/gpt-oss-120b token budget
+[16:19:26] Fact check: 0 line(s) corrected (90 -> 90 words)
+[16:19:30] Title not backed by the facts: 'The Secret Behind the Endless Maze' (Implies a hidden 'secret' cause for the maze, which the facts do not confirm.)
+[16:19:33] Title backed by the facts after rewriting: 'What Created the Winchester House Maze?'
+[16:19:42] Real evidence on scene 5: Winchester pump organ
+[16:19:43] Real evidence on scene 3: Ceiling lights Winchester Mystery House
+[16:19:43] Real evidence shots: 2 (of 31 free photos in the article)
+[16:19:47] Visuals 1/7
+[16:20:00] Visuals for 7/7 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
+[16:20:00] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
+[16:21:34] Short ready: short0.mp4 (41.5s, 7 lines, 'What Created the Winchester House Maze?')
+[16:21:37] Facts source: Wikipedia 'Amelia Earhart' (62787 chars)
+[16:21:37] Short 2 (vanished, round 1): Amelia Earhart (Wikipedia 'Amelia Earhart')
+[16:21:44] Short script (Amelia Earhart): main claim not found in the facts - writing again
+[16:21:47] Waiting 42s for openai/gpt-oss-120b token budget
+[16:22:33] Short script (Amelia Earhart): title 'What Vanished Over the Pacific' already used - writing again
+[16:22:36] Waiting 27s for openai/gpt-oss-120b token budget
+[16:23:11] Waiting 34s for openai/gpt-oss-120b token budget
+[16:23:48] Fact fix line 1: Incorrect claim that they were alone; they were together.
+[16:23:48] Fact fix line 3: Unsourced mention of storms, fuel loss and a dim beacon.
+[16:23:48] Fact fix line 4: Incorrect statement that searches uncovered debris; no debris was found.
+[16:23:48] Fact check: 3 line(s) corrected (85 -> 84 words)
+[16:23:52] Title not backed by the facts: 'The Secret of the Pacific Vanish' (Title claims a 'secret' about the disappearance, which the facts do not confirm)
+[16:23:55] Waiting 35s for openai/gpt-oss-120b token budget
+[16:24:30] Title backed by the facts after rewriting: 'What Really Happened to Earhart Over the Pacific?'
+[16:24:38] Real evidence on scene 1: Amelia Earhart and Fred Noonan
+[16:24:38] Real evidence on scene 4: Nikumaroro Atoll
+[16:24:38] Real evidence shots: 2 (of 18 free photos in the article)
+[16:24:43] Visuals 1/7
+[16:24:52] Visuals for 7/7 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
+[16:24:52] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
+[16:26:44] Short ready: short1.mp4 (40.2s, 7 lines, 'What Really Happened to Earhart Over the Pacific?')
+[16:26:45] Facts source: Wikipedia '1990 Italian Air Force MB-326 crash' (7809 chars)
+[16:26:45] Short 3 (on_this_day, round 1): 1990 Italian Air Force MB-326 crash (Wikipedia '1990 Italian Air Force MB-326 crash')
+[16:26:48] Short script (1990 Italian Air Force MB-326 crash): main claim not found in the facts - writing again
+[16:26:56] Short script (1990 Italian Air Force MB-326 crash): main claim not found in the facts - writing again
+[16:26:59] Waiting 50s for openai/gpt-oss-120b token budget
+[16:27:53] Short script (1990 Italian Air Force MB-326 crash): main claim not found in the facts - writing again
+[16:27:53] Short (on_this_day) failed: no usable Short script for 1990 Italian Air Force MB-326 crash
+[16:27:59] Facts source: Wikipedia 'Texas City disaster' (20132 chars)
+[16:27:59] Short 3 (strange_accident, round 1): Texas City Disaster (Wikipedia 'Texas City disaster')
+[16:28:01] Waiting 37s for openai/gpt-oss-120b token budget
+[16:28:45] Waiting 33s for openai/gpt-oss-120b token budget
+[16:29:23] Fact fix line 3: states a specific cause as fact rather than theory
+[16:29:23] Fact check: 1 line(s) corrected (85 -> 83 words)
+[16:29:27] Title not backed by the facts: 'What Ignited the Texas City Blast?' (Title states a definitive cause, but the source says the exact cause is unknown)
+[16:29:30] Waiting 42s for openai/gpt-oss-120b token budget
+[16:30:13] Title not backed by the facts: 'What Started the Texas City Blast?' (Implies a specific cause not confirmed by facts)
+[16:30:16] Title backed by the facts after rewriting: 'What Triggered the Texas City Blast?'
+[16:30:25] Real evidence on scene 4: Texas City Disaster Firemen Memorial
+[16:30:25] Real evidence shots: 1 (of 5 free photos in the article)
+[16:30:29] Visuals 1/7
+[16:30:44] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[16:30:44] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[16:33:37] Short ready: short2.mp4 (44.1s, 7 lines, 'What Triggered the Texas City Blast?')
+[16:33:38] Shorts ready: 3
+[16:33:41] Uploaded https://youtu.be/IuvqXoNyJ4c (private, publishes 2026-12-06T17:30:00Z)
+[16:33:41] Short 'What Created the Winchester House Maze?' goes public 2026-12-06T17:30:00Z (17:30 UK time)
+[16:33:43] Uploaded https://youtu.be/h-vRttRMzh8 (private, publishes 2026-12-06T21:00:00Z)
+[16:33:43] Short 'What Really Happened to Earhart Over the Pacific?' goes public 2026-12-06T21:00:00Z (21:00 UK time)
+[16:33:45] Uploaded https://youtu.be/t9SsMnEAXOY (private, publishes 2026-12-07T00:30:00Z)
+[16:33:45] Short 'What Triggered the Texas City Blast?' goes public 2026-12-07T00:30:00Z (00:30 UK time)
+[16:33:55] Old videos' audio language set to 'en': 20 changed, 134 left for the next runs
