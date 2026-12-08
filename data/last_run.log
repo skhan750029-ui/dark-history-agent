@@ -1,156 +1,54 @@
-[20:45:03] Topic promised by the last video: Helios Flight 522
-[20:45:03] Topic (evergreen, series Air Disasters): Helios Flight 522 - best YouTube video 6,859,304 views, 15 over 100k
-[20:45:03] YouTube views for 'Johnstown Flood 1889': best 1,114,170, 11 videos over 100k
-[20:45:03] Topic (evergreen, series Nights That Shook America): Johnstown Flood - best YouTube video 1,114,170 views, 11 over 100k
-[20:45:04] Facts source: Wikipedia 'Johnstown Flood' (31188 chars)
-[20:45:04] Facts source: Wikipedia 'Helios Airways Flight 522' (15156 chars)
-[20:45:05] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[20:45:08] AI writer ok: groq openai/gpt-oss-120b
-[20:45:15] groq openai/gpt-oss-120b: empty answer
-[20:45:22] AI writer ok: groq openai/gpt-oss-20b
-[20:45:22] Thumbnail text 'Silent Hero' repeats a recent word (Silent) - asking for a new one
-[20:45:26] AI writer ok: groq openai/gpt-oss-120b
-[20:45:26] Topic: Helios Flight 522 (evergreen) | Helios Flight 522: Pilot-Training Attendant Saved? | angle: The only person on board who could have saved the flight was a flight attendant trained as a pilot, yet she never flew the 737 type.
-[20:45:29] Waiting 22s for openai/gpt-oss-120b token budget
-[20:45:56] Chapter 1: 13 scenes
-[20:45:56] Chapter 2 only 201 of ~330 words, asking for the full length
-[20:45:59] Waiting 24s for openai/gpt-oss-120b token budget
-[20:46:26] Chapter 2: 13 scenes
-[20:46:29] Waiting 39s for openai/gpt-oss-120b token budget
-[20:47:13] Chapter 3 only 211 of ~330 words, asking for the full length
-[20:47:16] Waiting 32s for openai/gpt-oss-120b token budget
-[20:47:53] Chapter 3: 14 scenes
-[20:47:53] Chapter 4 only 177 of ~330 words, asking for the full length
-[20:47:56] Waiting 38s for openai/gpt-oss-120b token budget
-[20:48:39] Chapter 4: 14 scenes
-[20:48:42] Waiting 38s for openai/gpt-oss-120b token budget
-[20:49:24] Chapter 5: 14 scenes
-[20:49:24] Big question gives the answer away, using the central question instead: Could a single trained flight attendant have prevented the tragedy?
-[20:49:24] Opening scene: 5 lines (51 words)
-[20:49:24] Note: chapter 2 has no exact year in it
-[20:49:24] Note: chapter 4 has no exact year in it
-[20:49:27] Waiting 37s for openai/gpt-oss-120b token budget
-[20:50:06] Fact check: 0 line(s) corrected (1431 -> 1431 words)
-[20:50:09] Waiting 50s for openai/gpt-oss-120b token budget
-[20:51:00] Made-up quote removed in line 12: The ground engineer asks, “Is the pressurisation panel set to AUTO?” while the captain’s m
-[20:51:00] Made-up quote removed in line 20: The ground engineer asked, "Is the pressurisation panel set to AUTO?" but Merten, confused
-[20:51:00] Made-up quote removed in line 35: Prodromou shouted into the mic, "Mayday, mayday, we have a problem," but the frequency mis
-[20:51:00] Made-up quote removed in line 50: The ground engineer asked, "Is the pressurisation panel set to AUTO?" but Merten, already 
-[20:51:03] Title not backed by the facts: 'Helios Flight 522: Pilot-Training Attendant Saved?' (Title implies a rescue/saving which never occurred)
-[20:51:07] Title not backed by the facts: 'Helios Flight 522: Pilot-Training Attendant Saved?' (Title implies the attendant saved the flight, which the facts do not support.)
-[20:51:12] Title not backed by the facts: 'Helios Flight 522: Pilot-Training Attendant Saved?' (Title implies the attendant saved the flight, but facts show no successful rescue.)
-[20:51:15] Waiting 35s for openai/gpt-oss-120b token budget
-[20:51:50] Title backed by the facts after rewriting: 'Helios Flight 522: Did a Flight Attendant Try to Save It?'
-[20:51:54] Documentary extras: place Grammatiko, Greece, journey Larnaca -> Prague, people Hans-Jürgen Merten, Pampos Charalambous, Louisa Vouteri, year 2005
-[20:51:54] Story written with 17 AI requests
-[20:51:54] Voice for 74 scenes...
-[20:53:21] Voice: google, 5 requests for 74 scenes
-[20:53:21] Narration: 10.3 min
-[20:53:44] Caption sync: 1389/1470 words matched to the voice
-[20:53:44] Visuals...
-[20:53:45] Real evidence on scene 70: Fotografie pořízená 11.8., tzn
-[20:53:45] Real evidence shots: 1 (of 2 free photos in the article)
-[20:53:57] Visuals 1/74
-[20:54:30] Visuals 11/74
-[20:55:42] Visuals 21/74
-[20:56:00] Visuals 31/74
-[20:56:47] Visuals 41/74
-[20:57:25] Scene 48: AI picture has fake writing in it - making a new one
-[20:57:34] Visuals 51/74
-[20:58:28] Visuals 61/74
-[20:59:57] Visuals for 74/74 scenes - historical film 0, stock video 11, archive photos 9, AI pictures from the script 52, other pictures 2 (AI-made 52)
-[20:59:57] AI-made realistic pictures in the video: 52 scene(s) -> synthetic-content label ON
-[21:00:21] Globe: zoom to Grammatiko, Greece (38.23111111, 23.97111111)
-[21:00:31] Newspaper: no free page found for Helios Flight 522 (2005)
-[21:00:31] No real newspaper page with the story's words was found - clipping skipped
-[21:00:31] Fact cards: 4
-[21:00:31] Scene clips...
-[21:00:51] Clip 1/74
-[21:02:18] Clip 11/74
-[21:04:56] Clip 21/74
-[21:07:46] Clip 31/74
-[21:11:02] Clip 41/74
-[21:14:34] Clip 51/74
-[21:17:02] Clip 61/74
-[21:20:21] Clip 71/74
-[21:21:21] Music: track.mp3 ['Music: "Dark Walk" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[21:24:43] Sound effects: air vent hum, aircraft cabin, airplane engine, alarm beep, ambient hum, beep radar, breathing, cabin hum, click, control click, crash roar, crash thud, dark drone, distant thunder, door hiss, engine drone, engine hum, engine roar, engine sigh, fire crackle, heartbeat, horn beep, jet engine, jet engi
-[21:24:46] Final long render...
-[21:45:14] Facts source: Wikipedia 'Black Dahlia' (42873 chars)
-[21:45:14] Short 1 (hidden_truth, round 1): Black Dahlia Murder (Wikipedia 'Black Dahlia')
-[21:45:23] Waiting 27s for openai/gpt-oss-120b token budget
-[21:45:50] Fact check: 0 line(s) corrected (79 -> 79 words)
-[21:46:02] Real evidence on scene 1: Elizabeth Short Grave
-[21:46:03] Real evidence on scene 5: Elizabeth Short photo from police bulletin
-[21:46:03] Real evidence shots: 2 (of 5 free photos in the article)
-[21:46:07] Visuals 1/6
-[21:46:16] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
-[21:46:16] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
-[21:49:16] Short ready: short0.mp4 (37.7s, 6 lines, 'The Night a Body Was Split in Two')
-[21:49:18] Facts source: Wikipedia 'SS Eastland' (14905 chars)
-[21:49:18] Short 2 (one_night, round 1): The Night the SS Eastland Capsized (Wikipedia 'SS Eastland')
-[21:49:23] Short script (The Night the SS Eastland Capsized): no loop ending - writing again
-[21:49:26] Waiting 31s for openai/gpt-oss-120b token budget
-[21:50:00] Short script (The Night the SS Eastland Capsized): main claim not found in the facts - writing again
-[21:50:07] Short script (The Night the SS Eastland Capsized): main claim not found in the facts - writing again
-[21:50:07] Short (one_night) failed: no usable Short script for The Night the SS Eastland Capsized
-[21:50:09] Facts source: Wikipedia '1995 Air Saint-Martin Beechcraft 1900 crash' (4948 chars)
-[21:50:09] Short 2 (on_this_day, round 1): 1995 Air Saint-Martin Beechcraft 1900 crash (Wikipedia '1995 Air Saint-Martin Beechcraft 1900 crash')
-[21:50:10] Waiting 38s for openai/gpt-oss-120b token budget
-[21:50:53] Short script (1995 Air Saint-Martin Beechcraft 1900 crash): main claim not found in the facts - writing again
-[21:50:56] Waiting 27s for openai/gpt-oss-120b token budget
-[21:51:28] Short script (1995 Air Saint-Martin Beechcraft 1900 crash): main claim not found in the facts - writing again
-[21:51:31] Waiting 25s for openai/gpt-oss-120b token budget
-[21:52:00] Short script (1995 Air Saint-Martin Beechcraft 1900 crash): main claim not found in the facts - writing again
-[21:52:00] Short (on_this_day) failed: no usable Short script for 1995 Air Saint-Martin Beechcraft 1900 crash
-[21:52:05] Facts source: Wikipedia 'MV Joyita' (16494 chars)
-[21:52:05] Short 2 (vanished, round 1): MV Joyita Mystery (Wikipedia 'MV Joyita')
-[21:52:08] Waiting 38s for openai/gpt-oss-120b token budget
-[21:52:50] Short script (MV Joyita Mystery): no loop ending - writing again
-[21:52:53] Waiting 34s for openai/gpt-oss-120b token budget
-[21:53:31] Short script (MV Joyita Mystery): main claim not found in the facts - writing again
-[21:53:34] Waiting 31s for openai/gpt-oss-120b token budget
-[21:54:11] Waiting 34s for openai/gpt-oss-120b token budget
-[21:54:48] Fact fix line 0: Incorrect claim that the vessel was never seen again; it was later found adrift.
-[21:54:48] Fact check: 1 line(s) corrected (91 -> 92 words)
-[21:55:00] Real evidence on scene 1: Joyita planned route map
-[21:55:00] Real evidence shots: 1 (of 2 free photos in the article)
-[21:55:03] Visuals 1/7
-[21:55:21] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[21:55:21] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[21:57:18] Short ready: short1.mp4 (41.1s, 7 lines, 'What Vanished on the Pacific in 1955?')
-[21:57:19] Facts source: Wikipedia '1908 Messina earthquake' (23078 chars)
-[21:57:19] Short 3 (strange_accident, round 1): The 1908 Messina Earthquake (Wikipedia '1908 Messina earthquake')
-[21:57:27] Short script (The 1908 Messina Earthquake): 57 words - writing again
-[21:57:30] Waiting 35s for openai/gpt-oss-120b token budget
-[21:58:10] Short script (The 1908 Messina Earthquake): no loop ending - writing again
-[21:58:13] Waiting 32s for openai/gpt-oss-120b token budget
-[21:58:52] Waiting 29s for openai/gpt-oss-120b token budget
-[21:59:23] Fact fix line 1: Exact time and fatality proportion are unsupported; invented detail.
-[21:59:23] Fact fix line 3: Describes waterfront vanishing; facts say sea receded then tsunami inundated, not vanished.
-[21:59:23] Fact check: 2 line(s) corrected (84 -> 87 words)
-[21:59:26] Title not backed by the facts: 'The Day the Strait Swallowed Sicily' (Implies the Strait caused Sicily to be swallowed, which is not stated in the facts.)
-[21:59:30] Title not backed by the facts: 'Did the 1908 Tsunami Almost Swallow Sicily?' (Implies the tsunami nearly engulfed the whole island, which the facts do not state.)
-[21:59:33] Waiting 45s for openai/gpt-oss-120b token budget
-[22:00:26] Title proof found in the article: 'Town​s and villages along the eastern coast of Sicily were assaulted by high waves which killed people and damaged boats'
-[22:00:26] Title backed by the facts after rewriting: 'Did the 1908 Tsunami Threaten Sicily?'
-[22:00:36] Real evidence on scene 4: Russian sailors Messina
-[22:00:36] Real evidence on scene 1: Detail from: Underwood &amp
-[22:00:36] Real evidence shots: 2 (of 15 free photos in the article)
-[22:00:39] Visuals 1/7
-[22:01:03] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[22:01:03] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[22:02:58] Short ready: short2.mp4 (41.1s, 7 lines, 'Did the 1908 Tsunami Threaten Sicily?')
-[22:03:00] Long video ready: 10.3 min, 3 shorts
-[22:03:21] Uploaded https://youtu.be/dnLGcwehotM (public)
-[22:03:24] Thumbnail set
-[22:03:25] Subtitles (CC) uploaded
-[22:03:25] Added to playlist 'Air Disasters'
-[22:03:26] Comment posted: Did you know the crew missed the pressurisation switch because of a simple test?
-[22:03:28] Uploaded https://youtu.be/wUt04YdmaoQ (private, publishes 2026-12-07T22:30:00Z)
-[22:03:28] Short 'The Night a Body Was Split in Two' goes public 2026-12-07T22:30:00Z (22:30 UK time)
-[22:03:30] Uploaded https://youtu.be/XjF44QiF6vc (private, publishes 2026-12-07T23:30:00Z)
-[22:03:30] Short 'What Vanished on the Pacific in 1955?' goes public 2026-12-07T23:30:00Z (23:30 UK time)
-[22:03:33] Uploaded https://youtu.be/zaqwhRwBU_0 (private, publishes 2026-12-08T00:30:00Z)
-[22:03:33] Short 'Did the 1908 Tsunami Threaten Sicily?' goes public 2026-12-08T00:30:00Z (00:30 UK time)
-[22:03:44] Old videos' audio language set to 'en': 20 changed, 114 left for the next runs
+[13:41:33] Shorts-only day - documentaries are made on Monday, Thursday
+[13:41:36] Music: track.mp3 ['Music: "Mistake the Getaway" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[13:41:43] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[13:41:44] AI writer ok: groq openai/gpt-oss-120b
+[13:41:45] Facts source: Wikipedia 'Tycho Brahe' (57526 chars)
+[13:41:45] Short 1 (hidden_truth, round 1): Mysterious Death of Tycho Brahe (Wikipedia 'Tycho Brahe')
+[13:41:51] Short script (Mysterious Death of Tycho Brahe): no loop ending - writing again
+[13:41:54] Waiting 28s for openai/gpt-oss-120b token budget
+[13:42:27] Waiting 27s for openai/gpt-oss-120b token budget
+[13:42:56] Fact check: 0 line(s) corrected (75 -> 75 words)
+[13:43:02] Title not backed by the facts: 'The Secret That Ended a Star‑Gazer' (Implies a secret cause of Tycho Brahe's death, which the facts do not state.)
+[13:43:06] Title not backed by the facts: 'What Ended Tycho Brahe’s Life?' (Title implies a specific cause not covered in the source facts)
+[13:43:09] Waiting 46s for openai/gpt-oss-120b token budget
+[13:43:56] Title backed by the facts after rewriting: 'Is the Cause of Tycho Brahe’s Death Known?'
+[13:44:04] Real evidence on scene 2: Brahe kepler
+[13:44:05] Real evidence on scene 5: Solar system
+[13:44:05] Real evidence shots: 2 (of 13 free photos in the article)
+[13:44:11] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (91b69321-'
+[13:44:11] Cloudflare daily free limit reached - no more AI pictures today
+[13:44:12] Visuals 1/7
+[13:44:21] Visuals for 7/7 scenes - historical film 0, stock video 3, archive photos 2, AI pictures from the script 0, other pictures 2 (AI-made 0)
+[13:44:21] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[13:45:31] Short ready: short0.mp4 (36.0s, 7 lines, 'Is the Cause of Tycho Brahe’s Death Known?')
+[13:45:35] Facts source: Wikipedia 'Space Shuttle Challenger disaster' (55326 chars)
+[13:45:35] Short 2 (one_night, round 1): Challenger Launch Night (Wikipedia 'Space Shuttle Challenger disaster')
+[13:45:44] Waiting 41s for openai/gpt-oss-120b token budget
+[13:46:27] Fact fix line 4: Incorrect timing and unsupported claim of crew feeling a jolt; the breakup occurred at about 73 seconds and the crew com
+[13:46:27] Fact check: 1 line(s) corrected (85 -> 85 words)
+[13:46:41] Real evidence on scene 4: Challenger explosion
+[13:46:42] Real evidence on scene 1: Diagram of Space Shuttle Challenger and solid
+[13:46:42] Real evidence shots: 2 (of 17 free photos in the article)
+[13:46:44] Visuals 1/7
+[13:46:46] Visuals for 7/7 scenes - historical film 0, stock video 5, archive photos 2, AI pictures from the script 0, other pictures 0 (AI-made 0)
+[13:46:46] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[13:48:09] Short ready: short1.mp4 (44.3s, 7 lines, 'When a Cold Dawn Shattered a Dream')
+[13:48:10] Facts source: Wikipedia 'Queen Street massacre' (15476 chars)
+[13:48:10] Short 3 (on_this_day, round 1): Queen Street massacre (Wikipedia 'Queen Street massacre')
+[13:48:17] Waiting 21s for openai/gpt-oss-120b token budget
+[13:48:40] Fact fix line 4: Incorrect agent; it was workers, not police, who disarmed him
+[13:48:40] Fact fix line 5: Wrong subject; the clippings were found in Vitkovic's room, not by investigators
+[13:48:40] Fact check: 2 line(s) corrected (93 -> 92 words)
+[13:48:52] No free-licence photos in the article - no real evidence shots
+[13:48:54] Visuals 1/7
+[13:49:17] Visuals for 7/7 scenes - historical film 1, stock video 3, archive photos 1, AI pictures from the script 0, other pictures 2 (AI-made 0)
+[13:49:17] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[13:50:35] Short ready: short2.mp4 (40.3s, 7 lines, 'The Day Melbourne’s Post Office Turned Deadly')
+[13:50:36] Shorts ready: 3
+[13:50:38] Uploaded https://youtu.be/yp8Xa_itdag (private, publishes 2026-12-08T17:30:00Z)
+[13:50:38] Short 'Is the Cause of Tycho Brahe’s Death Known?' goes public 2026-12-08T17:30:00Z (17:30 UK time)
+[13:50:40] Uploaded https://youtu.be/v_dRnRxKnZg (private, publishes 2026-12-08T21:00:00Z)
+[13:50:40] Short 'When a Cold Dawn Shattered a Dream' goes public 2026-12-08T21:00:00Z (21:00 UK time)
+[13:50:43] Uploaded https://youtu.be/gVvNLTVZ828 (private, publishes 2026-12-09T00:30:00Z)
+[13:50:43] Short 'The Day Melbourne’s Post Office Turned Deadly' goes public 2026-12-09T00:30:00Z (00:30 UK time)
+[13:50:54] Old videos' audio language set to 'en': 20 changed, 94 left for the next runs
