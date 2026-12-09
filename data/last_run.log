@@ -1,54 +1,72 @@
-[13:41:33] Shorts-only day - documentaries are made on Monday, Thursday
-[13:41:36] Music: track.mp3 ['Music: "Mistake the Getaway" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[13:41:43] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[13:41:44] AI writer ok: groq openai/gpt-oss-120b
-[13:41:45] Facts source: Wikipedia 'Tycho Brahe' (57526 chars)
-[13:41:45] Short 1 (hidden_truth, round 1): Mysterious Death of Tycho Brahe (Wikipedia 'Tycho Brahe')
-[13:41:51] Short script (Mysterious Death of Tycho Brahe): no loop ending - writing again
-[13:41:54] Waiting 28s for openai/gpt-oss-120b token budget
-[13:42:27] Waiting 27s for openai/gpt-oss-120b token budget
-[13:42:56] Fact check: 0 line(s) corrected (75 -> 75 words)
-[13:43:02] Title not backed by the facts: 'The Secret That Ended a Star‑Gazer' (Implies a secret cause of Tycho Brahe's death, which the facts do not state.)
-[13:43:06] Title not backed by the facts: 'What Ended Tycho Brahe’s Life?' (Title implies a specific cause not covered in the source facts)
-[13:43:09] Waiting 46s for openai/gpt-oss-120b token budget
-[13:43:56] Title backed by the facts after rewriting: 'Is the Cause of Tycho Brahe’s Death Known?'
-[13:44:04] Real evidence on scene 2: Brahe kepler
-[13:44:05] Real evidence on scene 5: Solar system
-[13:44:05] Real evidence shots: 2 (of 13 free photos in the article)
-[13:44:11] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (91b69321-'
-[13:44:11] Cloudflare daily free limit reached - no more AI pictures today
-[13:44:12] Visuals 1/7
-[13:44:21] Visuals for 7/7 scenes - historical film 0, stock video 3, archive photos 2, AI pictures from the script 0, other pictures 2 (AI-made 0)
-[13:44:21] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[13:45:31] Short ready: short0.mp4 (36.0s, 7 lines, 'Is the Cause of Tycho Brahe’s Death Known?')
-[13:45:35] Facts source: Wikipedia 'Space Shuttle Challenger disaster' (55326 chars)
-[13:45:35] Short 2 (one_night, round 1): Challenger Launch Night (Wikipedia 'Space Shuttle Challenger disaster')
-[13:45:44] Waiting 41s for openai/gpt-oss-120b token budget
-[13:46:27] Fact fix line 4: Incorrect timing and unsupported claim of crew feeling a jolt; the breakup occurred at about 73 seconds and the crew com
-[13:46:27] Fact check: 1 line(s) corrected (85 -> 85 words)
-[13:46:41] Real evidence on scene 4: Challenger explosion
-[13:46:42] Real evidence on scene 1: Diagram of Space Shuttle Challenger and solid
-[13:46:42] Real evidence shots: 2 (of 17 free photos in the article)
-[13:46:44] Visuals 1/7
-[13:46:46] Visuals for 7/7 scenes - historical film 0, stock video 5, archive photos 2, AI pictures from the script 0, other pictures 0 (AI-made 0)
-[13:46:46] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[13:48:09] Short ready: short1.mp4 (44.3s, 7 lines, 'When a Cold Dawn Shattered a Dream')
-[13:48:10] Facts source: Wikipedia 'Queen Street massacre' (15476 chars)
-[13:48:10] Short 3 (on_this_day, round 1): Queen Street massacre (Wikipedia 'Queen Street massacre')
-[13:48:17] Waiting 21s for openai/gpt-oss-120b token budget
-[13:48:40] Fact fix line 4: Incorrect agent; it was workers, not police, who disarmed him
-[13:48:40] Fact fix line 5: Wrong subject; the clippings were found in Vitkovic's room, not by investigators
-[13:48:40] Fact check: 2 line(s) corrected (93 -> 92 words)
-[13:48:52] No free-licence photos in the article - no real evidence shots
-[13:48:54] Visuals 1/7
-[13:49:17] Visuals for 7/7 scenes - historical film 1, stock video 3, archive photos 1, AI pictures from the script 0, other pictures 2 (AI-made 0)
-[13:49:17] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[13:50:35] Short ready: short2.mp4 (40.3s, 7 lines, 'The Day Melbourne’s Post Office Turned Deadly')
-[13:50:36] Shorts ready: 3
-[13:50:38] Uploaded https://youtu.be/yp8Xa_itdag (private, publishes 2026-12-08T17:30:00Z)
-[13:50:38] Short 'Is the Cause of Tycho Brahe’s Death Known?' goes public 2026-12-08T17:30:00Z (17:30 UK time)
-[13:50:40] Uploaded https://youtu.be/v_dRnRxKnZg (private, publishes 2026-12-08T21:00:00Z)
-[13:50:40] Short 'When a Cold Dawn Shattered a Dream' goes public 2026-12-08T21:00:00Z (21:00 UK time)
-[13:50:43] Uploaded https://youtu.be/gVvNLTVZ828 (private, publishes 2026-12-09T00:30:00Z)
-[13:50:43] Short 'The Day Melbourne’s Post Office Turned Deadly' goes public 2026-12-09T00:30:00Z (00:30 UK time)
-[13:50:54] Old videos' audio language set to 'en': 20 changed, 94 left for the next runs
+[15:26:57] Shorts-only day - documentaries are made on Monday, Thursday
+[15:27:20] Music: track.mp3 ['Music: "Ossuary 6 - Air" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[15:27:28] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[15:27:31] AI writer ok: groq openai/gpt-oss-120b
+[15:27:31] Facts source: Wikipedia 'Flight 19' (17137 chars)
+[15:27:31] Short 1 (vanished, round 1): Flight 19 Mystery (Wikipedia 'Flight 19')
+[15:27:41] Waiting 25s for openai/gpt-oss-120b token budget
+[15:28:08] Fact fix line 2: Incorrect detail about drifting south; facts only state they reported heading northward.
+[15:28:08] Fact check: 1 line(s) corrected (76 -> 76 words)
+[15:28:12] Title not backed by the facts: 'Why Five Avengers Vanished' (Title asserts a cause (why) which the facts do not confirm; cause is listed as unknown.)
+[15:28:15] Waiting 39s for openai/gpt-oss-120b token budget
+[15:28:55] Title not backed by the facts: 'What caused the five Avengers to vanish?' (Title asserts a cause, but facts state the cause is unknown.)
+[15:28:58] Title not backed by the facts: 'What led to the disappearance of the five Avengers?' (Title implies a specific cause, but facts state the cause is unknown.)
+[15:29:02] Title not backed by the facts: 'What caused the loss of Flight 19?' (Title asserts a cause, but facts state the cause is unknown.)
+[15:29:02] Short (vanished) failed: title could not be backed by the facts - not uploading: 'Why Did Flight 19 Disappear?'
+[15:29:05] Waiting 40s for openai/gpt-oss-120b token budget
+[15:29:48] Facts source: Wikipedia 'Triangle Shirtwaist Factory fire' (24835 chars)
+[15:29:48] Short 1 (hidden_truth, round 1): Triangle Shirtwaist Fire (Wikipedia 'Triangle Shirtwaist Factory fire')
+[15:29:58] Waiting 34s for openai/gpt-oss-120b token budget
+[15:30:33] Fact check: 0 line(s) corrected (91 -> 91 words)
+[15:30:37] Title not backed by the facts: 'The Night the Locked Doors Silenced 146' (Implies locked doors caused all 146 deaths, but source cites fire, smoke, and other factors too)
+[15:30:48] Title proof found in the article: 'Because the doors to the stairwells and exits were locked—a common practice at the time to prevent workers from taking u'
+[15:30:48] Title backed by the facts after rewriting: 'The Night Locked Doors Trapped 146'
+[15:30:57] Real evidence on scene 5: Title: Max Blanck and Isaac Harris, owners
+[15:30:58] Real evidence on scene 3: Title: A cartoon referring to the Triangle fire
+[15:30:58] Real evidence shots: 2 (of 14 free photos in the article)
+[15:31:01] Visuals 1/7
+[15:31:12] Visuals for 7/7 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
+[15:31:12] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
+[15:34:29] Short ready: short0.mp4 (38.8s, 7 lines, 'The Night Locked Doors Trapped 146')
+[15:34:31] Facts source: Wikipedia 'Lake Nyos disaster' (8538 chars)
+[15:34:31] Short 2 (strange_accident, round 1): Lake Nyos Gas Eruption (Wikipedia 'Lake Nyos disaster')
+[15:34:47] Waiting 50s for openai/gpt-oss-120b token budget
+[15:35:40] Fact fix line 6: line suggests a repeat eruption not supported by facts
+[15:35:40] Fact check: 1 line(s) corrected (77 -> 76 words)
+[15:35:43] Title not backed by the facts: 'The Silent Cloud That Killed 1,746' (Title adds the attribute 'silent' which is not stated in the facts.)
+[15:35:51] Title proof found in the article: 'On 21 August 1986, a limnic eruption at Lake Nyos in northwestern Cameroon killed 1,746 people and 3,500 livestock.'
+[15:35:51] Title backed by the facts after rewriting: 'What Silent Cloud Killed 1,746?'
+[15:35:59] Real evidence on scene 3: Combined two photographs to create semi-panoramic
+[15:35:59] Real evidence shots: 1 (of 2 free photos in the article)
+[15:36:04] Visuals 1/7
+[15:36:13] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[15:36:13] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[15:39:41] Short ready: short1.mp4 (41.4s, 7 lines, 'What Silent Cloud Killed 1,746?')
+[15:39:44] Facts source: Wikipedia 'Aberfan disaster' (39727 chars)
+[15:39:44] Short 3 (one_night, round 1): Aberfan Disaster Night (Wikipedia 'Aberfan disaster')
+[15:39:46] Waiting 15s for openai/gpt-oss-120b token budget
+[15:40:06] Short script (Aberfan Disaster Night): no loop ending - writing again
+[15:40:09] Waiting 30s for openai/gpt-oss-120b token budget
+[15:40:43] Short script (Aberfan Disaster Night): no loop ending - writing again
+[15:40:46] Waiting 29s for openai/gpt-oss-120b token budget
+[15:41:22] Waiting 33s for openai/gpt-oss-120b token budget
+[15:42:00] Fact fix line 0: Incorrect description of the event as a "mountain of coal waste crashed"; the fact is a spoil tip collapse.
+[15:42:00] Fact fix line 2: Specifies an exact time (7:30 am) not supported by sources; also dramatizes workers' view without evidence.
+[15:42:00] Fact check: 2 line(s) corrected (92 -> 91 words)
+[15:42:08] Waiting 43s for openai/gpt-oss-120b token budget
+[15:42:52] Title proof found in the article: 'The avalanche struck Pantglas Junior School on Moy Road, demolishing and engulfing much of the structure'
+[15:43:02] Real evidence on scene 1: Aberfan spoil heaps pre disaster
+[15:43:02] Real evidence on scene 4: Rescue at Aberfan disaster
+[15:43:02] Real evidence shots: 2 (of 8 free photos in the article)
+[15:43:07] Visuals 1/7
+[15:43:18] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[15:43:18] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[15:47:03] Short ready: short2.mp4 (40.6s, 7 lines, 'When the Coal Tip Became a Killer Avalanche')
+[15:47:04] Shorts ready: 3
+[15:47:07] Uploaded https://youtu.be/1q2_57gHDXA (private, publishes 2026-12-09T17:30:00Z)
+[15:47:07] Short 'The Night Locked Doors Trapped 146' goes public 2026-12-09T17:30:00Z (17:30 UK time)
+[15:47:10] Uploaded https://youtu.be/qsuscdqUgCs (private, publishes 2026-12-09T21:00:00Z)
+[15:47:10] Short 'What Silent Cloud Killed 1,746?' goes public 2026-12-09T21:00:00Z (21:00 UK time)
+[15:47:12] Uploaded https://youtu.be/W0VAb9no4Eo (private, publishes 2026-12-10T00:30:00Z)
+[15:47:12] Short 'When the Coal Tip Became a Killer Avalanche' goes public 2026-12-10T00:30:00Z (00:30 UK time)
+[15:47:25] Old videos' audio language set to 'en': 20 changed, 74 left for the next runs
