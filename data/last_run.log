@@ -1,169 +1,82 @@
-[17:15:16] Topic promised by the last video: Johnstown Flood
-[17:15:16] Topic (evergreen, series Nights That Shook America): Johnstown Flood - best YouTube video 1,114,170 views, 11 over 100k
-[17:15:17] YouTube views for 'Operation Paperclip': best 14,850,594, 18 videos over 100k
-[17:15:17] Topic (evergreen, series Secrets of War): Operation Paperclip - best YouTube video 14,850,594 views, 18 over 100k
-[17:15:17] Facts source: Wikipedia 'Operation Paperclip' (29898 chars)
-[17:15:17] Facts source: Wikipedia 'Johnstown Flood' (31188 chars)
-[17:15:17] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[17:15:21] AI writer ok: groq openai/gpt-oss-120b
-[17:15:21] Topic: Johnstown Flood (evergreen) | Johnstown Flood: The Man Declared Dead Who Came Back | angle: The only man presumed dead after the flood actually survived and returned a decade later
-[17:15:24] Waiting 27s for openai/gpt-oss-120b token budget
-[17:15:58] Chapter 1: 13 scenes
-[17:15:58] Chapter 2 only 180 of ~330 words, asking for the full length
-[17:16:01] Waiting 35s for openai/gpt-oss-120b token budget
-[17:16:41] Chapter 2: 13 scenes
-[17:16:44] Waiting 27s for openai/gpt-oss-120b token budget
-[17:17:17] Chapter 3: 13 scenes
-[17:17:17] Chapter 4: 13 scenes
-[17:17:20] Waiting 30s for openai/gpt-oss-120b token budget
-[17:17:53] Chapter 5: 13 scenes
-[17:17:53] Opening scene: 5 lines (63 words)
-[17:17:53] Note: chapter 2 has no exact year in it
-[17:17:56] Waiting 48s for openai/gpt-oss-120b token budget
-[17:18:49] Fact fix line 14: No evidence of marble plaque mentioned in facts
-[17:18:49] Fact fix line 18: Invented detail about "clutched the reins" not supported
-[17:18:49] Fact fix line 26: Invented ink clue not in facts
-[17:18:49] Fact fix line 27: Hidden ledger theory not supported
-[17:18:49] Fact fix line 28: Quoted speech not in facts
-[17:18:49] Fact fix line 32: Journal entry not documented in facts
-[17:18:49] Fact fix line 35: Exact arrival date not provided in facts
-[17:18:49] Fact fix line 38: Ledger detail not in facts
-[17:18:49] Fact fix line 39: Reporter question not documented
-[17:18:49] Fact fix line 40: Walters’ reply not in facts
-[17:18:49] Fact fix line 41: Candle ritual not mentioned in facts
-[17:18:49] Fact fix line 42: Rumor statement not sourced
-[17:18:49] Fact fix line 44: Specific date of Temple’s return not in facts
-[17:18:49] Fact fix line 45: Details of coat and satchel not in facts
-[17:18:49] Fact fix line 46: Walking past Alma Hall not documented
-[17:18:49] Fact fix line 47: Crowd reaction not in facts
-[17:18:49] Fact fix line 48: Exact quote not in facts
-[17:18:49] Fact fix line 49: Detailed flood dynamics not in facts
-[17:18:49] Fact fix line 50: Climbing description not in facts
-[17:18:49] Fact fix line 51: Travel to Beverly not documented
-[17:18:49] Fact fix line 52: Meeting in 1900 not in facts
-[17:18:49] Fact fix line 53: Temple’s quoted answer not in facts
-[17:18:49] Fact fix line 54: Ceremony and plaque not documented
-[17:18:49] Fact fix line 57: Exact phrasing not in facts
-[17:18:49] Fact check: 24 line(s) corrected (1266 -> 1157 words)
-[17:18:52] Waiting 45s for openai/gpt-oss-120b token budget
-[17:19:38] Made-up quote removed in line 28: Walters whispered to the group, "If we find that record, we may finally know who hid the t
-[17:19:44] Waiting 26s for openai/gpt-oss-120b token budget
-[17:20:11] Documentary extras: place Johnstown, Pennsylvania, journey -, people Clara Barton, year 1889
-[17:20:11] Statement read aloud: Max Becker (1890): "We will hardly [publish our investigation] report this session, unless pressed t..."
-[17:20:11] Story written with 9 AI requests
-[17:20:11] Voice for 72 scenes...
-[17:21:20] Voice: google, 7 requests for 72 scenes
-[17:21:20] Narration: 8.4 min
-[17:21:36] Caption sync: 1164/1198 words matched to the voice
-[17:21:36] Visuals...
-[17:21:37] Real evidence on scene 0: Johnstown Tree in House
-[17:21:37] Real evidence on scene 66: Southfork Club P6220294
-[17:21:38] Real evidence on scene 45: Southfork Dam at Johnstown
-[17:21:38] Real evidence on scene 11: Remmants of house in Johnstown Flood
-[17:21:38] Real evidence on scene 9: The Great Conemaugh Valley Disaster
-[17:21:39] Real evidence on scene 69: South Fork Dam at Johnstown
-[17:21:39] Real evidence on scene 7: Lake Conemaugh spillway as it appeared in 1980
-[17:21:40] Real evidence on scene 52: Remains of the South Fork Dam
-[17:21:40] Real evidence on scene 64: The aftermath of the Johnstown Flood
-[17:21:41] Real evidence on scene 26: East view of the broken dam from the west
-[17:21:41] Real evidence shots: 10 (of 17 free photos in the article)
-[17:22:00] Visuals 11/72
-[17:22:20] Visuals 21/72
-[17:22:37] Visuals 31/72
-[17:23:04] Visuals 41/72
-[17:23:28] Visuals 51/72
-[17:23:52] Visuals 61/72
-[17:24:04] Scene 67: AI picture has fake writing in it - making a new one
-[17:24:09] Visuals 71/72
-[17:24:12] Visuals for 72/72 scenes - historical film 0, stock video 7, archive photos 13, AI pictures from the script 52, other pictures 0 (AI-made 52)
-[17:24:12] AI-made realistic pictures in the video: 52 scene(s) -> synthetic-content label ON
-[17:24:21] Globe: zoom to Johnstown, Pennsylvania (40.34855556, -78.77508333)
-[17:24:21] Person card: Clara Barton (American Civil War nurse and founder of the American Red Cross (1821–1912))
-[17:25:21] Newspaper clipping: Image 1 Of Southern Standard, 1889-06-15 - Chronicling America, Library of Congress
-[17:25:21] Fact cards: 3
-[17:25:21] Scene clips...
-[17:25:26] Clip 1/72
-[17:27:40] Clip 11/72
-[17:30:08] Clip 21/72
-[17:31:47] Clip 31/72
-[17:33:51] Clip 41/72
-[17:35:19] Clip 51/72
-[17:37:00] Clip 61/72
-[17:39:09] Clip 71/72
-[17:39:29] Music: track.mp3 ['Music: "Dark Fog" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[17:41:50] Sound effects: baby cry, birds chirping, candle flicker, clock ticking, cloth rustle, crackling fire, crashing, crashing wood, creaking wood, crowd applause, crowd murmur, dark drone, distant water, footsteps wood, gavel, heavy rain, horse hooves, ink scratch, murmur, murmur crowd, page turn, pages turning, paper 
-[17:41:52] Final long render...
-[17:53:42] Facts source: Wikipedia 'Flight 19' (17137 chars)
-[17:53:42] Short 1 (vanished, round 1): Flight 19 Mystery (Wikipedia 'Flight 19')
-[17:53:51] Waiting 25s for openai/gpt-oss-120b token budget
-[17:54:18] Fact check: 0 line(s) corrected (89 -> 89 words)
-[17:54:21] Title not backed by the facts: 'Why Flight 19 Vanished' (Title asserts a cause, but facts state cause unknown.)
-[17:54:24] Waiting 36s for openai/gpt-oss-120b token budget
-[17:55:01] Title not backed by the facts: 'What Caused Flight 19 to Vanish?' (Title asserts a cause, but sources state cause unknown)
-[17:55:05] Title not backed by the facts: 'What Led Flight 19 to Vanish?' (Title implies a cause, but facts state cause unknown)
-[17:55:08] Title backed by the facts after rewriting: 'What Caused Flight 19's Disappearance?'
-[17:55:17] Real evidence on scene 2: Five U.S. Navy Grumman TBF-1 Avengers from Escort
-[17:55:17] Real evidence shots: 1 (of 3 free photos in the article)
-[17:55:21] Visuals 1/7
-[17:55:37] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[17:55:37] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[17:57:33] Short ready: short0.mp4 (43.1s, 7 lines, 'What Caused Flight 19's Disappearance?')
-[17:57:36] Facts source: Wikipedia 'Eiffel Tower' (42734 chars)
-[17:57:36] Short 2 (hidden_truth, round 1): Eiffel Tower Worker Deaths (Wikipedia 'Eiffel Tower')
-[17:57:41] Short script (Eiffel Tower Worker Deaths): 108 words - writing again
-[17:57:44] Waiting 30s for openai/gpt-oss-120b token budget
-[17:58:19] JSON broken (Expecting value: line 1 column 1 (char 0)), asking once more
-[17:58:22] Waiting 49s for openai/gpt-oss-120b token budget
-[17:59:17] Waiting 29s for openai/gpt-oss-120b token budget
-[17:59:47] Fact check: 0 line(s) corrected (101 -> 101 words)
-[17:59:51] Title not backed by the facts: 'The Hidden Cost of the Iron Lady' (Implies a hidden cost not mentioned in the facts)
-[17:59:58] Waiting 44s for openai/gpt-oss-120b token budget
-[18:00:43] Title proof found in the article: 'In 2011, the TV show Pricing the Priceless on the National Geographic Channel speculated that a full-size replica of the'
-[18:00:43] Title backed by the facts after rewriting: 'What Is the True Cost of the Iron Lady?'
-[18:00:52] Real evidence on scene 6: Eiffel tower by Loki
-[18:00:53] Real evidence on scene 1: Georges Garen embrasement tour Eiffel
-[18:00:53] Real evidence shots: 2 (of 26 free photos in the article)
-[18:00:58] Commons film skip File:Eiffel Tower lift.ogv: could not convert string to float: 'N/A'
-[18:00:58] Commons film skip File:Eiffel Tower lift - mute.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:00:58] Commons film skip File:Eiffel Tower, Paris 2022.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:00:58] Commons film skip File:Eiffel tower 141853 1.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:00:59] Commons film skip File:Eiffel Tower shortly before the New Year.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:00:59] Commons film skip File:Eiffel Tower 3 2013-07-02.ogv: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:00:59] Commons film skip File:Sunset on Eiffel Tower in Paris - Vimeo.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:00:59] Commons film skip File:The Eiffel Tower shone with the colours of the European Union.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:00:59] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (f0205953-'
-[18:00:59] Cloudflare daily free limit reached - no more AI pictures today
-[18:01:00] Visuals 1/7
-[18:01:07] Visuals for 7/7 scenes - historical film 0, stock video 3, archive photos 2, AI pictures from the script 0, other pictures 2 (AI-made 0)
-[18:01:07] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[18:02:16] Short ready: short1.mp4 (44.4s, 7 lines, 'What Is the True Cost of the Iron Lady?')
-[18:02:17] Facts source: Wikipedia 'United Nations Convention Against Torture' (10520 chars)
-[18:02:17] Short 3 (on_this_day, round 1): United Nations Convention Against Torture (Wikipedia 'United Nations Convention Against Torture')
-[18:02:24] Waiting 17s for openai/gpt-oss-120b token budget
-[18:02:45] Fact fix line 5: Incorrect number of UN members not party
-[18:02:45] Fact check: 1 line(s) corrected (88 -> 88 words)
-[18:02:48] Title not backed by the facts: 'The Day Humanity Said No to Torture' (Implies a single day humanity collectively rejected torture, which the facts do not state.)
-[18:02:51] Waiting 36s for openai/gpt-oss-120b token budget
-[18:03:28] Title backed by the facts after rewriting: 'What Happened on the International Day Against Torture?'
-[18:03:36] No free-licence photos in the article - no real evidence shots
-[18:03:40] Visuals 1/7
-[18:04:01] Commons film skip File:Rotating Wikipedia globe icon.ogv: could not convert string to float: 'N/A'
-[18:04:02] Commons film skip File:Wikipedia Globe Spinning Stereoscopic.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:04:02] Commons film skip File:BlackMarble 2016 rotating globe at night.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:04:02] Commons film skip File:HoloGlobe- Sea Surface Temperature Anomaly on a Globe (SVS1278).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[18:04:10] Visuals for 7/7 scenes - historical film 4, stock video 1, archive photos 1, AI pictures from the script 0, other pictures 1 (AI-made 0)
-[18:04:10] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[18:05:06] Short ready: short2.mp4 (39.3s, 7 lines, 'What Happened on the International Day Against Torture?')
-[18:05:07] Long video ready: 8.4 min, 3 shorts
-[18:05:14] Uploaded https://youtu.be/aB6MyuFUlWg (public)
-[18:05:17] Thumbnail set
-[18:05:18] Subtitles (CC) uploaded
-[18:05:18] Added to playlist 'Nights That Shook America'
-[18:05:19] Comment posted: Did you know someone survived the flood after being declared dead?
-[18:05:21] Uploaded https://youtu.be/dChqeHrGEUE (private, publishes 2026-12-10T18:30:00Z)
-[18:05:21] Short 'What Caused Flight 19's Disappearance?' goes public 2026-12-10T18:30:00Z (18:30 UK time)
-[18:05:24] Uploaded https://youtu.be/uIZhPnqlICo (private, publishes 2026-12-10T21:30:00Z)
-[18:05:24] Short 'What Is the True Cost of the Iron Lady?' goes public 2026-12-10T21:30:00Z (21:30 UK time)
-[18:05:27] Uploaded https://youtu.be/4oYFkoAIKk8 (private, publishes 2026-12-11T00:30:00Z)
-[18:05:27] Short 'What Happened on the International Day Against Torture?' goes public 2026-12-11T00:30:00Z (00:30 UK time)
-[18:05:38] Old videos' audio language set to 'en': 20 changed, 54 left for the next runs
+[18:39:13] Shorts-only day - documentaries are made on Monday, Thursday
+[18:39:13] Music: track.mp3 ['Music: "Echoes of Time v2" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[18:39:19] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[18:39:22] AI writer ok: groq openai/gpt-oss-120b
+[18:39:22] Facts source: Wikipedia 'Iroquois Theatre fire' (30231 chars)
+[18:39:22] Short 1 (strange_accident, round 1): Iroquois Theatre Fire (Wikipedia 'Iroquois Theatre fire')
+[18:39:29] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
+[18:39:32] Waiting 31s for openai/gpt-oss-120b token budget
+[18:40:08] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
+[18:40:11] Waiting 25s for openai/gpt-oss-120b token budget
+[18:40:41] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
+[18:40:41] Short (strange_accident) failed: no usable Short script for Iroquois Theatre Fire
+[18:40:48] Facts source: Wikipedia 'Villisca axe murders' (12686 chars)
+[18:40:48] Short 1 (one_night, round 1): Villisca Axe Murders Night (Wikipedia 'Villisca axe murders')
+[18:40:51] Waiting 46s for openai/gpt-oss-120b token budget
+[18:41:41] Short script (Villisca Axe Murders Night): no loop ending - writing again
+[18:41:47] Short script (Villisca Axe Murders Night): no loop ending - writing again
+[18:41:50] Waiting 51s for openai/gpt-oss-120b token budget
+[18:42:47] Waiting 16s for openai/gpt-oss-120b token budget
+[18:43:06] Fact fix line 1: Invented detail about victims being crammed on the floor; not supported by sources.
+[18:43:06] Fact check: 1 line(s) corrected (92 -> 92 words)
+[18:43:10] Title not backed by the facts: 'The Night Villisca’s Silent House Turned Deadly' (Implies the house was 'silent', a detail not stated in the facts.)
+[18:43:13] Waiting 41s for openai/gpt-oss-120b token budget
+[18:43:54] Title not backed by the facts: 'What Made Villisca’s House Deadly One Night?' (Title implies a cause for the house being deadly, which the facts do not confirm.)
+[18:43:58] Title backed by the facts after rewriting: 'What Happened at Villisca’s House One Night?'
+[18:44:05] Real evidence on scene 1: Josiah B. and Sara Moore House , This is an image
+[18:44:06] Real evidence on scene 3: The day book. (Chicago, Ill.), June
+[18:44:06] Real evidence shots: 2 (of 2 free photos in the article)
+[18:44:10] Visuals 1/7
+[18:44:21] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[18:44:21] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[18:46:31] Short ready: short0.mp4 (36.2s, 7 lines, 'What Happened at Villisca’s House One Night?')
+[18:46:33] Facts source: Wikipedia 'Caher Mountain (Kerry)' (1699 chars)
+[18:46:33] Short 2 (vanished, round 1): The Vanished Village of Caher (Wikipedia 'Caher Mountain (Kerry)')
+[18:46:38] Short script (The Vanished Village of Caher): main claim not found in the facts - writing again
+[18:46:49] Waiting 45s for openai/gpt-oss-120b token budget
+[18:47:36] Fact check: 0 line(s) corrected (93 -> 93 words)
+[18:47:40] Title not backed by the facts: 'What Secrets Lie on Caher's Summit?' (Title implies "secrets" which the source facts do not mention.)
+[18:47:43] Title not backed by the facts: 'What Lies on Caher's Summit?' (Title implies a specific feature on the summit not mentioned in facts)
+[18:47:47] Title not backed by the facts: 'What Is Found at Caher's Summit?' (Title implies a specific finding at the summit not mentioned in the facts)
+[18:47:51] Title not backed by the facts: 'What Lies at the Summit of Ireland’s Third-Highest Peak?' (The title asks what lies at the summit, but the source facts never describe the summit's features.)
+[18:47:51] Short (vanished) failed: title could not be backed by the facts - not uploading: 'What Makes Ireland’s Third-Highest Peak Unique?'
+[18:47:56] Facts source: Wikipedia 'William Desmond Taylor' (19000 chars)
+[18:47:56] Short 2 (hidden_truth, round 1): William Desmond Taylor Murder (Wikipedia 'William Desmond Taylor')
+[18:47:59] Waiting 35s for openai/gpt-oss-120b token budget
+[18:48:38] Short script (William Desmond Taylor Murder): no loop ending - writing again
+[18:48:41] Waiting 21s for openai/gpt-oss-120b token budget
+[18:49:08] Waiting 40s for openai/gpt-oss-120b token budget
+[18:49:50] Fact check: 0 line(s) corrected (87 -> 87 words)
+[18:49:54] Title not backed by the facts: 'The Secret Behind a Hollywood Murder' (Title claims a 'secret' about the murder, but facts state the case remains unsolved.)
+[18:49:58] Title backed by the facts after rewriting: 'What Remains Unknown About Hollywood's 1922 Murder?'
+[18:50:05] Real evidence on scene 5: Mary Miles Minter
+[18:50:06] Real evidence on scene 3: Mabel Normand
+[18:50:06] Real evidence shots: 2 (of 6 free photos in the article)
+[18:50:10] Visuals 1/8
+[18:50:29] Visuals for 8/8 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[18:50:29] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[18:52:41] Short ready: short1.mp4 (38.1s, 8 lines, 'What Remains Unknown About Hollywood's 1922 Murder?')
+[18:52:41] Facts source: Wikipedia 'Siege of Kimberley' (22670 chars)
+[18:52:41] Short 3 (on_this_day, round 1): Siege of Kimberley (Wikipedia 'Siege of Kimberley')
+[18:52:47] Waiting 27s for openai/gpt-oss-120b token budget
+[18:53:17] Fact fix line 6: inaccurate timing of bombardment and fight start
+[18:53:17] Fact check: 1 line(s) corrected (95 -> 95 words)
+[18:53:21] Title not backed by the facts: 'The Siege That Turned Diamonds to Dust' (Implies the siege destroyed the diamonds, which the facts do not state.)
+[18:53:27] Waiting 46s for openai/gpt-oss-120b token budget
+[18:54:14] Title proof found in the article: 'The Boers shelled the town with their superior artillery in an attempt to force the garrison to capitulate. Engineers of'
+[18:54:14] Title backed by the facts after rewriting: 'What Threatened Kimberley's Diamond Mines?'
+[18:54:23] Real evidence on scene 5: Field Marshal Sir John French
+[18:54:23] Real evidence on scene 2: Le Rire issue - - cph.3b48494
+[18:54:23] Real evidence shots: 2 (of 5 free photos in the article)
+[18:54:30] Visuals 1/7
+[18:54:44] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[18:54:44] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[18:57:35] Short ready: short2.mp4 (44.3s, 7 lines, 'What Threatened Kimberley's Diamond Mines?')
+[18:57:36] Shorts ready: 3
+[18:57:38] Uploaded https://youtu.be/u1iLYb2emFw (private, publishes 2026-12-11T19:30:00Z)
+[18:57:38] Short 'What Happened at Villisca’s House One Night?' goes public 2026-12-11T19:30:00Z (19:30 UK time)
+[18:57:40] Uploaded https://youtu.be/EGzstkAGwmY (private, publishes 2026-12-11T22:00:00Z)
+[18:57:40] Short 'What Remains Unknown About Hollywood's 1922 Murder?' goes public 2026-12-11T22:00:00Z (22:00 UK time)
+[18:57:42] Uploaded https://youtu.be/hhkRQFlmpks (private, publishes 2026-12-12T00:30:00Z)
+[18:57:42] Short 'What Threatened Kimberley's Diamond Mines?' goes public 2026-12-12T00:30:00Z (00:30 UK time)
+[18:57:51] Old videos' audio language set to 'en': 20 changed, 34 left for the next runs
