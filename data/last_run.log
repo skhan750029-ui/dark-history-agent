@@ -1,82 +1,68 @@
-[18:39:13] Shorts-only day - documentaries are made on Monday, Thursday
-[18:39:13] Music: track.mp3 ['Music: "Echoes of Time v2" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[18:39:19] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[18:39:22] AI writer ok: groq openai/gpt-oss-120b
-[18:39:22] Facts source: Wikipedia 'Iroquois Theatre fire' (30231 chars)
-[18:39:22] Short 1 (strange_accident, round 1): Iroquois Theatre Fire (Wikipedia 'Iroquois Theatre fire')
-[18:39:29] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
-[18:39:32] Waiting 31s for openai/gpt-oss-120b token budget
-[18:40:08] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
-[18:40:11] Waiting 25s for openai/gpt-oss-120b token budget
-[18:40:41] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
-[18:40:41] Short (strange_accident) failed: no usable Short script for Iroquois Theatre Fire
-[18:40:48] Facts source: Wikipedia 'Villisca axe murders' (12686 chars)
-[18:40:48] Short 1 (one_night, round 1): Villisca Axe Murders Night (Wikipedia 'Villisca axe murders')
-[18:40:51] Waiting 46s for openai/gpt-oss-120b token budget
-[18:41:41] Short script (Villisca Axe Murders Night): no loop ending - writing again
-[18:41:47] Short script (Villisca Axe Murders Night): no loop ending - writing again
-[18:41:50] Waiting 51s for openai/gpt-oss-120b token budget
-[18:42:47] Waiting 16s for openai/gpt-oss-120b token budget
-[18:43:06] Fact fix line 1: Invented detail about victims being crammed on the floor; not supported by sources.
-[18:43:06] Fact check: 1 line(s) corrected (92 -> 92 words)
-[18:43:10] Title not backed by the facts: 'The Night Villisca’s Silent House Turned Deadly' (Implies the house was 'silent', a detail not stated in the facts.)
-[18:43:13] Waiting 41s for openai/gpt-oss-120b token budget
-[18:43:54] Title not backed by the facts: 'What Made Villisca’s House Deadly One Night?' (Title implies a cause for the house being deadly, which the facts do not confirm.)
-[18:43:58] Title backed by the facts after rewriting: 'What Happened at Villisca’s House One Night?'
-[18:44:05] Real evidence on scene 1: Josiah B. and Sara Moore House , This is an image
-[18:44:06] Real evidence on scene 3: The day book. (Chicago, Ill.), June
-[18:44:06] Real evidence shots: 2 (of 2 free photos in the article)
-[18:44:10] Visuals 1/7
-[18:44:21] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[18:44:21] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[18:46:31] Short ready: short0.mp4 (36.2s, 7 lines, 'What Happened at Villisca’s House One Night?')
-[18:46:33] Facts source: Wikipedia 'Caher Mountain (Kerry)' (1699 chars)
-[18:46:33] Short 2 (vanished, round 1): The Vanished Village of Caher (Wikipedia 'Caher Mountain (Kerry)')
-[18:46:38] Short script (The Vanished Village of Caher): main claim not found in the facts - writing again
-[18:46:49] Waiting 45s for openai/gpt-oss-120b token budget
-[18:47:36] Fact check: 0 line(s) corrected (93 -> 93 words)
-[18:47:40] Title not backed by the facts: 'What Secrets Lie on Caher's Summit?' (Title implies "secrets" which the source facts do not mention.)
-[18:47:43] Title not backed by the facts: 'What Lies on Caher's Summit?' (Title implies a specific feature on the summit not mentioned in facts)
-[18:47:47] Title not backed by the facts: 'What Is Found at Caher's Summit?' (Title implies a specific finding at the summit not mentioned in the facts)
-[18:47:51] Title not backed by the facts: 'What Lies at the Summit of Ireland’s Third-Highest Peak?' (The title asks what lies at the summit, but the source facts never describe the summit's features.)
-[18:47:51] Short (vanished) failed: title could not be backed by the facts - not uploading: 'What Makes Ireland’s Third-Highest Peak Unique?'
-[18:47:56] Facts source: Wikipedia 'William Desmond Taylor' (19000 chars)
-[18:47:56] Short 2 (hidden_truth, round 1): William Desmond Taylor Murder (Wikipedia 'William Desmond Taylor')
-[18:47:59] Waiting 35s for openai/gpt-oss-120b token budget
-[18:48:38] Short script (William Desmond Taylor Murder): no loop ending - writing again
-[18:48:41] Waiting 21s for openai/gpt-oss-120b token budget
-[18:49:08] Waiting 40s for openai/gpt-oss-120b token budget
-[18:49:50] Fact check: 0 line(s) corrected (87 -> 87 words)
-[18:49:54] Title not backed by the facts: 'The Secret Behind a Hollywood Murder' (Title claims a 'secret' about the murder, but facts state the case remains unsolved.)
-[18:49:58] Title backed by the facts after rewriting: 'What Remains Unknown About Hollywood's 1922 Murder?'
-[18:50:05] Real evidence on scene 5: Mary Miles Minter
-[18:50:06] Real evidence on scene 3: Mabel Normand
-[18:50:06] Real evidence shots: 2 (of 6 free photos in the article)
-[18:50:10] Visuals 1/8
-[18:50:29] Visuals for 8/8 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[18:50:29] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[18:52:41] Short ready: short1.mp4 (38.1s, 8 lines, 'What Remains Unknown About Hollywood's 1922 Murder?')
-[18:52:41] Facts source: Wikipedia 'Siege of Kimberley' (22670 chars)
-[18:52:41] Short 3 (on_this_day, round 1): Siege of Kimberley (Wikipedia 'Siege of Kimberley')
-[18:52:47] Waiting 27s for openai/gpt-oss-120b token budget
-[18:53:17] Fact fix line 6: inaccurate timing of bombardment and fight start
-[18:53:17] Fact check: 1 line(s) corrected (95 -> 95 words)
-[18:53:21] Title not backed by the facts: 'The Siege That Turned Diamonds to Dust' (Implies the siege destroyed the diamonds, which the facts do not state.)
-[18:53:27] Waiting 46s for openai/gpt-oss-120b token budget
-[18:54:14] Title proof found in the article: 'The Boers shelled the town with their superior artillery in an attempt to force the garrison to capitulate. Engineers of'
-[18:54:14] Title backed by the facts after rewriting: 'What Threatened Kimberley's Diamond Mines?'
-[18:54:23] Real evidence on scene 5: Field Marshal Sir John French
-[18:54:23] Real evidence on scene 2: Le Rire issue - - cph.3b48494
-[18:54:23] Real evidence shots: 2 (of 5 free photos in the article)
-[18:54:30] Visuals 1/7
-[18:54:44] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[18:54:44] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[18:57:35] Short ready: short2.mp4 (44.3s, 7 lines, 'What Threatened Kimberley's Diamond Mines?')
-[18:57:36] Shorts ready: 3
-[18:57:38] Uploaded https://youtu.be/u1iLYb2emFw (private, publishes 2026-12-11T19:30:00Z)
-[18:57:38] Short 'What Happened at Villisca’s House One Night?' goes public 2026-12-11T19:30:00Z (19:30 UK time)
-[18:57:40] Uploaded https://youtu.be/EGzstkAGwmY (private, publishes 2026-12-11T22:00:00Z)
-[18:57:40] Short 'What Remains Unknown About Hollywood's 1922 Murder?' goes public 2026-12-11T22:00:00Z (22:00 UK time)
-[18:57:42] Uploaded https://youtu.be/hhkRQFlmpks (private, publishes 2026-12-12T00:30:00Z)
-[18:57:42] Short 'What Threatened Kimberley's Diamond Mines?' goes public 2026-12-12T00:30:00Z (00:30 UK time)
-[18:57:51] Old videos' audio language set to 'en': 20 changed, 34 left for the next runs
+[17:18:17] Shorts-only day - documentaries are made on Monday, Thursday
+[17:18:17] Music: track.mp3 ['Music: "Lightless Dawn" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[17:18:25] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[17:18:28] AI writer ok: groq openai/gpt-oss-120b
+[17:18:28] Facts source: Wikipedia 'Ourang Medan' (9541 chars)
+[17:18:28] Short 1 (vanished, round 1): Ourang Medan Mystery (Wikipedia 'Ourang Medan')
+[17:18:34] Short script (Ourang Medan Mystery): main claim not found in the facts - writing again
+[17:18:37] Waiting 29s for openai/gpt-oss-120b token budget
+[17:19:13] Waiting 28s for openai/gpt-oss-120b token budget
+[17:19:43] Fact check: 0 line(s) corrected (94 -> 94 words)
+[17:19:47] Title not backed by the facts: 'The SOS That Consumed a Ghost Ship' (Implies the SOS caused the ship's destruction, which the facts do not state.)
+[17:19:50] Title backed by the facts after rewriting: 'What Happened After the SOS of the Ourang Medan?'
+[17:19:57] No free-licence photos in the article - no real evidence shots
+[17:20:01] Visuals 1/7
+[17:20:32] Visuals for 7/7 scenes - historical film 2, stock video 0, archive photos 0, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[17:20:32] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[17:23:05] Short ready: short0.mp4 (38.5s, 7 lines, 'What Happened After the SOS of the Ourang Medan?')
+[17:23:08] Facts source: Wikipedia 'Sultana (steamboat)' (21040 chars)
+[17:23:08] Short 2 (strange_accident, round 1): Sultana Steamboat Disaster (Wikipedia 'Sultana (steamboat)')
+[17:23:15] Short script (Sultana Steamboat Disaster): main claim not found in the facts - writing again
+[17:23:18] Waiting 32s for openai/gpt-oss-120b token budget
+[17:23:54] Short script (Sultana Steamboat Disaster): main claim not found in the facts - writing again
+[17:23:56] Waiting 39s for openai/gpt-oss-120b token budget
+[17:24:40] Short script (Sultana Steamboat Disaster): main claim not found in the facts - writing again
+[17:24:40] Short (strange_accident) failed: no usable Short script for Sultana Steamboat Disaster
+[17:24:45] Facts source: Wikipedia 'Koh-i-Noor' (28377 chars)
+[17:24:45] Short 2 (hidden_truth, round 1): Koh-i-Noor Curse (Wikipedia 'Koh-i-Noor')
+[17:24:47] Waiting 45s for openai/gpt-oss-120b token budget
+[17:25:40] Waiting 23s for openai/gpt-oss-120b token budget
+[17:26:07] Fact fix line 0: invented detail about killing men
+[17:26:07] Fact fix line 1: incorrect date and phrasing of Nader Shah's looting
+[17:26:07] Fact fix line 3: misstated timing of Prince Albert's order
+[17:26:07] Fact check: 3 line(s) corrected (84 -> 85 words)
+[17:26:10] Waiting 36s for openai/gpt-oss-120b token budget
+[17:26:46] Title not backed by the facts: 'The Curse Behind the Imperial Diamond' (Title asserts a curse as fact, but source only mentions rumors)
+[17:26:49] Title backed by the facts after rewriting: 'Is the Koh-i-Noor Really Cursed?'
+[17:26:58] Real evidence on scene 1: Nadir Shah on the Peacock Throne after his defeat
+[17:26:58] Real evidence on scene 3: Replica of the Koh-i-Noor
+[17:26:58] Real evidence shots: 2 (of 8 free photos in the article)
+[17:27:00] Visuals 1/6
+[17:27:06] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
+[17:27:06] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
+[17:29:19] Short ready: short1.mp4 (36.8s, 6 lines, 'Is the Koh-i-Noor Really Cursed?')
+[17:29:19] Short (one_night): no new topic found
+[17:29:21] Facts source: Wikipedia 'Clapham Junction rail crash' (8702 chars)
+[17:29:21] Short 3 (on_this_day, round 1): Clapham Junction rail crash (Wikipedia 'Clapham Junction rail crash')
+[17:29:30] Waiting 23s for openai/gpt-oss-120b token budget
+[17:29:55] Fact fix line 0: Location misrepresented; crash occurred just south of the station, not at the station.
+[17:29:55] Fact fix line 1: Cause oversimplified; signal failure was due to a wiring fault, not a green aspect staying green.
+[17:29:55] Fact fix line 2: Sequence inaccurate; driver stopped at the next signal after seeing a red, not at the red itself.
+[17:29:55] Fact fix line 3: Details about platform not supported; wreckage did not reach the platform.
+[17:29:55] Fact fix line 6: Nonsensical fragment; no factual basis.
+[17:29:55] Fact check: 5 line(s) corrected (96 -> 106 words)
+[17:29:58] Waiting 37s for openai/gpt-oss-120b token budget
+[17:30:46] Real evidence on scene 4: Clearing up after the December 1988 crash west
+[17:30:46] Real evidence shots: 1 (of 2 free photos in the article)
+[17:30:49] Visuals 1/7
+[17:30:59] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[17:30:59] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[17:34:43] Short ready: short2.mp4 (44.3s, 7 lines, 'The Signal That Turned a Morning Into Tragedy')
+[17:34:44] Shorts ready: 3
+[17:34:46] Uploaded https://youtu.be/9FiIjRtEIQA (private, publishes 2026-12-12T18:00:00Z)
+[17:34:46] Short 'What Happened After the SOS of the Ourang Medan?' goes public 2026-12-12T18:00:00Z (18:00 UK time)
+[17:34:47] Uploaded https://youtu.be/S6iOzthcxtw (private, publishes 2026-12-12T21:15:00Z)
+[17:34:47] Short 'Is the Koh-i-Noor Really Cursed?' goes public 2026-12-12T21:15:00Z (21:15 UK time)
+[17:34:49] Uploaded https://youtu.be/Wu-NqKOngbA (private, publishes 2026-12-13T00:30:00Z)
+[17:34:49] Short 'The Signal That Turned a Morning Into Tragedy' goes public 2026-12-13T00:30:00Z (00:30 UK time)
+[17:34:56] Old videos' audio language set to 'en': 20 changed, 14 left for the next runs
