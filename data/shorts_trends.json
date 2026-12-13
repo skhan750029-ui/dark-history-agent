@@ -1,140 +1,164 @@
 {
- "week": "2026-W49",
- "date": "2026-12-06",
+ "week": "2026-W50",
+ "date": "2026-12-13",
  "style_weights": {
-  "on_this_day": 0.54,
-  "vanished": 0.86,
-  "strange_accident": 0.64,
-  "one_night": 0.75,
-  "hidden_truth": 1.0
+  "on_this_day": 0.52,
+  "vanished": 0.64,
+  "strange_accident": 0.45,
+  "one_night": 1.0,
+  "hidden_truth": 0.75
  },
  "title_patterns": [
   "The ___ ___ ___",
-  "Why ___ ___ ___",
-  "___: The ___ ___ ___",
-  "___ ___: ___ ___"
+  "___ ___ #shorts",
+  "___’s ___ ___ ___",
+  "___ ___ ___: The ___ ___"
  ],
  "shape": {
-  "median_words": 10,
-  "median_chars": 53,
-  "question_pct": 5,
-  "number_pct": 15,
+  "median_words": 9,
+  "median_chars": 51,
+  "question_pct": 0,
+  "number_pct": 25,
   "you_pct": 0,
   "starts_the_pct": 15,
   "starts_why_how_what_pct": 0,
-  "caps_word_pct": 10
+  "caps_word_pct": 15
  },
  "story_kinds": [
   [
    "crime case / trial",
-   9
+   7
   ],
   [
    "murder / killer",
-   2
-  ],
-  [
-   "disappearance",
-   2
+   4
   ],
   [
    "mystery / unexplained",
    2
   ],
   [
+   "disappearance",
+   1
+  ],
+  [
    "war / soldiers",
-   2
+   1
   ]
  ],
  "story_notes": [
-  "Stories that reveal a hidden, shocking fact behind a familiar subject perform best.",
-  "Explaining the mysterious origins or dark twists of well‑known events or items captures attention.",
-  "Combining a notable name with a stark descriptor of tragedy or secrecy draws viewers in."
+  "Fast‑paced, visually‑driven narratives with a shocking hook work best.",
+  "Brief, platform‑specific tags and a clear crime focus attract short‑form viewers.",
+  "Personalized intrigue—naming a suspect or victim—drives curiosity."
  ],
  "own_styles": {
   "vanished": {
-   "n": 6,
-   "avg": 193,
+   "n": 10,
+   "avg": 128,
    "best": "What Vanished Over the Atlantic"
   },
   "strange_accident": {
-   "n": 5,
-   "avg": 211,
+   "n": 10,
+   "avg": 116,
    "best": "What Shattered Siberian Forest in 1908?"
   },
   "on_this_day": {
-   "n": 3,
-   "avg": 179,
+   "n": 6,
+   "avg": 133,
    "best": "What Tragedy Struck the Who's 1979 Concert?"
   },
   "one_night": {
-   "n": 5,
-   "avg": 202,
-   "best": "What Crushed the Unsinkable Night?"
+   "n": 9,
+   "avg": 255,
+   "best": "When the Coal Tip Became a Killer Avalanche"
   },
   "hidden_truth": {
-   "n": 4,
-   "avg": 104,
+   "n": 9,
+   "avg": 54,
    "best": "The Night the River Steamer Became an Inferno"
   }
  },
  "own_question_vs_statement": {
-  "question_avg": 180,
-  "statement_avg": 183
+  "question_avg": 103,
+  "statement_avg": 178
  },
  "top": [
   {
    "title": "Only Murders in London | Official Trailer | Hulu",
    "channel": "Hulu",
-   "views": 26263524,
+   "views": 26324871,
    "seconds": 145,
    "style": "other",
    "id": "Pqb80zv19V4"
   },
   {
-   "title": "The Dark Secret of the \"Father of Gynecology\" #history",
-   "channel": "The History Girl",
-   "views": 854956,
-   "seconds": 26,
-   "style": "hidden_truth",
-   "id": "O54iyVMqhRM"
-  },
-  {
    "title": "American Soldiers Turned Super Bazookas Into Tank Traps #shorts | Dark History",
    "channel": "Dark History",
-   "views": 755297,
+   "views": 967970,
    "seconds": 6,
    "style": "hidden_truth",
    "id": "WgZMY0z_QSY"
   },
   {
-   "title": "Nokia phone आखिर बर्बाद कैसे हुआ | #nokia #shortsfeed #shorts #darkhistory #trending",
-   "channel": "Kaala Itihas-1",
-   "views": 600727,
-   "seconds": 149,
-   "style": "other",
-   "id": "Oz3ky--BxZ0"
+   "title": "The Dark Secret of the \"Father of Gynecology\" #history",
+   "channel": "The History Girl",
+   "views": 881075,
+   "seconds": 26,
+   "style": "hidden_truth",
+   "id": "O54iyVMqhRM"
   },
   {
-   "title": "War Sayings We Still Use Today and Their Dark Origins #idioms #wordorigins #history",
-   "channel": "Why We Say It",
-   "views": 238117,
-   "seconds": 84,
+   "title": "Bali nayak khel 👀👀🙊 #odisa #darkhistory #culture #religion",
+   "channel": "Sahilsstory",
+   "views": 448442,
+   "seconds": 40,
    "style": "other",
-   "id": "0SZSzuJhIn4"
+   "id": "brBIAcVkW0U"
+  },
+  {
+   "title": "Youth Pastor Pleads for Mercy After Attempted Murder of His Family | Court Cam | Crime 360 #shorts",
+   "channel": "Crime 360",
+   "views": 425640,
+   "seconds": 180,
+   "style": "other",
+   "id": "ReeaaGbtIk8"
+  },
+  {
+   "title": "2026 का अब तक का सबसे बड़ा दर्दनाक केस | Crime Patrol | क्राइमपेट्रोल | New Episode | #2026",
+   "channel": "Dark Files Hindi",
+   "views": 406495,
+   "seconds": 46,
+   "style": "other",
+   "id": "LvUFUNCwelQ"
+  },
+  {
+   "title": "History’s Greatest Mystery: 1177 BCE the Year the World Went Dark 👀",
+   "channel": "Today I Learned Science",
+   "views": 250627,
+   "seconds": 170,
+   "style": "other",
+   "id": "ltgGHdORI2A"
   },
   {
    "title": "GTA 6's True Crime Podcast Covers Up A GTA 5 Murder",
    "channel": "Critical Geek",
-   "views": 221400,
+   "views": 224099,
    "seconds": 117,
    "style": "other",
    "id": "c8aPlewc3N8"
   },
   {
+   "title": "Real Crime Stories, Police Bodycam & True Crime",
+   "channel": "𝐂𝐑𝐈𝐌𝐄𝐍 𝐄𝐍 𝐄𝐋 𝐎𝐄𝐒𝐓𝐄",
+   "views": 187322,
+   "seconds": 28,
+   "style": "other",
+   "id": "wG9MhrrQKOA"
+  },
+  {
    "title": "Thanksgiving’s Dark Truth 🇺🇸😥💔  #facts #history  #thanksgiving",
    "channel": "Unbroken Legacy",
-   "views": 167638,
+   "views": 168358,
    "seconds": 180,
    "style": "hidden_truth",
    "id": "uB1X629HvE8"
@@ -142,106 +166,82 @@
   {
    "title": "The Most Disturbing Detail in the Tara Grinstead Case 😨",
    "channel": "Shawn Ryan Show",
-   "views": 141505,
+   "views": 142452,
    "seconds": 58,
    "style": "other",
    "id": "loXmyZV_B5U"
   },
   {
-   "title": "Woman Who Fooled an Entire Town #HorrorStories #CreepyStories #horror  #HorrorShorts #DarkHistory",
-   "channel": "DARK LOGS ",
-   "views": 102419,
-   "seconds": 94,
+   "title": "Chinese Man Pushes Japanese Teen to Her Death at Tokyo Train Station",
+   "channel": "Dark Asia with Megan",
+   "views": 141495,
+   "seconds": 136,
    "style": "other",
-   "id": "kn95DXsd0nI"
+   "id": "9RhpCXFa_WM"
   },
   {
-   "title": "Stolen Brides: The Dark Reality of Medieval Marriage #medieval #history #historyfacts",
-   "channel": "History with Amy",
-   "views": 98056,
-   "seconds": 172,
+   "title": "Courtroom Victory for #LindsayClancy Defense",
+   "channel": "Nancy Grace",
+   "views": 130848,
+   "seconds": 29,
    "style": "other",
-   "id": "_clHpG1UxEY"
+   "id": "1DqVKP4InEw"
   },
   {
-   "title": "इंदिरा गांधी के बाद 1984 में क्या हुआ था? | Dark History of 1984 #shorts",
-   "channel": "NextGen Known",
-   "views": 94398,
-   "seconds": 56,
+   "title": "The killer left something behind….",
+   "channel": "Heart Starts Pounding w/ Kaelyn Moore",
+   "views": 127002,
+   "seconds": 100,
    "style": "hidden_truth",
-   "id": "deDjJn0JhnQ"
+   "id": "N6yHz_R5PpY"
+  },
+  {
+   "title": "Wardaat Kisi Aur Ki, Ilzaam Mere Sar! | Crime Files Podcast",
+   "channel": "Crime Files Podcast",
+   "views": 126299,
+   "seconds": 179,
+   "style": "other",
+   "id": "UBwysEuz2-Y"
   },
   {
    "title": "BREAKING: Four Missing Women's Remains Identified at Michigan Home #crimejunkies #breakingnews",
    "channel": "Crime Junkie",
-   "views": 89131,
+   "views": 124408,
    "seconds": 169,
    "style": "vanished",
    "id": "RUgQ5NfU1HE"
   },
   {
+   "title": "Жуткое дело Эдуарда Селезнева #детектив #трукрайм #shorts",
+   "channel": "Запретное досье",
+   "views": 109276,
+   "seconds": 177,
+   "style": "other",
+   "id": "lUfYDwJTDqI"
+  },
+  {
+   "title": "Stolen Brides: The Dark Reality of Medieval Marriage #medieval #history #historyfacts",
+   "channel": "History with Amy",
+   "views": 104410,
+   "seconds": 172,
+   "style": "other",
+   "id": "_clHpG1UxEY"
+  },
+  {
+   "title": "Woman Who Fooled an Entire Town #HorrorStories #CreepyStories #horror  #HorrorShorts #DarkHistory",
+   "channel": "DARK LOGS ",
+   "views": 103126,
+   "seconds": 94,
+   "style": "other",
+   "id": "kn95DXsd0nI"
+  },
+  {
    "title": "Sam Sheppard Was Exhumed 27 Years After His Death",
    "channel": "History, Mystery, and Horror",
-   "views": 84579,
+   "views": 101634,
    "seconds": 180,
    "style": "other",
    "id": "HKstImtq-SY"
-  },
-  {
-   "title": "Makayla Settles Case Update",
-   "channel": "Annie Elise",
-   "views": 64151,
-   "seconds": 95,
-   "style": "other",
-   "id": "MMvcQqpyc50"
-  },
-  {
-   "title": "Kentucky’s Oldest Missing Child Case - Still Unsolved",
-   "channel": "Scary Mysteries",
-   "views": 57991,
-   "seconds": 69,
-   "style": "vanished",
-   "id": "MH9snH_1aqQ"
-  },
-  {
-   "title": "The Missed Lead That Could Have Solved Her Case Sooner",
-   "channel": "Ashleigh Banfield x Drop Dead Serious",
-   "views": 54423,
-   "seconds": 147,
-   "style": "other",
-   "id": "y0MKN5eXGY8"
-  },
-  {
-   "title": "this true crime case keeps me up at night, so I wrote a song about it",
-   "channel": "SKYND",
-   "views": 54037,
-   "seconds": 21,
-   "style": "one_night",
-   "id": "VPVopGgge8I"
-  },
-  {
-   "title": "மணமகள் அறையில் நடந்த திடுக்கிடும் சம்பவம்| Kutrairivu Crime Dairies தமிழ் Crime News",
-   "channel": "Kutra Pirivu - Crime Diaries",
-   "views": 52861,
-   "seconds": 172,
-   "style": "other",
-   "id": "CbqlI6At1ZQ"
-  },
-  {
-   "title": "King Leopold II: The Dark History of Congo's Forgotten Millions #shorts #history #usa",
-   "channel": "Educational History Video ",
-   "views": 47067,
-   "seconds": 11,
-   "style": "hidden_truth",
-   "id": "acndwzEfAkg"
-  },
-  {
-   "title": "New Crime Patrol | Crime Patrol | Latest Episode | #trending #2026short",
-   "channel": "ADMD Crime Track",
-   "views": 46842,
-   "seconds": 47,
-   "style": "other",
-   "id": "j8-huGPngK0"
   }
  ]
 }

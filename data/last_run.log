@@ -1,68 +1,56 @@
-[17:18:17] Shorts-only day - documentaries are made on Monday, Thursday
-[17:18:17] Music: track.mp3 ['Music: "Lightless Dawn" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[17:18:25] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[17:18:28] AI writer ok: groq openai/gpt-oss-120b
-[17:18:28] Facts source: Wikipedia 'Ourang Medan' (9541 chars)
-[17:18:28] Short 1 (vanished, round 1): Ourang Medan Mystery (Wikipedia 'Ourang Medan')
-[17:18:34] Short script (Ourang Medan Mystery): main claim not found in the facts - writing again
-[17:18:37] Waiting 29s for openai/gpt-oss-120b token budget
-[17:19:13] Waiting 28s for openai/gpt-oss-120b token budget
-[17:19:43] Fact check: 0 line(s) corrected (94 -> 94 words)
-[17:19:47] Title not backed by the facts: 'The SOS That Consumed a Ghost Ship' (Implies the SOS caused the ship's destruction, which the facts do not state.)
-[17:19:50] Title backed by the facts after rewriting: 'What Happened After the SOS of the Ourang Medan?'
-[17:19:57] No free-licence photos in the article - no real evidence shots
-[17:20:01] Visuals 1/7
-[17:20:32] Visuals for 7/7 scenes - historical film 2, stock video 0, archive photos 0, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[17:20:32] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[17:23:05] Short ready: short0.mp4 (38.5s, 7 lines, 'What Happened After the SOS of the Ourang Medan?')
-[17:23:08] Facts source: Wikipedia 'Sultana (steamboat)' (21040 chars)
-[17:23:08] Short 2 (strange_accident, round 1): Sultana Steamboat Disaster (Wikipedia 'Sultana (steamboat)')
-[17:23:15] Short script (Sultana Steamboat Disaster): main claim not found in the facts - writing again
-[17:23:18] Waiting 32s for openai/gpt-oss-120b token budget
-[17:23:54] Short script (Sultana Steamboat Disaster): main claim not found in the facts - writing again
-[17:23:56] Waiting 39s for openai/gpt-oss-120b token budget
-[17:24:40] Short script (Sultana Steamboat Disaster): main claim not found in the facts - writing again
-[17:24:40] Short (strange_accident) failed: no usable Short script for Sultana Steamboat Disaster
-[17:24:45] Facts source: Wikipedia 'Koh-i-Noor' (28377 chars)
-[17:24:45] Short 2 (hidden_truth, round 1): Koh-i-Noor Curse (Wikipedia 'Koh-i-Noor')
-[17:24:47] Waiting 45s for openai/gpt-oss-120b token budget
-[17:25:40] Waiting 23s for openai/gpt-oss-120b token budget
-[17:26:07] Fact fix line 0: invented detail about killing men
-[17:26:07] Fact fix line 1: incorrect date and phrasing of Nader Shah's looting
-[17:26:07] Fact fix line 3: misstated timing of Prince Albert's order
-[17:26:07] Fact check: 3 line(s) corrected (84 -> 85 words)
-[17:26:10] Waiting 36s for openai/gpt-oss-120b token budget
-[17:26:46] Title not backed by the facts: 'The Curse Behind the Imperial Diamond' (Title asserts a curse as fact, but source only mentions rumors)
-[17:26:49] Title backed by the facts after rewriting: 'Is the Koh-i-Noor Really Cursed?'
-[17:26:58] Real evidence on scene 1: Nadir Shah on the Peacock Throne after his defeat
-[17:26:58] Real evidence on scene 3: Replica of the Koh-i-Noor
-[17:26:58] Real evidence shots: 2 (of 8 free photos in the article)
-[17:27:00] Visuals 1/6
-[17:27:06] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
-[17:27:06] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
-[17:29:19] Short ready: short1.mp4 (36.8s, 6 lines, 'Is the Koh-i-Noor Really Cursed?')
-[17:29:19] Short (one_night): no new topic found
-[17:29:21] Facts source: Wikipedia 'Clapham Junction rail crash' (8702 chars)
-[17:29:21] Short 3 (on_this_day, round 1): Clapham Junction rail crash (Wikipedia 'Clapham Junction rail crash')
-[17:29:30] Waiting 23s for openai/gpt-oss-120b token budget
-[17:29:55] Fact fix line 0: Location misrepresented; crash occurred just south of the station, not at the station.
-[17:29:55] Fact fix line 1: Cause oversimplified; signal failure was due to a wiring fault, not a green aspect staying green.
-[17:29:55] Fact fix line 2: Sequence inaccurate; driver stopped at the next signal after seeing a red, not at the red itself.
-[17:29:55] Fact fix line 3: Details about platform not supported; wreckage did not reach the platform.
-[17:29:55] Fact fix line 6: Nonsensical fragment; no factual basis.
-[17:29:55] Fact check: 5 line(s) corrected (96 -> 106 words)
-[17:29:58] Waiting 37s for openai/gpt-oss-120b token budget
-[17:30:46] Real evidence on scene 4: Clearing up after the December 1988 crash west
-[17:30:46] Real evidence shots: 1 (of 2 free photos in the article)
-[17:30:49] Visuals 1/7
-[17:30:59] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[17:30:59] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[17:34:43] Short ready: short2.mp4 (44.3s, 7 lines, 'The Signal That Turned a Morning Into Tragedy')
-[17:34:44] Shorts ready: 3
-[17:34:46] Uploaded https://youtu.be/9FiIjRtEIQA (private, publishes 2026-12-12T18:00:00Z)
-[17:34:46] Short 'What Happened After the SOS of the Ourang Medan?' goes public 2026-12-12T18:00:00Z (18:00 UK time)
-[17:34:47] Uploaded https://youtu.be/S6iOzthcxtw (private, publishes 2026-12-12T21:15:00Z)
-[17:34:47] Short 'Is the Koh-i-Noor Really Cursed?' goes public 2026-12-12T21:15:00Z (21:15 UK time)
-[17:34:49] Uploaded https://youtu.be/Wu-NqKOngbA (private, publishes 2026-12-13T00:30:00Z)
-[17:34:49] Short 'The Signal That Turned a Morning Into Tragedy' goes public 2026-12-13T00:30:00Z (00:30 UK time)
-[17:34:56] Old videos' audio language set to 'en': 20 changed, 14 left for the next runs
+[16:37:24] Shorts-only day - documentaries are made on Monday, Thursday
+[16:37:42] Music: track.mp3 ['Music: "Dark Fog" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[16:37:50] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[16:37:51] AI writer ok: groq openai/gpt-oss-120b
+[16:37:51] Weekly Shorts study: 20 top Shorts from 20 channels; style weights {'on_this_day': 0.52, 'vanished': 0.64, 'strange_accident': 0.45, 'one_night': 1.0, 'hidden_truth': 0.75}; title shapes ['The ___ ___ ___', '___ ___ #shorts', '___’s ___ ___ ___', '___ ___ ___: The ___ ___']
+[16:37:56] Facts source: Wikipedia 'Great Train Robbery (1963)' (88255 chars)
+[16:37:56] Short 1 (one_night, round 1): The Night of the Great Train Robbery (Wikipedia 'Great Train Robbery (1963)')
+[16:38:05] Waiting 33s for openai/gpt-oss-120b token budget
+[16:38:42] Fact fix line 0: Incorrect stopping location; train stopped first at Sears Crossing before moving to Bridego Bridge.
+[16:38:42] Fact fix line 3: Invented time claim; no source confirms the raid was completed in under an hour.
+[16:38:42] Fact check: 2 line(s) corrected (95 -> 95 words)
+[16:38:55] Document line highlighted on scene 2
+[16:38:55] Real evidence on scene 2: Jack Mills and David Whitby memorial plaque
+[16:38:56] Real evidence on scene 4: Board game Monopoly
+[16:38:56] Real evidence shots: 2 (of 6 free photos in the article)
+[16:39:02] Visuals 1/6
+[16:39:11] Visuals for 6/6 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 3, other pictures 0 (AI-made 3)
+[16:39:11] AI-made realistic pictures in the video: 3 scene(s) -> synthetic-content label ON
+[16:41:19] Short ready: short0.mp4 (42.4s, 6 lines, 'The Night the Money Vanished')
+[16:41:20] Facts source: Wikipedia 'List of shipwrecks in 1967' (3018 chars)
+[16:41:20] Short 2 (strange_accident, round 1): Lake Timsah Shipwreck (Wikipedia 'List of shipwrecks in 1967')
+[16:41:26] Short script (Lake Timsah Shipwreck): no loop ending - writing again
+[16:41:30] JSON missing keys ('lines', 'title'), retry 1
+[16:41:33] Waiting 36s for openai/gpt-oss-120b token budget
+[16:42:17] Fact check: 0 line(s) corrected (95 -> 95 words)
+[16:42:20] Title not backed by the facts: 'The Mystery of Lake Timsah's 1967 Shipwreck' (Title claims a specific mystery about Lake Timsah's 1967 shipwreck, which the source does not mention.)
+[16:42:24] Title not backed by the facts: 'What Happened to Lake Timsah's 1967 Shipwreck?' (No source facts mention Lake Timsah or its 1967 shipwreck)
+[16:42:28] Title not backed by the facts: 'What is known about Lake Timsah's 1967 shipwreck?' (No source facts mention Lake Timsah or its 1967 shipwreck.)
+[16:42:31] Title backed by the facts after rewriting: 'What shipwrecks occurred in 1967?'
+[16:42:39] Real evidence on scene 1: The U.S. Navy electronic reconnaissance gathering
+[16:42:39] Real evidence shots: 1 (of 1 free photos in the article)
+[16:42:41] Visuals 1/7
+[16:42:52] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[16:42:52] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[16:44:23] Short ready: short1.mp4 (38.8s, 7 lines, 'What shipwrecks occurred in 1967?')
+[16:44:26] Facts source: Wikipedia 'SS Baychimo' (4929 chars)
+[16:44:26] Short 3 (vanished, round 1): Baychimo Ghost Ship (Wikipedia 'SS Baychimo')
+[16:44:37] Waiting 36s for openai/gpt-oss-120b token budget
+[16:45:15] Fact fix line 0: Incorrect description of the ship's fate; it was not vanished but released by ice.
+[16:45:15] Fact fix line 3: Wrong adjective; the ship was ice‑packed, not frozen.
+[16:45:15] Fact check: 2 line(s) corrected (88 -> 90 words)
+[16:45:22] Title proof found in the article: 'A few days after Baychimo disappeared in November 1931, the ship was found 45 mi (72 km) south of where she was lost, bu'
+[16:45:30] Real evidence on scene 1: Cargoship Baychimo somewhere in Canada
+[16:45:30] Real evidence shots: 1 (of 1 free photos in the article)
+[16:45:33] Visuals 1/7
+[16:45:47] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[16:45:47] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[16:48:38] Short ready: short2.mp4 (39.6s, 7 lines, 'When Ice Released Her: The Baychimo Mystery')
+[16:48:39] Shorts ready: 3
+[16:48:42] Uploaded https://youtu.be/VXfzmd983BE (private, publishes 2026-12-13T17:30:00Z)
+[16:48:42] Short 'The Night the Money Vanished' goes public 2026-12-13T17:30:00Z (17:30 UK time)
+[16:48:44] Uploaded https://youtu.be/V8fBRDHb8Zo (private, publishes 2026-12-13T21:00:00Z)
+[16:48:44] Short 'What shipwrecks occurred in 1967?' goes public 2026-12-13T21:00:00Z (21:00 UK time)
+[16:48:46] Uploaded https://youtu.be/-4BYkFXfYB8 (private, publishes 2026-12-14T00:30:00Z)
+[16:48:46] Short 'When Ice Released Her: The Baychimo Mystery' goes public 2026-12-14T00:30:00Z (00:30 UK time)
+[16:48:54] Old videos' audio language set to 'en': 14 changed, 0 left for the next runs
