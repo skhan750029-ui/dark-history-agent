@@ -1,174 +1,63 @@
-[17:58:49] Topic promised by the last video: Operation Paperclip
-[17:58:49] Topic (evergreen, series Secrets of War): Operation Paperclip - best YouTube video 14,850,594 views, 18 over 100k
-[17:58:49] YouTube views for 'Sultana disaster': best 981,158, 6 videos over 100k
-[17:58:49] Topic (evergreen, series Lost at Sea): Sultana - best YouTube video 981,158 views, 6 over 100k
-[17:58:50] Facts source: Wikipedia 'Sultana (steamboat)' (21040 chars)
-[17:58:50] Facts source: Wikipedia 'Operation Paperclip' (29898 chars)
-[17:58:50] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[17:58:54] AI writer ok: groq openai/gpt-oss-120b
-[17:58:57] Topic: Operation Paperclip (evergreen) | Operation Paperclip: Telegram That Sparked Space Race | angle: A single telegram from Major Staver turned a routine interview into the massive recruitment of Nazi scientists.
-[17:59:00] Waiting 33s for openai/gpt-oss-120b token budget
-[17:59:40] Chapter 1 only 178 of ~330 words, asking for the full length
-[17:59:43] Waiting 32s for openai/gpt-oss-120b token budget
-[18:00:18] Chapter 1: 12 scenes
-[18:00:18] Chapter 2 only 151 of ~330 words, asking for the full length
-[18:00:21] Waiting 45s for openai/gpt-oss-120b token budget
-[18:01:09] Chapter 2: 13 scenes
-[18:01:12] Waiting 22s for openai/gpt-oss-120b token budget
-[18:01:41] Chapter 3: 12 scenes
-[18:01:41] Chapter 4: 12 scenes
-[18:01:44] Waiting 24s for openai/gpt-oss-120b token budget
-[18:02:12] Chapter 5: 13 scenes
-[18:02:12] Opening line left out - it gives the answer away (Cold): But this single decision set the stage for a Cold War arms race.
-[18:02:12] Opening scene: 4 lines (47 words)
-[18:02:15] Waiting 52s for openai/gpt-oss-120b token budget
-[18:03:11] Fact fix line 0: inflated number of scientists
-[18:03:11] Fact fix line 11: date of Overcast creation misaligned with telegram
-[18:03:11] Fact fix line 13: specific transport date unsupported
-[18:03:11] Fact fix line 14: Camp Lucky Strike location unsupported
-[18:03:11] Fact fix line 21: von Braun named as top priority not supported
-[18:03:11] Fact fix line 26: Kransberg Castle location mis‑stated
-[18:03:11] Fact fix line 36: General Donald L. Putt not documented
-[18:03:11] Fact fix line 37: exact arrival date unsupported
-[18:03:11] Fact fix line 54: conflicting arrival date
-[18:03:11] Fact fix line 59: Truman’s hesitation not in facts
-[18:03:11] Fact check: 10 line(s) corrected (1264 -> 1231 words)
-[18:03:14] Waiting 50s for openai/gpt-oss-120b token budget
-[18:04:05] Title not backed by the facts: 'Operation Paperclip: Telegram That Sparked Space Race' (Implies the telegram sparked the Space Race, which the facts do not state.)
-[18:04:09] Title not backed by the facts: 'Operation Paperclip: Telegram That Sparked Space Race' (Implies the telegram sparked the Space Race, which the facts do not claim.)
-[18:04:14] Title not backed by the facts: 'Operation Paperclip: Did a Telegram Spark the Space Race?' (Implies the telegram directly sparked the Space Race, which the facts do not state.)
-[18:04:17] Waiting 42s for openai/gpt-oss-120b token budget
-[18:05:00] Title not backed by the facts: 'Operation Paperclip: Did a Telegram Spark the Space Race?' (Implies the telegram sparked the Space Race, which is not stated in the facts.)
-[18:05:00] Story attempt 1 failed: title could not be backed by the facts - not uploading: 'Operation Paperclip: Did a Telegram Spark the Space Race?'
-[18:05:00] Topic promised by the last video: Operation Paperclip
-[18:05:00] Topic (evergreen, series Secrets of War): Operation Paperclip - best YouTube video 14,850,594 views, 18 over 100k
-[18:05:01] Topic (evergreen, series Lost at Sea): Sultana - best YouTube video 981,158 views, 6 over 100k
-[18:05:01] Facts source: Wikipedia 'Sultana (steamboat)' (21040 chars)
-[18:05:02] Facts source: Wikipedia 'Operation Paperclip' (29898 chars)
-[18:05:03] Waiting 18s for openai/gpt-oss-120b token budget
-[18:05:32] groq openai/gpt-oss-120b: empty answer
-[18:05:39] AI writer ok: groq openai/gpt-oss-20b
-[18:05:39] Topic: Operation Paperclip (evergreen) | Operation Paperclip: Nazi Rocket That Launched America | angle: The only American astronaut to fly on a rocket designed by former Nazi engineers
-[18:05:42] Waiting 25s for openai/gpt-oss-120b token budget
-[18:06:13] AI writer ok: groq openai/gpt-oss-120b
-[18:06:13] Chapter 1 only 184 of ~330 words, asking for the full length
-[18:06:16] Waiting 23s for openai/gpt-oss-120b token budget
-[18:06:43] Chapter 1: 13 scenes
-[18:06:43] Chapter 2 only 154 of ~330 words, asking for the full length
-[18:06:46] Waiting 32s for openai/gpt-oss-120b token budget
-[18:07:21] Chapter 2: 13 scenes
-[18:07:24] Waiting 42s for openai/gpt-oss-120b token budget
-[18:08:14] Chapter 3: 13 scenes
-[18:08:14] Chapter 4: 11 scenes
-[18:08:17] Waiting 32s for openai/gpt-oss-120b token budget
-[18:08:53] Chapter 5: 13 scenes
-[18:08:53] Opening line left out - it gives the answer away (Alan, Shepard): But this same rocket later launches Alan Shepard into space.
-[18:08:53] Opening scene: 4 lines (46 words)
-[18:08:56] Waiting 47s for openai/gpt-oss-120b token budget
-[18:09:46] JSON missing keys ('fixes',), retry 1
-[18:09:49] Waiting 54s for openai/gpt-oss-120b token budget
-[18:10:44] Fact check: 0 line(s) corrected (1370 -> 1370 words)
-[18:10:47] Waiting 50s for openai/gpt-oss-120b token budget
-[18:11:38] Made-up quote removed in line 50: On 3 September 1959, a group of 94 Paperclip scientists, including Friedwardt Winterberg, 
-[18:11:41] Title not backed by the facts: 'Operation Paperclip: Nazi Rocket That Launched America' (Title implies Paperclip itself was a "Nazi rocket" that launched America, which overstates the facts.)
-[18:11:45] Title not backed by the facts: 'Operation Paperclip: Nazi Rocket That Launched America' (Implies a specific Nazi rocket directly launched America, which the facts do not state.)
-[18:11:49] Title backed by the facts after rewriting: 'Operation Paperclip: Nazi Rocket That Launched America'
-[18:11:52] Waiting 44s for openai/gpt-oss-120b token budget
-[18:12:37] Documentary extras: place Redstone Arsenal, journey Germany -> United States, people Wernher von Braun, Donald L. Putt, Friedwardt Winterberg, year 1945
-[18:12:37] Story written with 27 AI requests
-[18:12:37] Voice for 68 scenes...
-[18:14:00] Voice: google, 5 requests for 68 scenes
-[18:14:00] Narration: 9.8 min
-[18:14:19] Caption sync: 1335/1398 words matched to the voice
-[18:14:19] Visuals...
-[18:14:20] Real evidence on scene 0: JFK Tour of KSC - GPN
-[18:14:20] Real evidence on scene 31: Project Paperclip Team at Fort Bliss
-[18:14:21] Real evidence on scene 43: Bumper8 launch-GPN
-[18:14:22] Real evidence on scene 34: Officials of the Army Ballistic Missile Agency
-[18:14:22] Real evidence on scene 55: Von Braun Team1961
-[18:14:23] Real evidence on scene 38: Saturn 500F Rollout Attendees - GPN
-[18:14:24] Real evidence on scene 14: Germany occupation zones with border
-[18:14:25] Document line highlighted on scene 23
-[18:14:25] Real evidence on scene 23: First page of a transcription of a protest telegram
-[18:14:25] Real evidence shots: 8 (of 9 free photos in the article)
-[18:15:05] Visuals 11/68
-[18:15:33] Visuals 21/68
-[18:15:47] Scene 26: AI picture has fake writing in it - making a new one
-[18:15:58] Visuals 31/68
-[18:16:20] Visuals 41/68
-[18:16:36] Visuals 51/68
-[18:17:02] Visuals 61/68
-[18:17:16] Visuals for 68/68 scenes - historical film 7, stock video 0, archive photos 10, AI pictures from the script 51, other pictures 0 (AI-made 51)
-[18:17:16] AI-made realistic pictures in the video: 51 scene(s) -> synthetic-content label ON
-[18:17:25] Globe: zoom to Redstone Arsenal (34.684166, -86.654031)
-[18:17:38] Globe: journey Germany -> United States
-[18:17:39] Person card: Donald L. Putt (United States Air Force general (1905–1988))
-[18:17:39] No free-licence photo for Friedwardt Winterberg - name card skipped
-[18:17:47] Newspaper: no free page found for Operation Paperclip (1945)
-[18:17:47] No real newspaper page with the story's words was found - clipping skipped
-[18:17:47] Fact cards: 3
-[18:17:47] Scene clips...
-[18:17:50] Clip 1/68
-[18:19:21] Clip 11/68
-[18:21:47] Clip 21/68
-[18:24:50] Clip 31/68
-[18:28:00] Clip 41/68
-[18:30:53] Clip 51/68
-[18:33:38] Clip 61/68
-[18:38:25] Music: track.mp3 ['Music: "Long Note Four" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[18:41:27] Sound effects: children playing, creak, crickets, crowd applause, crowd murmur, crowd murmuring, dark drone, door creak, echoing footstep, echoing footsteps, engine hum, engine roar, engine rumble, explosion, footsteps, footsteps gravel, footsteps wood, gavel knock, harbor gulls, hum machinery, machine whir, machi
-[18:41:31] Final long render...
-[18:59:25] Facts source: Wikipedia 'Emmett Till' (67755 chars)
-[18:59:25] Short 1 (hidden_truth, round 1): The Murder of Emmett Till (Wikipedia 'Emmett Till')
-[18:59:34] Waiting 30s for openai/gpt-oss-120b token budget
-[19:00:11] Fact fix line 3: Incorrect description of body disposal; it was not floating for days.
-[19:00:11] Fact check: 1 line(s) corrected (80 -> 80 words)
-[19:00:23] Document line highlighted on scene 2
-[19:00:23] Real evidence on scene 2: Site of killing of Clinton Melton
-[19:00:24] Real evidence on scene 5: Display with Racist Quote from Murderer of Emmett
-[19:00:24] Real evidence shots: 2 (of 16 free photos in the article)
-[19:00:26] Visuals 1/6
-[19:00:33] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
-[19:00:33] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
-[19:02:02] Short ready: short0.mp4 (35.3s, 6 lines, 'The Murder That Fueled a Movement')
-[19:02:03] Short (one_night): no new topic found
-[19:02:04] Facts source: Wikipedia 'Vargas tragedy' (17269 chars)
-[19:02:04] Short 2 (on_this_day, round 1): Vargas tragedy (Wikipedia 'Vargas tragedy')
-[19:02:12] Waiting 36s for openai/gpt-oss-120b token budget
-[19:02:49] Fact fix line 0: date of the flood onset is inaccurate
-[19:02:49] Fact check: 1 line(s) corrected (85 -> 85 words)
-[19:02:57] Title proof found in the article: 'The neighborhood of Los Corales was buried under 3 meters (9.8 ft) of mud and a high percentage of homes were simply swe'
-[19:03:05] Real evidence on scene 1: Vargas rain dec
-[19:03:05] Real evidence shots: 1 (of 4 free photos in the article)
-[19:03:08] Visuals 1/7
-[19:03:20] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[19:03:20] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[19:05:20] Short ready: short1.mp4 (37.7s, 7 lines, 'The Flood That Swallowed Vargas')
-[19:05:22] Facts source: Wikipedia 'Centralia, Pennsylvania' (19815 chars)
-[19:05:22] Short 3 (vanished, round 1): The Vanished Village of Centralia (Wikipedia 'Centralia, Pennsylvania')
-[19:05:32] Waiting 34s for openai/gpt-oss-120b token budget
-[19:06:07] Fact check: 0 line(s) corrected (88 -> 88 words)
-[19:06:10] Waiting 36s for openai/gpt-oss-120b token budget
-[19:06:54] Title proof found in the article: 'On May 27, 1962, the firefighters, as they had in the past, set the dump on fire and let it burn for some time. Unlike i'
-[19:07:03] Real evidence on scene 4: SS Peter-Paul Orth. Cemetery Centralia PA b
-[19:07:03] Real evidence on scene 1: Centralia smoke rising b
-[19:07:03] Real evidence shots: 2 (of 12 free photos in the article)
-[19:07:05] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (e4f92096-'
-[19:07:05] Cloudflare daily free limit reached - no more AI pictures today
-[19:07:06] Visuals 1/7
-[19:07:10] Visuals for 7/7 scenes - historical film 0, stock video 5, archive photos 2, AI pictures from the script 0, other pictures 0 (AI-made 0)
-[19:07:10] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[19:08:31] Short ready: short2.mp4 (41.9s, 7 lines, 'What Ignited Centralia’s Endless Underground Fire?')
-[19:08:33] Long video ready: 9.8 min, 3 shorts
-[19:08:37] Uploaded https://youtu.be/f5E5xu4U0Ok (public)
-[19:08:41] Thumbnail set
-[19:08:42] Subtitles (CC) uploaded
-[19:08:42] Added to playlist 'Secrets of War'
-[19:08:43] Comment posted: Did you know the first American astronaut rode a rocket built by former Nazis?
-[19:08:46] Uploaded https://youtu.be/oDILBNga4Ns (private, publishes 2026-12-14T19:30:00Z)
-[19:08:46] Short 'The Murder That Fueled a Movement' goes public 2026-12-14T19:30:00Z (19:30 UK time)
-[19:08:48] Uploaded https://youtu.be/7pffTYqh29U (private, publishes 2026-12-14T22:00:00Z)
-[19:08:48] Short 'The Flood That Swallowed Vargas' goes public 2026-12-14T22:00:00Z (22:00 UK time)
-[19:08:50] Uploaded https://youtu.be/4MSF6EyMYio (private, publishes 2026-12-15T00:30:00Z)
-[19:08:50] Short 'What Ignited Centralia’s Endless Underground Fire?' goes public 2026-12-15T00:30:00Z (00:30 UK time)
-[19:08:52] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[14:25:51] Shorts-only day - documentaries are made on Monday, Thursday
+[14:26:13] Music: track.mp3 ['Music: "Dark Walk" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[14:26:24] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[14:26:25] AI writer ok: groq openai/gpt-oss-120b
+[14:26:26] Facts source: Wikipedia 'SS Eastland' (14905 chars)
+[14:26:26] Short 1 (one_night, round 1): Night the SS Eastland Capsized (Wikipedia 'SS Eastland')
+[14:26:33] Short script (Night the SS Eastland Capsized): no loop ending - writing again
+[14:26:36] Waiting 26s for openai/gpt-oss-120b token budget
+[14:27:07] Short script (Night the SS Eastland Capsized): main claim not found in the facts - writing again
+[14:27:10] Waiting 38s for openai/gpt-oss-120b token budget
+[14:27:52] Short script (Night the SS Eastland Capsized): main claim not found in the facts - writing again
+[14:27:52] Short (one_night) failed: no usable Short script for Night the SS Eastland Capsized
+[14:27:57] Facts source: Wikipedia 'List of former and unopened London Underground stations' (2036 chars)
+[14:27:57] Short 1 (hidden_truth, round 1): London Underground Ghost Stations (Wikipedia 'List of former and unopened London Underground stations')
+[14:27:59] Waiting 43s for openai/gpt-oss-120b token budget
+[14:28:53] Fact fix line 4: invented sensory claim
+[14:28:53] Fact fix line 5: legend presented as fact
+[14:28:53] Fact check: 2 line(s) corrected (83 -> 82 words)
+[14:29:05] No free-licence photos in the article - no real evidence shots
+[14:29:05] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (7e04234b-'
+[14:29:05] Cloudflare daily free limit reached - no more AI pictures today
+[14:29:06] Visuals 1/7
+[14:29:19] Visuals for 7/7 scenes - historical film 1, stock video 2, archive photos 0, AI pictures from the script 0, other pictures 4 (AI-made 0)
+[14:29:19] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[14:30:57] Short ready: short0.mp4 (41.4s, 7 lines, 'The Forgotten Platform')
+[14:30:59] Facts source: Wikipedia 'London Beer Flood' (8491 chars)
+[14:30:59] Short 2 (strange_accident, round 1): London Beer Flood (Wikipedia 'London Beer Flood')
+[14:31:09] Waiting 40s for openai/gpt-oss-120b token budget
+[14:31:51] Fact fix line 1: Incorrect description of the vat's failure; it burst rather than overflowed
+[14:31:51] Fact check: 1 line(s) corrected (87 -> 87 words)
+[14:31:54] Made-up quote removed in line 4: The coroner called it “casual, accidental and by misfortune,” sparing the brewery from hug
+[14:31:58] Title not backed by the facts: 'The Day Porter Flooded London' (Implies the whole city was flooded, but the flood was limited to the brewery and nearby slums.)
+[14:32:01] Waiting 42s for openai/gpt-oss-120b token budget
+[14:32:44] Title backed by the facts after rewriting: 'When Porter Overflowed into St Giles'
+[14:32:52] Real evidence on scene 2: "A Scene in St Giles's" - the St Giles rookery, c
+[14:32:52] Real evidence shots: 1 (of 3 free photos in the article)
+[14:32:55] Visuals 1/6
+[14:33:07] Visuals for 6/6 scenes - historical film 0, stock video 1, archive photos 3, AI pictures from the script 0, other pictures 2 (AI-made 0)
+[14:33:07] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[14:34:50] Short ready: short1.mp4 (41.3s, 6 lines, 'When Porter Overflowed into St Giles')
+[14:34:50] Facts source: Wikipedia 'French expedition to Ireland (1796)' (29205 chars)
+[14:34:50] Short 3 (on_this_day, round 1): French expedition to Ireland (1796) (Wikipedia 'French expedition to Ireland (1796)')
+[14:34:58] Waiting 21s for openai/gpt-oss-120b token budget
+[14:35:22] Fact fix line 0: date unsupported
+[14:35:22] Fact fix line 4: incorrect cause of wreck
+[14:35:22] Fact fix line 5: overstates loss of troops
+[14:35:22] Fact fix line 6: incomplete and unsupported
+[14:35:22] Fact check: 4 line(s) corrected (85 -> 88 words)
+[14:35:25] Waiting 45s for openai/gpt-oss-120b token budget
+[14:36:19] Real evidence on scene 4: Vaisseau-Droits-de-l Homme
+[14:36:19] Real evidence shots: 1 (of 4 free photos in the article)
+[14:36:23] Visuals 1/7
+[14:36:39] Visuals for 7/7 scenes - historical film 0, stock video 3, archive photos 1, AI pictures from the script 0, other pictures 3 (AI-made 0)
+[14:36:39] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[14:38:18] Short ready: short2.mp4 (38.6s, 7 lines, 'The Storm That Sank France’s Irish Invasion')
+[14:38:19] Shorts ready: 3
+[14:38:22] Uploaded https://youtu.be/JnZY5OEpLdk (private, publishes 2026-12-15T17:30:00Z)
+[14:38:22] Short 'The Forgotten Platform' goes public 2026-12-15T17:30:00Z (17:30 UK time)
+[14:38:25] Uploaded https://youtu.be/CZZueyxsGEs (private, publishes 2026-12-15T21:00:00Z)
+[14:38:25] Short 'When Porter Overflowed into St Giles' goes public 2026-12-15T21:00:00Z (21:00 UK time)
+[14:38:27] Uploaded https://youtu.be/BGYaooof8fo (private, publishes 2026-12-16T00:30:00Z)
+[14:38:27] Short 'The Storm That Sank France’s Irish Invasion' goes public 2026-12-16T00:30:00Z (00:30 UK time)
+[14:38:29] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
