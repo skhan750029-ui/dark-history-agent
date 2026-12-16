@@ -1,63 +1,68 @@
-[14:25:51] Shorts-only day - documentaries are made on Monday, Thursday
-[14:26:13] Music: track.mp3 ['Music: "Dark Walk" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[14:26:24] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[14:26:25] AI writer ok: groq openai/gpt-oss-120b
-[14:26:26] Facts source: Wikipedia 'SS Eastland' (14905 chars)
-[14:26:26] Short 1 (one_night, round 1): Night the SS Eastland Capsized (Wikipedia 'SS Eastland')
-[14:26:33] Short script (Night the SS Eastland Capsized): no loop ending - writing again
-[14:26:36] Waiting 26s for openai/gpt-oss-120b token budget
-[14:27:07] Short script (Night the SS Eastland Capsized): main claim not found in the facts - writing again
-[14:27:10] Waiting 38s for openai/gpt-oss-120b token budget
-[14:27:52] Short script (Night the SS Eastland Capsized): main claim not found in the facts - writing again
-[14:27:52] Short (one_night) failed: no usable Short script for Night the SS Eastland Capsized
-[14:27:57] Facts source: Wikipedia 'List of former and unopened London Underground stations' (2036 chars)
-[14:27:57] Short 1 (hidden_truth, round 1): London Underground Ghost Stations (Wikipedia 'List of former and unopened London Underground stations')
-[14:27:59] Waiting 43s for openai/gpt-oss-120b token budget
-[14:28:53] Fact fix line 4: invented sensory claim
-[14:28:53] Fact fix line 5: legend presented as fact
-[14:28:53] Fact check: 2 line(s) corrected (83 -> 82 words)
-[14:29:05] No free-licence photos in the article - no real evidence shots
-[14:29:05] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (7e04234b-'
-[14:29:05] Cloudflare daily free limit reached - no more AI pictures today
-[14:29:06] Visuals 1/7
-[14:29:19] Visuals for 7/7 scenes - historical film 1, stock video 2, archive photos 0, AI pictures from the script 0, other pictures 4 (AI-made 0)
-[14:29:19] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[14:30:57] Short ready: short0.mp4 (41.4s, 7 lines, 'The Forgotten Platform')
-[14:30:59] Facts source: Wikipedia 'London Beer Flood' (8491 chars)
-[14:30:59] Short 2 (strange_accident, round 1): London Beer Flood (Wikipedia 'London Beer Flood')
-[14:31:09] Waiting 40s for openai/gpt-oss-120b token budget
-[14:31:51] Fact fix line 1: Incorrect description of the vat's failure; it burst rather than overflowed
-[14:31:51] Fact check: 1 line(s) corrected (87 -> 87 words)
-[14:31:54] Made-up quote removed in line 4: The coroner called it “casual, accidental and by misfortune,” sparing the brewery from hug
-[14:31:58] Title not backed by the facts: 'The Day Porter Flooded London' (Implies the whole city was flooded, but the flood was limited to the brewery and nearby slums.)
-[14:32:01] Waiting 42s for openai/gpt-oss-120b token budget
-[14:32:44] Title backed by the facts after rewriting: 'When Porter Overflowed into St Giles'
-[14:32:52] Real evidence on scene 2: "A Scene in St Giles's" - the St Giles rookery, c
-[14:32:52] Real evidence shots: 1 (of 3 free photos in the article)
-[14:32:55] Visuals 1/6
-[14:33:07] Visuals for 6/6 scenes - historical film 0, stock video 1, archive photos 3, AI pictures from the script 0, other pictures 2 (AI-made 0)
-[14:33:07] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[14:34:50] Short ready: short1.mp4 (41.3s, 6 lines, 'When Porter Overflowed into St Giles')
-[14:34:50] Facts source: Wikipedia 'French expedition to Ireland (1796)' (29205 chars)
-[14:34:50] Short 3 (on_this_day, round 1): French expedition to Ireland (1796) (Wikipedia 'French expedition to Ireland (1796)')
-[14:34:58] Waiting 21s for openai/gpt-oss-120b token budget
-[14:35:22] Fact fix line 0: date unsupported
-[14:35:22] Fact fix line 4: incorrect cause of wreck
-[14:35:22] Fact fix line 5: overstates loss of troops
-[14:35:22] Fact fix line 6: incomplete and unsupported
-[14:35:22] Fact check: 4 line(s) corrected (85 -> 88 words)
-[14:35:25] Waiting 45s for openai/gpt-oss-120b token budget
-[14:36:19] Real evidence on scene 4: Vaisseau-Droits-de-l Homme
-[14:36:19] Real evidence shots: 1 (of 4 free photos in the article)
-[14:36:23] Visuals 1/7
-[14:36:39] Visuals for 7/7 scenes - historical film 0, stock video 3, archive photos 1, AI pictures from the script 0, other pictures 3 (AI-made 0)
-[14:36:39] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[14:38:18] Short ready: short2.mp4 (38.6s, 7 lines, 'The Storm That Sank France’s Irish Invasion')
-[14:38:19] Shorts ready: 3
-[14:38:22] Uploaded https://youtu.be/JnZY5OEpLdk (private, publishes 2026-12-15T17:30:00Z)
-[14:38:22] Short 'The Forgotten Platform' goes public 2026-12-15T17:30:00Z (17:30 UK time)
-[14:38:25] Uploaded https://youtu.be/CZZueyxsGEs (private, publishes 2026-12-15T21:00:00Z)
-[14:38:25] Short 'When Porter Overflowed into St Giles' goes public 2026-12-15T21:00:00Z (21:00 UK time)
-[14:38:27] Uploaded https://youtu.be/BGYaooof8fo (private, publishes 2026-12-16T00:30:00Z)
-[14:38:27] Short 'The Storm That Sank France’s Irish Invasion' goes public 2026-12-16T00:30:00Z (00:30 UK time)
-[14:38:29] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[13:43:59] Shorts-only day - documentaries are made on Monday, Thursday
+[13:44:04] Music: track.mp3 ['Music: "Mistake the Getaway" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[13:44:13] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[13:44:14] AI writer ok: groq openai/gpt-oss-120b
+[13:44:14] Facts source: Wikipedia 'Mount Vesuvius' (33512 chars)
+[13:44:14] Short 1 (one_night, round 1): Eruption of Mount Vesuvius 1906 (Wikipedia 'Mount Vesuvius')
+[13:44:23] Waiting 32s for openai/gpt-oss-120b token budget
+[13:44:57] Fact fix line 2: invented timing detail and extent of lava flow
+[13:44:57] Fact fix line 3: unsupported claim of a firestorm
+[13:44:57] Fact fix line 4: invented description of rescue efforts and ash effects
+[13:44:57] Fact check: 3 line(s) corrected (82 -> 84 words)
+[13:45:01] Title not backed by the facts: 'The Night the 1906 Eruption Silenced Naples' (Implies the eruption 'silenced' Naples, which is not stated in the facts.)
+[13:45:04] Waiting 41s for openai/gpt-oss-120b token budget
+[13:45:45] Title not backed by the facts: 'The Night the 1906 Eruption Hit Naples' (Title asserts the eruption occurred at night, which the source does not state.)
+[13:45:49] Title not backed by the facts: 'Did the 1906 Eruption Strike Naples at Night?' (The source does not state the eruption occurred at night.)
+[13:45:53] Title backed by the facts after rewriting: 'When Did the 1906 Vesuvius Eruption Occur?'
+[13:46:01] Real evidence on scene 5: Vesuvius, Italy
+[13:46:02] Real evidence on scene 1: Pompeii , with Vesuvius towering above
+[13:46:02] Real evidence shots: 2 (of 17 free photos in the article)
+[13:46:09] Visuals 1/7
+[13:46:19] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[13:46:19] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[13:50:06] Short ready: short0.mp4 (39.8s, 7 lines, 'When Did the 1906 Vesuvius Eruption Occur?')
+[13:50:08] Facts source: Wikipedia 'Roanoke Colony' (66602 chars)
+[13:50:08] Short (vanished): no new topic found
+[13:50:12] Short (hidden_truth): no new topic found
+[13:50:23] Facts source: Wikipedia 'Teton Dam' (14076 chars)
+[13:50:23] Short 2 (strange_accident, round 1): Teton Dam Failure (Wikipedia 'Teton Dam')
+[13:50:25] Waiting 39s for openai/gpt-oss-120b token budget
+[13:51:09] Short script (Teton Dam Failure): main claim not found in the facts - writing again
+[13:51:12] Waiting 24s for openai/gpt-oss-120b token budget
+[13:51:40] Short script (Teton Dam Failure): main claim not found in the facts - writing again
+[13:51:47] Short script (Teton Dam Failure): main claim not found in the facts - writing again
+[13:51:47] Short (strange_accident) failed: no usable Short script for Teton Dam Failure
+[13:51:47] Facts source: Wikipedia 'Assassination of Gabriel Narutowicz' (2783 chars)
+[13:51:47] Short 2 (on_this_day, round 1): Assassination of Gabriel Narutowicz (Wikipedia 'Assassination of Gabriel Narutowicz')
+[13:51:50] Waiting 39s for openai/gpt-oss-120b token budget
+[13:52:35] Waiting 33s for openai/gpt-oss-120b token budget
+[13:53:09] Fact check: 0 line(s) corrected (92 -> 92 words)
+[13:53:22] Real evidence on scene 1: Narutowicz death
+[13:53:22] Real evidence shots: 1 (of 1 free photos in the article)
+[13:53:26] Visuals 1/7
+[13:53:53] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[13:53:53] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[13:57:27] Short ready: short1.mp4 (42.9s, 7 lines, 'The Gallery Shot That Shook Poland')
+[13:57:30] Facts source: Wikipedia 'Kuldhara' (9785 chars)
+[13:57:30] Short 3 (vanished, round 2): Kuldhara Village Vanishes (Wikipedia 'Kuldhara')
+[13:57:40] Waiting 28s for openai/gpt-oss-120b token budget
+[13:58:09] Fact fix line 0: states overnight abandonment as fact
+[13:58:09] Fact fix line 2: claims sudden departure as fact
+[13:58:09] Fact fix line 6: repeats overnight vanishing as fact
+[13:58:09] Fact check: 3 line(s) corrected (91 -> 97 words)
+[13:58:23] Real evidence on scene 2: Kuldhara village in Thar Desert, Rajasthan, India
+[13:58:25] Real evidence on scene 4: Kuldhara
+[13:58:25] Real evidence shots: 2 (of 5 free photos in the article)
+[13:58:28] Visuals 1/7
+[13:58:34] Scene 3: AI picture has fake writing in it - making a new one
+[13:58:42] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[13:58:42] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[14:01:54] Short ready: short2.mp4 (44.4s, 7 lines, 'The Lost Desert Village')
+[14:01:55] Shorts ready: 3
+[14:01:57] Uploaded https://youtu.be/S9EcIQX9Yjk (private, publishes 2026-12-16T17:30:00Z)
+[14:01:57] Short 'When Did the 1906 Vesuvius Eruption Occur?' goes public 2026-12-16T17:30:00Z (17:30 UK time)
+[14:01:59] Uploaded https://youtu.be/h9GJFG7PmV0 (private, publishes 2026-12-16T21:00:00Z)
+[14:01:59] Short 'The Gallery Shot That Shook Poland' goes public 2026-12-16T21:00:00Z (21:00 UK time)
+[14:02:02] Uploaded https://youtu.be/9M-Vuf85epQ (private, publishes 2026-12-17T00:30:00Z)
+[14:02:02] Short 'The Lost Desert Village' goes public 2026-12-17T00:30:00Z (00:30 UK time)
+[14:02:04] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
