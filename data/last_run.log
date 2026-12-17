@@ -1,68 +1,177 @@
-[13:43:59] Shorts-only day - documentaries are made on Monday, Thursday
-[13:44:04] Music: track.mp3 ['Music: "Mistake the Getaway" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[13:44:13] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[13:44:14] AI writer ok: groq openai/gpt-oss-120b
-[13:44:14] Facts source: Wikipedia 'Mount Vesuvius' (33512 chars)
-[13:44:14] Short 1 (one_night, round 1): Eruption of Mount Vesuvius 1906 (Wikipedia 'Mount Vesuvius')
-[13:44:23] Waiting 32s for openai/gpt-oss-120b token budget
-[13:44:57] Fact fix line 2: invented timing detail and extent of lava flow
-[13:44:57] Fact fix line 3: unsupported claim of a firestorm
-[13:44:57] Fact fix line 4: invented description of rescue efforts and ash effects
-[13:44:57] Fact check: 3 line(s) corrected (82 -> 84 words)
-[13:45:01] Title not backed by the facts: 'The Night the 1906 Eruption Silenced Naples' (Implies the eruption 'silenced' Naples, which is not stated in the facts.)
-[13:45:04] Waiting 41s for openai/gpt-oss-120b token budget
-[13:45:45] Title not backed by the facts: 'The Night the 1906 Eruption Hit Naples' (Title asserts the eruption occurred at night, which the source does not state.)
-[13:45:49] Title not backed by the facts: 'Did the 1906 Eruption Strike Naples at Night?' (The source does not state the eruption occurred at night.)
-[13:45:53] Title backed by the facts after rewriting: 'When Did the 1906 Vesuvius Eruption Occur?'
-[13:46:01] Real evidence on scene 5: Vesuvius, Italy
-[13:46:02] Real evidence on scene 1: Pompeii , with Vesuvius towering above
-[13:46:02] Real evidence shots: 2 (of 17 free photos in the article)
-[13:46:09] Visuals 1/7
-[13:46:19] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[13:46:19] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[13:50:06] Short ready: short0.mp4 (39.8s, 7 lines, 'When Did the 1906 Vesuvius Eruption Occur?')
-[13:50:08] Facts source: Wikipedia 'Roanoke Colony' (66602 chars)
-[13:50:08] Short (vanished): no new topic found
-[13:50:12] Short (hidden_truth): no new topic found
-[13:50:23] Facts source: Wikipedia 'Teton Dam' (14076 chars)
-[13:50:23] Short 2 (strange_accident, round 1): Teton Dam Failure (Wikipedia 'Teton Dam')
-[13:50:25] Waiting 39s for openai/gpt-oss-120b token budget
-[13:51:09] Short script (Teton Dam Failure): main claim not found in the facts - writing again
-[13:51:12] Waiting 24s for openai/gpt-oss-120b token budget
-[13:51:40] Short script (Teton Dam Failure): main claim not found in the facts - writing again
-[13:51:47] Short script (Teton Dam Failure): main claim not found in the facts - writing again
-[13:51:47] Short (strange_accident) failed: no usable Short script for Teton Dam Failure
-[13:51:47] Facts source: Wikipedia 'Assassination of Gabriel Narutowicz' (2783 chars)
-[13:51:47] Short 2 (on_this_day, round 1): Assassination of Gabriel Narutowicz (Wikipedia 'Assassination of Gabriel Narutowicz')
-[13:51:50] Waiting 39s for openai/gpt-oss-120b token budget
-[13:52:35] Waiting 33s for openai/gpt-oss-120b token budget
-[13:53:09] Fact check: 0 line(s) corrected (92 -> 92 words)
-[13:53:22] Real evidence on scene 1: Narutowicz death
-[13:53:22] Real evidence shots: 1 (of 1 free photos in the article)
-[13:53:26] Visuals 1/7
-[13:53:53] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[13:53:53] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[13:57:27] Short ready: short1.mp4 (42.9s, 7 lines, 'The Gallery Shot That Shook Poland')
-[13:57:30] Facts source: Wikipedia 'Kuldhara' (9785 chars)
-[13:57:30] Short 3 (vanished, round 2): Kuldhara Village Vanishes (Wikipedia 'Kuldhara')
-[13:57:40] Waiting 28s for openai/gpt-oss-120b token budget
-[13:58:09] Fact fix line 0: states overnight abandonment as fact
-[13:58:09] Fact fix line 2: claims sudden departure as fact
-[13:58:09] Fact fix line 6: repeats overnight vanishing as fact
-[13:58:09] Fact check: 3 line(s) corrected (91 -> 97 words)
-[13:58:23] Real evidence on scene 2: Kuldhara village in Thar Desert, Rajasthan, India
-[13:58:25] Real evidence on scene 4: Kuldhara
-[13:58:25] Real evidence shots: 2 (of 5 free photos in the article)
-[13:58:28] Visuals 1/7
-[13:58:34] Scene 3: AI picture has fake writing in it - making a new one
-[13:58:42] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[13:58:42] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[14:01:54] Short ready: short2.mp4 (44.4s, 7 lines, 'The Lost Desert Village')
-[14:01:55] Shorts ready: 3
-[14:01:57] Uploaded https://youtu.be/S9EcIQX9Yjk (private, publishes 2026-12-16T17:30:00Z)
-[14:01:57] Short 'When Did the 1906 Vesuvius Eruption Occur?' goes public 2026-12-16T17:30:00Z (17:30 UK time)
-[14:01:59] Uploaded https://youtu.be/h9GJFG7PmV0 (private, publishes 2026-12-16T21:00:00Z)
-[14:01:59] Short 'The Gallery Shot That Shook Poland' goes public 2026-12-16T21:00:00Z (21:00 UK time)
-[14:02:02] Uploaded https://youtu.be/9M-Vuf85epQ (private, publishes 2026-12-17T00:30:00Z)
-[14:02:02] Short 'The Lost Desert Village' goes public 2026-12-17T00:30:00Z (00:30 UK time)
-[14:02:04] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[14:09:29] Topic promised by the last video: Sultana
+[14:09:29] Topic (evergreen, series Lost at Sea): Sultana - best YouTube video 981,158 views, 6 over 100k
+[14:09:29] YouTube views for 'Vlad the Impaler': best 17,380,789, 5 videos over 100k
+[14:09:29] Topic (evergreen, series Unsolved Mysteries): Vlad the Impaler - best YouTube video 17,380,789 views, 5 over 100k
+[14:09:30] Facts source: Wikipedia 'Vlad the Impaler' (51383 chars)
+[14:09:30] Facts source: Wikipedia 'Sultana (steamboat)' (21040 chars)
+[14:09:30] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[14:09:34] AI writer ok: groq openai/gpt-oss-120b
+[14:09:34] Angle not backed by the facts (The chief engineer who delayed a crucial boiler repair to keep the overloaded Sultana on schedule.) - asking again
+[14:09:37] Waiting 29s for openai/gpt-oss-120b token budget
+[14:10:09] Topic: Sultana (evergreen) | Sultana: The Captain Who Drove News to Tragedy | angle: The captain who raced to spread Lincoln’s assassination news deliberately ignored a critical boiler repair, sealing the disaster.
+[14:10:12] Waiting 32s for openai/gpt-oss-120b token budget
+[14:10:51] Chapter 1 only 207 of ~330 words, asking for the full length
+[14:10:54] Waiting 37s for openai/gpt-oss-120b token budget
+[14:11:35] Chapter 1: 13 scenes
+[14:11:35] Chapter 2 only 196 of ~330 words, asking for the full length
+[14:11:38] Waiting 37s for openai/gpt-oss-120b token budget
+[14:12:19] Chapter 2: 13 scenes
+[14:12:22] Waiting 34s for openai/gpt-oss-120b token budget
+[14:13:05] Chapter 3: 15 scenes
+[14:13:05] Chapter 4: 13 scenes
+[14:13:08] Waiting 25s for openai/gpt-oss-120b token budget
+[14:13:36] Chapter 5 only 205 of ~330 words, asking for the full length
+[14:13:39] Waiting 58s for openai/gpt-oss-120b token budget
+[14:14:41] Chapter 5: 12 scenes
+[14:14:41] Opening scene: 5 lines (60 words)
+[14:14:44] Waiting 43s for openai/gpt-oss-120b token budget
+[14:15:27] Fact check: 0 line(s) corrected (1414 -> 1414 words)
+[14:15:30] Waiting 55s for openai/gpt-oss-120b token budget
+[14:16:26] Made-up quote removed in line 21: Mechanic James Porter arrived with tools, ready to cut out the ruptured seam. Wintringer w
+[14:16:30] Title not backed by the facts: 'Sultana: The Captain Who Drove News to Tragedy' (Implies the captain caused the tragedy by spreading news, which is not proven by the facts.)
+[14:16:34] Title not backed by the facts: 'Sultana: Did Spreading the News Seal Its Fate?' (Implies spreading the news caused the disaster, which the facts do not state)
+[14:16:37] Title not backed by the facts: 'Sultana: Did Spreading the News Seal Its Fate?' (Title implies that spreading the news caused the disaster, which the facts do not state.)
+[14:16:41] Title not backed by the facts: 'Sultana: Did Spreading the News Seal Its Fate?' (Title implies spreading the news caused the disaster, which the source does not state.)
+[14:16:41] Story attempt 1 failed: title could not be backed by the facts - not uploading: 'Sultana: Did Spreading the News Seal Its Fate?'
+[14:16:41] Topic promised by the last video: Sultana
+[14:16:41] Topic (evergreen, series Lost at Sea): Sultana - best YouTube video 981,158 views, 6 over 100k
+[14:16:41] Topic (evergreen, series Unsolved Mysteries): Vlad the Impaler - best YouTube video 17,380,789 views, 5 over 100k
+[14:16:42] Facts source: Wikipedia 'Vlad the Impaler' (51383 chars)
+[14:16:42] Facts source: Wikipedia 'Sultana (steamboat)' (21040 chars)
+[14:16:44] Waiting 39s for openai/gpt-oss-120b token budget
+[14:17:30] groq openai/gpt-oss-120b: 429 rate limit, waiting 43s then retrying
+[14:18:18] Thumbnail text 'Hidden Flaw' repeats a recent word (Hidden) - asking for a new one
+[14:18:21] Topic: Sultana (evergreen) | Sultana: The Engineer Who Hid a Fatal Crack | angle: The Sultana disaster was sparked by a single, desperate decision by chief engineer Nathan Wintringer to hide a critical boiler flaw.
+[14:18:24] Waiting 40s for openai/gpt-oss-120b token budget
+[14:19:09] Chapter 1 only 210 of ~330 words, asking for the full length
+[14:19:12] Waiting 45s for openai/gpt-oss-120b token budget
+[14:20:02] Chapter 1: 14 scenes
+[14:20:02] Chapter 2 only 179 of ~330 words, asking for the full length
+[14:20:05] Waiting 43s for openai/gpt-oss-120b token budget
+[14:20:51] Chapter 2: 13 scenes
+[14:20:54] Waiting 42s for openai/gpt-oss-120b token budget
+[14:21:45] Chapter 3: 16 scenes
+[14:21:45] Chapter 4: 14 scenes
+[14:21:48] Waiting 45s for openai/gpt-oss-120b token budget
+[14:22:36] Chapter 5: 13 scenes
+[14:22:36] Opening line left out - it gives the answer away (Lincoln): Captain Mason raced to spread Lincoln’s death, ignoring a leaking boiler.
+[14:22:36] Opening scene: 4 lines (50 words)
+[14:22:36] Note: chapter 3 has no exact year in it
+[14:22:39] Waiting 36s for openai/gpt-oss-120b token budget
+[14:23:18] Fact check: 0 line(s) corrected (1401 -> 1401 words)
+[14:23:18] Fact check: title changed from 'Sultana: The Engineer Who Hid a Fatal Crack' to 'Sultana: What Killed the Overloaded Steamboat'
+[14:23:21] Waiting 47s for openai/gpt-oss-120b token budget
+[14:24:09] Made-up quote removed in line 25: A foreman whispered to a guard, "If that seam breaks, we all drown," but the guard shrugge
+[14:24:16] Title proof found in the article: 'Although Sultana had a legal capacity of only 376 passengers, by the time she backed away from Vicksburg on the night of'
+[14:24:19] Waiting 33s for openai/gpt-oss-120b token budget
+[14:24:52] Documentary extras: place Memphis, Tennessee, journey St. Louis -> New Orleans, people James Cass Mason, Nathan Wintringer, George Augustus Williams, year 1865
+[14:24:52] Story written with 26 AI requests
+[14:24:52] Voice for 75 scenes...
+[14:26:15] Voice: google, 5 requests for 75 scenes
+[14:26:15] Narration: 9.7 min
+[14:26:34] Caption sync: 1374/1422 words matched to the voice
+[14:26:34] Visuals...
+[14:26:36] Real evidence on scene 66: The Sultana Disaster
+[14:26:37] Real evidence on scene 14: Sultana disaster historic marker
+[14:26:37] Real evidence shots: 2 (of 5 free photos in the article)
+[14:26:39] Visuals 1/75
+[14:27:00] Visuals 11/75
+[14:27:20] Visuals 21/75
+[14:27:40] Visuals 31/75
+[14:28:05] Visuals 41/75
+[14:28:30] Visuals 51/75
+[14:28:52] Visuals 61/75
+[14:29:11] Scene 69: AI picture has fake writing in it - making a new one
+[14:29:15] Visuals 71/75
+[14:29:25] Visuals for 75/75 scenes - historical film 0, stock video 16, archive photos 4, AI pictures from the script 52, other pictures 3 (AI-made 52)
+[14:29:25] AI-made realistic pictures in the video: 52 scene(s) -> synthetic-content label ON
+[14:29:35] Globe: zoom to Memphis, Tennessee (35.19055556, -90.11444444)
+[14:29:46] Globe: journey St. Louis -> New Orleans
+[14:29:46] No free-licence photo for Nathan Wintringer - name card skipped
+[14:29:46] Person card: George Augustus Williams (English painter)
+[14:31:02] Newspaper clipping: Image 2 Of The Kenosha Telegraph, 1865-11-09 - Chronicling America, Library of Congress
+[14:31:02] Fact cards: 3
+[14:31:02] Scene clips...
+[14:31:16] Clip 1/75
+[14:32:42] Clip 11/75
+[14:34:52] Clip 21/75
+[14:36:40] Clip 31/75
+[14:38:50] Clip 41/75
+[14:41:39] Clip 51/75
+[14:43:48] Clip 61/75
+[14:47:03] Clip 71/75
+[14:48:23] Music: track.mp3 ['Music: "Darkest Child" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[14:51:24] Sound effects: boat horns, boom, clock ticking, construction clang, construction noise, crackling fire, creaking wood, crowd murmur, dark drone, deep water, dripping bottle, explosion, explosion boom, fire crackle, fire roar, footsteps wood, gavel thud, hammering, low hum, metal clang, metal clank, metal crackle, 
+[14:51:27] Final long render...
+[15:09:21] Facts source: Wikipedia 'Lituya Bay' (5651 chars)
+[15:09:21] Short 1 (hidden_truth, round 1): Lituya Bay Megatsunami (Wikipedia 'Lituya Bay')
+[15:09:28] Short script (Lituya Bay Megatsunami): main claim not found in the facts - writing again
+[15:09:31] Waiting 30s for openai/gpt-oss-120b token budget
+[15:10:06] Short script (Lituya Bay Megatsunami): main claim not found in the facts - writing again
+[15:10:09] Waiting 33s for openai/gpt-oss-120b token budget
+[15:10:46] Short script (Lituya Bay Megatsunami): main claim not found in the facts - writing again
+[15:10:46] Short (hidden_truth) failed: no usable Short script for Lituya Bay Megatsunami
+[15:10:53] Facts source: Wikipedia 'Lizzie Borden' (28624 chars)
+[15:10:53] Short 1 (one_night, round 1): Lizzie Borden Murder Night (Wikipedia 'Lizzie Borden')
+[15:10:55] Waiting 42s for openai/gpt-oss-120b token budget
+[15:11:41] Short script (Lizzie Borden Murder Night): no loop ending - writing again
+[15:11:44] Waiting 36s for openai/gpt-oss-120b token budget
+[15:12:27] Waiting 24s for openai/gpt-oss-120b token budget
+[15:12:53] Fact fix line 2: Incorrect weapon description for Abby; she was struck with multiple blows, not an axe wound.
+[15:12:53] Fact fix line 3: Wrong cause of death for Andrew and inaccurate estate value; he was hatchet‑wounded and his estate was worth about $250,
+[15:12:53] Fact check: 2 line(s) corrected (95 -> 95 words)
+[15:12:56] Waiting 35s for openai/gpt-oss-120b token budget
+[15:13:42] Real evidence on scene 3: Andrew Borden slain body
+[15:13:43] Real evidence on scene 5: Lizzie Borden by B.W. Clinedinst
+[15:13:43] Real evidence shots: 2 (of 5 free photos in the article)
+[15:13:45] Visuals 1/8
+[15:13:56] Visuals for 8/8 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[15:13:56] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[15:16:48] Short ready: short0.mp4 (44.3s, 8 lines, 'The Night the Borden House Turned Deadly')
+[15:16:50] Facts source: Wikipedia 'Love Canal' (46481 chars)
+[15:16:50] Short 2 (strange_accident, round 1): Love Canal Disaster (Wikipedia 'Love Canal')
+[15:16:59] Waiting 33s for openai/gpt-oss-120b token budget
+[15:17:34] Fact fix line 1: Mentions dioxin, which is not supported by the source facts.
+[15:17:34] Fact fix line 4: Specifies benzene and dioxin, which are not confirmed by the source facts.
+[15:17:34] Fact check: 2 line(s) corrected (87 -> 86 words)
+[15:17:38] Title not backed by the facts: 'The Night the Toxic Trench Swallowed a Town' (Implies the trench physically swallowed the town, which the facts do not state.)
+[15:17:41] Waiting 36s for openai/gpt-oss-120b token budget
+[15:18:18] Title not backed by the facts: 'The Night the Toxic Trench Threatened a Town' (Title implies a specific night event not described in the facts)
+[15:18:25] Title proof found in the article: 'the abandoned dig project left a one mile (1.6 km) long, about 40 ft (12 m) deep trench'
+[15:18:25] Title backed by the facts after rewriting: 'Did a Toxic Trench Threaten the Town?'
+[15:18:33] Real evidence on scene 3: A view of Love Canal in 2012
+[15:18:34] Real evidence on scene 1: Looking down 99th Street in Love Canal
+[15:18:34] Real evidence shots: 2 (of 3 free photos in the article)
+[15:18:38] Visuals 1/7
+[15:18:53] Visuals for 7/7 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
+[15:18:53] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
+[15:21:01] Short ready: short1.mp4 (42.2s, 7 lines, 'Did a Toxic Trench Threaten the Town?')
+[15:21:02] Facts source: Wikipedia 'Disappearance of Harold Holt' (23028 chars)
+[15:21:02] Short 3 (on_this_day, round 1): Disappearance of Harold Holt (Wikipedia 'Disappearance of Harold Holt')
+[15:21:06] Short script (Disappearance of Harold Holt): main claim not found in the facts - writing again
+[15:21:09] Waiting 32s for openai/gpt-oss-120b token budget
+[15:21:49] Waiting 40s for openai/gpt-oss-120b token budget
+[15:22:32] Fact fix line 2: Invented detail about witnesses not supported by facts
+[15:22:32] Fact check: 1 line(s) corrected (85 -> 86 words)
+[15:22:39] Title proof found in the article: 'On 17 December 1967, Harold Holt, the 17th prime minister of Australia, disappeared while swimming in the sea near Ports'
+[15:22:46] Real evidence on scene 1: Cheviot Beach
+[15:22:46] Real evidence shots: 1 (of 4 free photos in the article)
+[15:22:46] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (798f3038-'
+[15:22:46] Cloudflare daily free limit reached - no more AI pictures today
+[15:22:48] Visuals 1/7
+[15:22:52] Visuals for 7/7 scenes - historical film 0, stock video 3, archive photos 1, AI pictures from the script 0, other pictures 3 (AI-made 0)
+[15:22:52] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[15:23:47] Short ready: short2.mp4 (36.2s, 7 lines, 'The Day Australia’s Leader Vanished')
+[15:23:49] Long video ready: 9.7 min, 3 shorts
+[15:23:59] Uploaded https://youtu.be/YmbWtl9bR4g (public)
+[15:24:04] Thumbnail set
+[15:24:05] Subtitles (CC) uploaded
+[15:24:05] Added to playlist 'Lost at Sea'
+[15:24:06] Comment posted: Did you know who really decided to overload the Sultana that night?
+[15:24:08] Uploaded https://youtu.be/_OqIQKyANNc (private, publishes 2026-12-17T17:30:00Z)
+[15:24:08] Short 'The Night the Borden House Turned Deadly' goes public 2026-12-17T17:30:00Z (17:30 UK time)
+[15:24:12] Uploaded https://youtu.be/-b6XpnLI1OE (private, publishes 2026-12-17T21:00:00Z)
+[15:24:12] Short 'Did a Toxic Trench Threaten the Town?' goes public 2026-12-17T21:00:00Z (21:00 UK time)
+[15:24:14] Uploaded https://youtu.be/auhZkAPxkoM (private, publishes 2026-12-18T00:30:00Z)
+[15:24:14] Short 'The Day Australia’s Leader Vanished' goes public 2026-12-18T00:30:00Z (00:30 UK time)
+[15:24:16] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
