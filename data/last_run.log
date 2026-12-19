@@ -1,73 +1,66 @@
-[13:45:22] Shorts-only day - documentaries are made on Monday, Thursday
-[13:45:23] Music: track.mp3 ['Music: "Ghost Story" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[13:45:30] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[13:45:32] AI writer ok: groq openai/gpt-oss-120b
-[13:45:32] Facts source: Wikipedia 'RMS Lusitania' (59661 chars)
-[13:45:32] Short 1 (hidden_truth, round 1): RMS Lusitania sinking (Wikipedia 'RMS Lusitania')
-[13:45:39] Short script (RMS Lusitania sinking): main claim not found in the facts - writing again
-[13:45:42] Waiting 35s for openai/gpt-oss-120b token budget
-[13:46:20] Short script (RMS Lusitania sinking): main claim not found in the facts - writing again
-[13:46:23] Waiting 27s for openai/gpt-oss-120b token budget
-[13:46:54] Short script (RMS Lusitania sinking): main claim not found in the facts - writing again
-[13:46:54] Short (hidden_truth) failed: no usable Short script for RMS Lusitania sinking
-[13:46:59] Facts source: Wikipedia 'Murder of Kitty Genovese' (22818 chars)
-[13:46:59] Short 1 (one_night, round 1): Kitty Genovese Murder Night (Wikipedia 'Murder of Kitty Genovese')
-[13:47:02] Waiting 32s for openai/gpt-oss-120b token budget
-[13:47:38] Short script (Kitty Genovese Murder Night): no loop ending - writing again
-[13:47:41] Waiting 33s for openai/gpt-oss-120b token budget
-[13:48:19] Short script (Kitty Genovese Murder Night): main claim not found in the facts - writing again
-[13:48:22] Waiting 21s for openai/gpt-oss-120b token budget
-[13:48:48] Waiting 37s for openai/gpt-oss-120b token budget
-[13:49:30] Fact fix line 3: inaccurate description of attack location
-[13:49:30] Fact fix line 4: unsupported claim about neighbors' assumptions
-[13:49:30] Fact check: 2 line(s) corrected (86 -> 86 words)
-[13:49:34] Title not backed by the facts: 'The Night the Queens Murder Shocked a City' (Implies the murder shocked the city, but facts say it received little immediate attention.)
-[13:49:37] Waiting 42s for openai/gpt-oss-120b token budget
-[13:50:19] Title backed by the facts after rewriting: 'The Night a Queens Murder Stirred Controversy'
-[13:50:27] Real evidence on scene 3: This image shows the alleyway from the Kew Gardens
-[13:50:28] Real evidence on scene 1: Kitty Genovese's Childhood Home at 29 St Johns Pl
-[13:50:28] Real evidence shots: 2 (of 3 free photos in the article)
-[13:50:32] Commons film skip File:Seattle - c. 1930 street scenes, etc.ogv: could not convert string to float: 'N/A'
-[13:50:32] Commons film skip File:Why We Fight- War Comes to America.webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
-[13:50:32] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (4b7695b8-'
-[13:50:32] Cloudflare daily free limit reached - no more AI pictures today
-[13:50:32] Visuals 1/7
-[13:50:42] Visuals for 7/7 scenes - historical film 0, stock video 2, archive photos 2, AI pictures from the script 0, other pictures 3 (AI-made 0)
-[13:50:42] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[13:51:53] Short ready: short0.mp4 (35.4s, 7 lines, 'The Night a Queens Murder Stirred Controversy')
-[13:51:56] Facts source: Wikipedia 'USS Scorpion (SSN-589)' (32345 chars)
-[13:51:56] Short 2 (vanished, round 1): Lost Submarine Scorpion (Wikipedia 'USS Scorpion (SSN-589)')
-[13:51:58] Waiting 19s for openai/gpt-oss-120b token budget
-[13:52:23] Waiting 37s for openai/gpt-oss-120b token budget
-[13:53:03] Fact fix line 4: Implies lights were still on, which is not supported; only a light was found in the open position.
-[13:53:03] Fact fix line 5: Claims investigators named torpedo malfunction or hydrogen explosion, which they did not; they only ruled out sabotage a
-[13:53:03] Fact check: 2 line(s) corrected (81 -> 81 words)
-[13:53:11] Title proof found in the article: 'Retired acoustics expert Bruce Rule, a long-time analyst for the Integrated Undersea Surveillance System (IUSS), wrote t'
-[13:53:23] Real evidence on scene 4: Bow Scorpion
-[13:53:23] Real evidence on scene 6: Bow part Scorpion
-[13:53:23] Real evidence shots: 2 (of 7 free photos in the article)
-[13:53:27] Visuals 1/7
-[13:53:42] Visuals for 7/7 scenes - historical film 2, stock video 2, archive photos 2, AI pictures from the script 0, other pictures 1 (AI-made 0)
-[13:53:42] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[13:54:56] Short ready: short1.mp4 (35.2s, 7 lines, 'What Silenced the Scorpion in the Deep')
-[13:54:57] Facts source: Wikipedia 'Lake Peigneur' (5048 chars)
-[13:54:57] Short 3 (strange_accident, round 1): Lake Peigneur Sinkhole (Wikipedia 'Lake Peigneur')
-[13:55:07] Waiting 23s for openai/gpt-oss-120b token budget
-[13:55:34] Fact fix line 0: States lake vanished and was bottomless, which is unsupported
-[13:55:34] Fact fix line 6: Calls the lake a bottomless void, which is inaccurate
-[13:55:34] Fact check: 2 line(s) corrected (84 -> 90 words)
-[13:55:37] Title not backed by the facts: 'The Day Lake Peigneur Became a Bottomless Pit' (Implies lake became bottomless, which facts do not state)
-[13:55:41] Title backed by the facts after rewriting: 'The Day Lake Peigneur Drained Into a Salt Mine'
-[13:55:49] No free-licence photos in the article - no real evidence shots
-[13:55:51] Visuals 1/7
-[13:56:05] Visuals for 7/7 scenes - historical film 0, stock video 6, archive photos 0, AI pictures from the script 0, other pictures 1 (AI-made 0)
-[13:56:05] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[13:57:34] Short ready: short2.mp4 (38.3s, 7 lines, 'The Day Lake Peigneur Drained Into a Salt Mine')
-[13:57:35] Shorts ready: 3
-[13:57:38] Uploaded https://youtu.be/R8Y4F1xhUJA (private, publishes 2026-12-18T17:30:00Z)
-[13:57:38] Short 'The Night a Queens Murder Stirred Controversy' goes public 2026-12-18T17:30:00Z (17:30 UK time)
-[13:57:40] Uploaded https://youtu.be/PrwHDgWra0g (private, publishes 2026-12-18T21:00:00Z)
-[13:57:40] Short 'What Silenced the Scorpion in the Deep' goes public 2026-12-18T21:00:00Z (21:00 UK time)
-[13:57:42] Uploaded https://youtu.be/LIvUu6uAUwo (private, publishes 2026-12-19T00:30:00Z)
-[13:57:42] Short 'The Day Lake Peigneur Drained Into a Salt Mine' goes public 2026-12-19T00:30:00Z (00:30 UK time)
-[13:57:45] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[13:05:12] Shorts-only day - documentaries are made on Monday, Thursday
+[13:05:39] Music: track.mp3 ['Music: "Unseen Horrors" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[13:05:46] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[13:05:47] AI writer ok: groq openai/gpt-oss-120b
+[13:05:48] Facts source: Wikipedia 'Cadbury' (44605 chars)
+[13:05:48] Short 1 (hidden_truth, round 1): The Poisoned Chocolate Factory (Wikipedia 'Cadbury')
+[13:05:56] Short script (The Poisoned Chocolate Factory): main claim not found in the facts - writing again
+[13:05:59] Waiting 54s for openai/gpt-oss-120b token budget
+[13:06:58] Waiting 27s for openai/gpt-oss-120b token budget
+[13:07:26] Fact fix line 3: invented claim not supported by source
+[13:07:26] Fact fix line 6: dramatic speculation not supported by source
+[13:07:26] Fact check: 2 line(s) corrected (95 -> 95 words)
+[13:07:30] Title not backed by the facts: 'The Dark Secret Behind Cadbury’s Factory Closure' (Implies a hidden 'secret' cause not stated in facts)
+[13:07:33] Waiting 38s for openai/gpt-oss-120b token budget
+[13:08:11] Title not backed by the facts: 'What Led to Cadbury’s Factory Closures?' (Title implies a specific cause for Cadbury factory closures not detailed in facts)
+[13:08:15] Title not backed by the facts: 'What Caused Cadbury’s Factory Closures?' (Implies a cause not stated in the facts)
+[13:08:18] Title backed by the facts after rewriting: 'Why Did Cadbury Close the Somerdale Factory?'
+[13:08:33] Real evidence on scene 1: Beamish Museum , County Durham, England
+[13:08:33] Real evidence on scene 4: Cadbury's Chocolate Factory - geograph.org.uk
+[13:08:33] Real evidence shots: 2 (of 26 free photos in the article)
+[13:08:37] Visuals 1/7
+[13:08:50] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[13:08:50] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[13:11:43] Short ready: short0.mp4 (40.7s, 7 lines, 'Why Did Cadbury Close the Somerdale Factory?')
+[13:11:46] Facts source: Wikipedia 'Hawley Harvey Crippen' (15236 chars)
+[13:11:46] Short 2 (one_night, round 1): Dr. Crippen Murder (Wikipedia 'Hawley Harvey Crippen')
+[13:11:51] Short script (Dr. Crippen Murder): no loop ending - writing again
+[13:11:54] Waiting 36s for openai/gpt-oss-120b token budget
+[13:12:32] Short script (Dr. Crippen Murder): 68 words - writing again
+[13:12:41] Waiting 48s for openai/gpt-oss-120b token budget
+[13:13:31] Fact fix line 2: Incorrect title "Detective" and gender pronoun; Le Neve was not a detective.
+[13:13:31] Fact fix line 3: Wrong pronoun "himself"; Le Neve is female.
+[13:13:31] Fact check: 2 line(s) corrected (95 -> 96 words)
+[13:13:35] Title not backed by the facts: 'The Night the Doctor Fled with a Murdered Wife' (Implies he fled with his murdered wife, but he fled alone with his lover after killing her.)
+[13:13:38] Waiting 41s for openai/gpt-oss-120b token budget
+[13:14:23] Title proof found in the article: 'However, Crippen and Le Neve assumed Dew had more evidence than he had and fled in panic to Brussels'
+[13:14:23] Title backed by the facts after rewriting: 'The Night the Doctor Fled After His Wife's Murder'
+[13:14:33] Real evidence on scene 5: Dr. Crippen and Ethel Leneve on trial
+[13:14:33] Real evidence shots: 1 (of 5 free photos in the article)
+[13:14:36] Visuals 1/7
+[13:14:56] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[13:14:56] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[13:17:34] Short ready: short1.mp4 (40.2s, 7 lines, 'The Night the Doctor Fled After His Wife's Murder')
+[13:17:35] Facts source: Wikipedia 'SilkAir Flight 185' (15519 chars)
+[13:17:35] Short 3 (on_this_day, round 1): SilkAir Flight 185 (Wikipedia 'SilkAir Flight 185')
+[13:17:38] Short script (SilkAir Flight 185): main claim not found in the facts - writing again
+[13:17:41] Waiting 29s for openai/gpt-oss-120b token budget
+[13:18:16] Waiting 32s for openai/gpt-oss-120b token budget
+[13:18:52] Fact fix line 0: The line says the flight "vanished" over the river, which is not supported; the flight crashed into the Musi River, kill
+[13:18:52] Fact check: 1 line(s) corrected (91 -> 91 words)
+[13:18:58] Waiting 47s for openai/gpt-oss-120b token budget
+[13:19:45] Title proof found in the article: 'the aircraft hit the Musi River, near Palembang, Sumatra, killing all 104 people on board'
+[13:19:55] Real evidence on scene 1: Sign based on photograph with front view
+[13:19:55] Real evidence shots: 1 (of 4 free photos in the article)
+[13:19:58] Visuals 1/7
+[13:20:19] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[13:20:19] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[13:23:11] Short ready: short2.mp4 (44.3s, 7 lines, 'The River That Hid a Mystery')
+[13:23:12] Shorts ready: 3
+[13:23:15] Uploaded https://youtu.be/N__gBeHGBus (private, publishes 2026-12-19T17:30:00Z)
+[13:23:15] Short 'Why Did Cadbury Close the Somerdale Factory?' goes public 2026-12-19T17:30:00Z (17:30 UK time)
+[13:23:18] Uploaded https://youtu.be/FTOUG4LLoS8 (private, publishes 2026-12-19T21:00:00Z)
+[13:23:18] Short 'The Night the Doctor Fled After His Wife's Murder' goes public 2026-12-19T21:00:00Z (21:00 UK time)
+[13:23:19] Uploaded https://youtu.be/P5U8wOcDWaA (private, publishes 2026-12-20T00:30:00Z)
+[13:23:19] Short 'The River That Hid a Mystery' goes public 2026-12-20T00:30:00Z (00:30 UK time)
+[13:23:22] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
