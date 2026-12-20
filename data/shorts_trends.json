@@ -1,140 +1,132 @@
 {
- "week": "2026-W50",
- "date": "2026-12-13",
+ "week": "2026-W51",
+ "date": "2026-12-20",
  "style_weights": {
-  "on_this_day": 0.52,
-  "vanished": 0.64,
-  "strange_accident": 0.45,
+  "on_this_day": 0.45,
+  "vanished": 1.0,
+  "strange_accident": 0.53,
   "one_night": 1.0,
-  "hidden_truth": 0.75
+  "hidden_truth": 0.87
  },
  "title_patterns": [
-  "The ___ ___ ___",
-  "___ ___ #shorts",
-  "___’s ___ ___ ___",
-  "___ ___ ___: The ___ ___"
+  "The ___ ___ #shorts",
+  "___ ___ ___: ___ ___",
+  "___ ___ ___ | ___ ___",
+  "___ ___ ___ #___"
  ],
  "shape": {
-  "median_words": 9,
-  "median_chars": 51,
+  "median_words": 11,
+  "median_chars": 66,
   "question_pct": 0,
-  "number_pct": 25,
+  "number_pct": 35,
   "you_pct": 0,
   "starts_the_pct": 15,
   "starts_why_how_what_pct": 0,
-  "caps_word_pct": 15
+  "caps_word_pct": 20
  },
  "story_kinds": [
   [
    "crime case / trial",
-   7
+   8
   ],
   [
    "murder / killer",
-   4
+   3
+  ],
+  [
+   "disappearance",
+   3
   ],
   [
    "mystery / unexplained",
    2
   ],
   [
-   "disappearance",
-   1
-  ],
-  [
    "war / soldiers",
-   1
+   2
   ]
  ],
  "story_notes": [
-  "Fast‑paced, visually‑driven narratives with a shocking hook work best.",
-  "Brief, platform‑specific tags and a clear crime focus attract short‑form viewers.",
-  "Personalized intrigue—naming a suspect or victim—drives curiosity."
+  "High‑impact, fast‑paced narratives with a shocking hook work best for Shorts.",
+  "Mystery‑driven titles that promise a reveal attract curious viewers.",
+  "Combining a specific case name with a bold claim draws true‑crime fans."
  ],
  "own_styles": {
   "vanished": {
-   "n": 10,
-   "avg": 128,
+   "n": 14,
+   "avg": 104,
    "best": "What Vanished Over the Atlantic"
   },
   "strange_accident": {
-   "n": 10,
-   "avg": 116,
+   "n": 13,
+   "avg": 96,
    "best": "What Shattered Siberian Forest in 1908?"
   },
   "on_this_day": {
-   "n": 6,
-   "avg": 133,
+   "n": 12,
+   "avg": 82,
    "best": "What Tragedy Struck the Who's 1979 Concert?"
   },
   "one_night": {
-   "n": 9,
-   "avg": 255,
+   "n": 13,
+   "avg": 181,
    "best": "When the Coal Tip Became a Killer Avalanche"
   },
   "hidden_truth": {
-   "n": 9,
+   "n": 13,
    "avg": 54,
    "best": "The Night the River Steamer Became an Inferno"
   }
  },
  "own_question_vs_statement": {
-  "question_avg": 103,
-  "statement_avg": 178
+  "question_avg": 86,
+  "statement_avg": 122
  },
  "top": [
   {
-   "title": "Only Murders in London | Official Trailer | Hulu",
-   "channel": "Hulu",
-   "views": 26324871,
-   "seconds": 145,
+   "title": "Divide and Conquer tactics by kings(gov).",
+   "channel": "vivi2D",
+   "views": 4580669,
+   "seconds": 81,
    "style": "other",
-   "id": "Pqb80zv19V4"
+   "id": "wvJOVpuoYBI"
   },
   {
    "title": "American Soldiers Turned Super Bazookas Into Tank Traps #shorts | Dark History",
    "channel": "Dark History",
-   "views": 967970,
+   "views": 984630,
    "seconds": 6,
    "style": "hidden_truth",
    "id": "WgZMY0z_QSY"
   },
   {
-   "title": "The Dark Secret of the \"Father of Gynecology\" #history",
-   "channel": "The History Girl",
-   "views": 881075,
-   "seconds": 26,
-   "style": "hidden_truth",
-   "id": "O54iyVMqhRM"
-  },
-  {
-   "title": "Bali nayak khel 👀👀🙊 #odisa #darkhistory #culture #religion",
-   "channel": "Sahilsstory",
-   "views": 448442,
-   "seconds": 40,
-   "style": "other",
-   "id": "brBIAcVkW0U"
-  },
-  {
-   "title": "Youth Pastor Pleads for Mercy After Attempted Murder of His Family | Court Cam | Crime 360 #shorts",
-   "channel": "Crime 360",
-   "views": 425640,
-   "seconds": 180,
-   "style": "other",
-   "id": "ReeaaGbtIk8"
-  },
-  {
    "title": "2026 का अब तक का सबसे बड़ा दर्दनाक केस | Crime Patrol | क्राइमपेट्रोल | New Episode | #2026",
    "channel": "Dark Files Hindi",
-   "views": 406495,
+   "views": 618879,
    "seconds": 46,
    "style": "other",
    "id": "LvUFUNCwelQ"
   },
   {
+   "title": "2026 का अब तक का सबसे बड़ा दर्दनाक केस | Crime Patrol | क्राइमपेट्रोल | New Episode | #2026",
+   "channel": "Crime Drama Breakdown",
+   "views": 554459,
+   "seconds": 23,
+   "style": "other",
+   "id": "9M9SSfGSceo"
+  },
+  {
+   "title": "Youth Pastor Pleads for Mercy After Attempted Murder of His Family | Court Cam | Crime 360 #shorts",
+   "channel": "Crime 360",
+   "views": 440535,
+   "seconds": 180,
+   "style": "other",
+   "id": "ReeaaGbtIk8"
+  },
+  {
    "title": "History’s Greatest Mystery: 1177 BCE the Year the World Went Dark 👀",
    "channel": "Today I Learned Science",
-   "views": 250627,
+   "views": 324174,
    "seconds": 170,
    "style": "other",
    "id": "ltgGHdORI2A"
@@ -142,55 +134,39 @@
   {
    "title": "GTA 6's True Crime Podcast Covers Up A GTA 5 Murder",
    "channel": "Critical Geek",
-   "views": 224099,
+   "views": 225972,
    "seconds": 117,
    "style": "other",
    "id": "c8aPlewc3N8"
   },
   {
-   "title": "Real Crime Stories, Police Bodycam & True Crime",
-   "channel": "𝐂𝐑𝐈𝐌𝐄𝐍 𝐄𝐍 𝐄𝐋 𝐎𝐄𝐒𝐓𝐄",
-   "views": 187322,
-   "seconds": 28,
+   "title": "Mukta Jain Dowry and Death Case :Truecrime story of forced suicide by in-laws",
+   "channel": "Abhay True Crime",
+   "views": 220001,
+   "seconds": 170,
    "style": "other",
-   "id": "wG9MhrrQKOA"
+   "id": "inZqJ9bc2a0"
   },
   {
-   "title": "Thanksgiving’s Dark Truth 🇺🇸😥💔  #facts #history  #thanksgiving",
-   "channel": "Unbroken Legacy",
-   "views": 168358,
-   "seconds": 180,
-   "style": "hidden_truth",
-   "id": "uB1X629HvE8"
-  },
-  {
-   "title": "The Most Disturbing Detail in the Tara Grinstead Case 😨",
-   "channel": "Shawn Ryan Show",
-   "views": 142452,
-   "seconds": 58,
-   "style": "other",
-   "id": "loXmyZV_B5U"
-  },
-  {
-   "title": "Chinese Man Pushes Japanese Teen to Her Death at Tokyo Train Station",
-   "channel": "Dark Asia with Megan",
-   "views": 141495,
-   "seconds": 136,
-   "style": "other",
-   "id": "9RhpCXFa_WM"
-  },
-  {
-   "title": "Courtroom Victory for #LindsayClancy Defense",
+   "title": "OUTRAGE: Chef Jie Cai “Jacky\" Liang was brutally attacked on the subway on his way home from work.",
    "channel": "Nancy Grace",
-   "views": 130848,
-   "seconds": 29,
+   "views": 218768,
+   "seconds": 105,
    "style": "other",
-   "id": "1DqVKP4InEw"
+   "id": "TMbWubtli_M"
+  },
+  {
+   "title": "The Girl disappeared😱 Amanda Berry Real Case!",
+   "channel": "The_Explainer",
+   "views": 207981,
+   "seconds": 168,
+   "style": "vanished",
+   "id": "VjgPjxXXqUE"
   },
   {
    "title": "The killer left something behind….",
    "channel": "Heart Starts Pounding w/ Kaelyn Moore",
-   "views": 127002,
+   "views": 198349,
    "seconds": 100,
    "style": "hidden_truth",
    "id": "N6yHz_R5PpY"
@@ -198,15 +174,47 @@
   {
    "title": "Wardaat Kisi Aur Ki, Ilzaam Mere Sar! | Crime Files Podcast",
    "channel": "Crime Files Podcast",
-   "views": 126299,
+   "views": 178556,
    "seconds": 179,
    "style": "other",
    "id": "UBwysEuz2-Y"
   },
   {
+   "title": "Thanksgiving’s Dark Truth 🇺🇸😥💔  #facts #history  #thanksgiving",
+   "channel": "Unbroken Legacy",
+   "views": 168502,
+   "seconds": 180,
+   "style": "hidden_truth",
+   "id": "uB1X629HvE8"
+  },
+  {
+   "title": "Chinese Man Pushes Japanese Teen to Her Death at Tokyo Train Station",
+   "channel": "Dark Asia with Megan",
+   "views": 146361,
+   "seconds": 136,
+   "style": "other",
+   "id": "9RhpCXFa_WM"
+  },
+  {
+   "title": "Rome 53 BC: Why the Arrows Never Stopped",
+   "channel": "Empires Of Shadows",
+   "views": 129025,
+   "seconds": 151,
+   "style": "hidden_truth",
+   "id": "zH25HXD-37k"
+  },
+  {
+   "title": "Doctors Removed Healthy Ovaries to Make Women \"Obey\" #history",
+   "channel": "The History Girl",
+   "views": 127819,
+   "seconds": 26,
+   "style": "other",
+   "id": "T7PPdziUJQI"
+  },
+  {
    "title": "BREAKING: Four Missing Women's Remains Identified at Michigan Home #crimejunkies #breakingnews",
    "channel": "Crime Junkie",
-   "views": 124408,
+   "views": 125572,
    "seconds": 169,
    "style": "vanished",
    "id": "RUgQ5NfU1HE"
@@ -214,34 +222,26 @@
   {
    "title": "Жуткое дело Эдуарда Селезнева #детектив #трукрайм #shorts",
    "channel": "Запретное досье",
-   "views": 109276,
+   "views": 123612,
    "seconds": 177,
    "style": "other",
    "id": "lUfYDwJTDqI"
   },
   {
-   "title": "Stolen Brides: The Dark Reality of Medieval Marriage #medieval #history #historyfacts",
-   "channel": "History with Amy",
-   "views": 104410,
-   "seconds": 172,
-   "style": "other",
-   "id": "_clHpG1UxEY"
+   "title": "The Magician Who Made 1,200 People Disappear in Las Vegas! 😱🎩 | 24-Year Mystery  | #shorts #viral",
+   "channel": "Axis Point",
+   "views": 117937,
+   "seconds": 88,
+   "style": "vanished",
+   "id": "6tNN2YafexI"
   },
   {
-   "title": "Woman Who Fooled an Entire Town #HorrorStories #CreepyStories #horror  #HorrorShorts #DarkHistory",
-   "channel": "DARK LOGS ",
-   "views": 103126,
-   "seconds": 94,
+   "title": "This Panther Could See in the Dark. Its Gunner Couldn't. #ww2 #history #war",
+   "channel": "High Ground War",
+   "views": 116029,
+   "seconds": 64,
    "style": "other",
-   "id": "kn95DXsd0nI"
-  },
-  {
-   "title": "Sam Sheppard Was Exhumed 27 Years After His Death",
-   "channel": "History, Mystery, and Horror",
-   "views": 101634,
-   "seconds": 180,
-   "style": "other",
-   "id": "HKstImtq-SY"
+   "id": "VUyM1uxWCdg"
   }
  ]
 }

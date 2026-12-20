@@ -1,66 +1,83 @@
-[13:05:12] Shorts-only day - documentaries are made on Monday, Thursday
-[13:05:39] Music: track.mp3 ['Music: "Unseen Horrors" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[13:05:46] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[13:05:47] AI writer ok: groq openai/gpt-oss-120b
-[13:05:48] Facts source: Wikipedia 'Cadbury' (44605 chars)
-[13:05:48] Short 1 (hidden_truth, round 1): The Poisoned Chocolate Factory (Wikipedia 'Cadbury')
-[13:05:56] Short script (The Poisoned Chocolate Factory): main claim not found in the facts - writing again
-[13:05:59] Waiting 54s for openai/gpt-oss-120b token budget
-[13:06:58] Waiting 27s for openai/gpt-oss-120b token budget
-[13:07:26] Fact fix line 3: invented claim not supported by source
-[13:07:26] Fact fix line 6: dramatic speculation not supported by source
-[13:07:26] Fact check: 2 line(s) corrected (95 -> 95 words)
-[13:07:30] Title not backed by the facts: 'The Dark Secret Behind Cadbury’s Factory Closure' (Implies a hidden 'secret' cause not stated in facts)
-[13:07:33] Waiting 38s for openai/gpt-oss-120b token budget
-[13:08:11] Title not backed by the facts: 'What Led to Cadbury’s Factory Closures?' (Title implies a specific cause for Cadbury factory closures not detailed in facts)
-[13:08:15] Title not backed by the facts: 'What Caused Cadbury’s Factory Closures?' (Implies a cause not stated in the facts)
-[13:08:18] Title backed by the facts after rewriting: 'Why Did Cadbury Close the Somerdale Factory?'
-[13:08:33] Real evidence on scene 1: Beamish Museum , County Durham, England
-[13:08:33] Real evidence on scene 4: Cadbury's Chocolate Factory - geograph.org.uk
-[13:08:33] Real evidence shots: 2 (of 26 free photos in the article)
-[13:08:37] Visuals 1/7
-[13:08:50] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[13:08:50] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[13:11:43] Short ready: short0.mp4 (40.7s, 7 lines, 'Why Did Cadbury Close the Somerdale Factory?')
-[13:11:46] Facts source: Wikipedia 'Hawley Harvey Crippen' (15236 chars)
-[13:11:46] Short 2 (one_night, round 1): Dr. Crippen Murder (Wikipedia 'Hawley Harvey Crippen')
-[13:11:51] Short script (Dr. Crippen Murder): no loop ending - writing again
-[13:11:54] Waiting 36s for openai/gpt-oss-120b token budget
-[13:12:32] Short script (Dr. Crippen Murder): 68 words - writing again
-[13:12:41] Waiting 48s for openai/gpt-oss-120b token budget
-[13:13:31] Fact fix line 2: Incorrect title "Detective" and gender pronoun; Le Neve was not a detective.
-[13:13:31] Fact fix line 3: Wrong pronoun "himself"; Le Neve is female.
-[13:13:31] Fact check: 2 line(s) corrected (95 -> 96 words)
-[13:13:35] Title not backed by the facts: 'The Night the Doctor Fled with a Murdered Wife' (Implies he fled with his murdered wife, but he fled alone with his lover after killing her.)
-[13:13:38] Waiting 41s for openai/gpt-oss-120b token budget
-[13:14:23] Title proof found in the article: 'However, Crippen and Le Neve assumed Dew had more evidence than he had and fled in panic to Brussels'
-[13:14:23] Title backed by the facts after rewriting: 'The Night the Doctor Fled After His Wife's Murder'
-[13:14:33] Real evidence on scene 5: Dr. Crippen and Ethel Leneve on trial
-[13:14:33] Real evidence shots: 1 (of 5 free photos in the article)
-[13:14:36] Visuals 1/7
-[13:14:56] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[13:14:56] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[13:17:34] Short ready: short1.mp4 (40.2s, 7 lines, 'The Night the Doctor Fled After His Wife's Murder')
-[13:17:35] Facts source: Wikipedia 'SilkAir Flight 185' (15519 chars)
-[13:17:35] Short 3 (on_this_day, round 1): SilkAir Flight 185 (Wikipedia 'SilkAir Flight 185')
-[13:17:38] Short script (SilkAir Flight 185): main claim not found in the facts - writing again
-[13:17:41] Waiting 29s for openai/gpt-oss-120b token budget
-[13:18:16] Waiting 32s for openai/gpt-oss-120b token budget
-[13:18:52] Fact fix line 0: The line says the flight "vanished" over the river, which is not supported; the flight crashed into the Musi River, kill
-[13:18:52] Fact check: 1 line(s) corrected (91 -> 91 words)
-[13:18:58] Waiting 47s for openai/gpt-oss-120b token budget
-[13:19:45] Title proof found in the article: 'the aircraft hit the Musi River, near Palembang, Sumatra, killing all 104 people on board'
-[13:19:55] Real evidence on scene 1: Sign based on photograph with front view
-[13:19:55] Real evidence shots: 1 (of 4 free photos in the article)
-[13:19:58] Visuals 1/7
-[13:20:19] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[13:20:19] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[13:23:11] Short ready: short2.mp4 (44.3s, 7 lines, 'The River That Hid a Mystery')
-[13:23:12] Shorts ready: 3
-[13:23:15] Uploaded https://youtu.be/N__gBeHGBus (private, publishes 2026-12-19T17:30:00Z)
-[13:23:15] Short 'Why Did Cadbury Close the Somerdale Factory?' goes public 2026-12-19T17:30:00Z (17:30 UK time)
-[13:23:18] Uploaded https://youtu.be/FTOUG4LLoS8 (private, publishes 2026-12-19T21:00:00Z)
-[13:23:18] Short 'The Night the Doctor Fled After His Wife's Murder' goes public 2026-12-19T21:00:00Z (21:00 UK time)
-[13:23:19] Uploaded https://youtu.be/P5U8wOcDWaA (private, publishes 2026-12-20T00:30:00Z)
-[13:23:19] Short 'The River That Hid a Mystery' goes public 2026-12-20T00:30:00Z (00:30 UK time)
-[13:23:22] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[13:10:47] Shorts-only day - documentaries are made on Monday, Thursday
+[13:11:02] Music: track.mp3 ['Music: "Static Motion" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[13:11:12] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[13:11:12] AI writer ok: groq openai/gpt-oss-120b
+[13:11:12] Weekly Shorts study: 20 top Shorts from 20 channels; style weights {'on_this_day': 0.45, 'vanished': 1.0, 'strange_accident': 0.53, 'one_night': 1.0, 'hidden_truth': 0.87}; title shapes ['The ___ ___ #shorts', '___ ___ ___: ___ ___', '___ ___ ___ | ___ ___', '___ ___ ___ #___']
+[13:11:17] Facts source: Wikipedia 'SS Morro Castle (1930)' (23995 chars)
+[13:11:17] Short 1 (vanished, round 1): Disappearance of the SS Morro (Wikipedia 'SS Morro Castle (1930)')
+[13:11:22] Short script (Disappearance of the SS Morro): no loop ending - writing again
+[13:11:25] Waiting 34s for openai/gpt-oss-120b token budget
+[13:12:05] Waiting 34s for openai/gpt-oss-120b token budget
+[13:12:40] Fact check: 0 line(s) corrected (86 -> 86 words)
+[13:12:51] Real evidence on scene 5: Steamship Morro Castle Burned out hulk
+[13:12:51] Real evidence shots: 1 (of 2 free photos in the article)
+[13:12:55] Visuals 1/7
+[13:13:04] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[13:13:04] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[13:16:17] Short ready: short0.mp4 (36.1s, 7 lines, 'The Night a Luxury Liner Became a Flaming Inferno')
+[13:16:20] Facts source: Wikipedia 'RMS Lusitania' (59661 chars)
+[13:16:20] Short 2 (hidden_truth, round 1): Lusitania Sinking Secrets (Wikipedia 'RMS Lusitania')
+[13:16:22] Waiting 19s for openai/gpt-oss-120b token budget
+[13:16:43] Short script (Lusitania Sinking Secrets): 117 words - writing again
+[13:16:46] Waiting 33s for openai/gpt-oss-120b token budget
+[13:17:22] Short script (Lusitania Sinking Secrets): main claim not found in the facts - writing again
+[13:17:25] Waiting 40s for openai/gpt-oss-120b token budget
+[13:18:07] Short script (Lusitania Sinking Secrets): main claim not found in the facts - writing again
+[13:18:07] Short (hidden_truth) failed: no usable Short script for Lusitania Sinking Secrets
+[13:18:11] Facts source: Wikipedia 'SS Eastland' (14905 chars)
+[13:18:11] Short 2 (one_night, round 1): The Night the Sinking of the SS Eastland (Wikipedia 'SS Eastland')
+[13:18:14] Waiting 50s for openai/gpt-oss-120b token budget
+[13:19:07] Short script (The Night the Sinking of the SS Eastland): main claim not found in the facts - writing again
+[13:19:10] Waiting 19s for openai/gpt-oss-120b token budget
+[13:19:31] Short script (The Night the Sinking of the SS Eastland): no loop ending - writing again
+[13:19:34] Waiting 26s for openai/gpt-oss-120b token budget
+[13:20:03] Short script (The Night the Sinking of the SS Eastland): main claim not found in the facts - writing again
+[13:20:03] Short (one_night) failed: no usable Short script for The Night the Sinking of the SS Eastland
+[13:20:07] Facts source: Wikipedia 'Gulangyu' (6125 chars)
+[13:20:07] Short 2 (strange_accident, round 1): The 1935 Gulangyu Fire (Wikipedia 'Gulangyu')
+[13:20:09] Waiting 44s for openai/gpt-oss-120b token budget
+[13:20:54] JSON missing keys ('lines', 'title'), retry 1
+[13:20:57] Waiting 26s for openai/gpt-oss-120b token budget
+[13:21:28] Short script (The 1935 Gulangyu Fire): no loop ending - writing again
+[13:21:31] Waiting 32s for openai/gpt-oss-120b token budget
+[13:22:04] JSON missing keys ('lines', 'title'), retry 1
+[13:22:07] Waiting 30s for openai/gpt-oss-120b token budget
+[13:22:42] Waiting 28s for openai/gpt-oss-120b token budget
+[13:23:13] Fact fix line 0: Invented fire event not supported by facts.
+[13:23:13] Fact fix line 1: Invented fire event not supported by facts.
+[13:23:13] Fact fix line 2: Invented fire event not supported by facts.
+[13:23:13] Fact fix line 3: Invented fire event not supported by facts.
+[13:23:13] Fact fix line 4: Invented fire event not supported by facts.
+[13:23:13] Fact fix line 5: Invented sabotage theory not supported by facts.
+[13:23:13] Fact check: 6 line(s) corrected (93 -> 93 words)
+[13:23:16] Title not backed by the facts: 'The Night Gulangyu Burned' (Implies a fire event that is not mentioned in the facts.)
+[13:23:20] Title not backed by the facts: 'What Happened on Gulangyu That Night?' (The title implies a specific night event on Gulangyu, but the source facts contain no such incident.)
+[13:23:23] Waiting 40s for openai/gpt-oss-120b token budget
+[13:24:04] Title backed by the facts after rewriting: 'What Events Shaped Gulangyu's History?'
+[13:24:13] Real evidence on scene 1: Gulangyu, Xiamen The Spot
+[13:24:13] Real evidence shots: 1 (of 20 free photos in the article)
+[13:24:15] Visuals 1/7
+[13:24:26] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[13:24:26] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[13:28:44] Short ready: short1.mp4 (43.8s, 7 lines, 'What Events Shaped Gulangyu's History?')
+[13:28:45] Facts source: Wikipedia 'List of maritime disasters' (829 chars)
+[13:28:46] Facts source: Wikipedia 'Murder of Jonelle Matthews' (10842 chars)
+[13:28:46] Short 3 (on_this_day, round 1): Murder of Jonelle Matthews (Wikipedia 'Murder of Jonelle Matthews')
+[13:28:52] Waiting 22s for openai/gpt-oss-120b token budget
+[13:29:15] Fact fix line 1: Incorrect detail about being alone
+[13:29:15] Fact check: 1 line(s) corrected (99 -> 99 words)
+[13:29:18] Title not backed by the facts: 'The Cold December Mystery' (Title suggests an unresolved mystery, but the case has been solved with a conviction.)
+[13:29:22] Title backed by the facts after rewriting: 'The Cold December Disappearance'
+[13:29:29] No free-licence photos in the article - no real evidence shots
+[13:29:31] Visuals 1/6
+[13:29:41] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 0, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[13:29:41] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[13:32:44] Short ready: short2.mp4 (42.4s, 6 lines, 'The Cold December Disappearance')
+[13:32:45] Shorts ready: 3
+[13:32:48] Uploaded https://youtu.be/eiH4fQnZCeE (private, publishes 2026-12-20T17:30:00Z)
+[13:32:48] Short 'The Night a Luxury Liner Became a Flaming Inferno' goes public 2026-12-20T17:30:00Z (17:30 UK time)
+[13:32:51] Uploaded https://youtu.be/BEWnONXHinw (private, publishes 2026-12-20T21:00:00Z)
+[13:32:51] Short 'What Events Shaped Gulangyu's History?' goes public 2026-12-20T21:00:00Z (21:00 UK time)
+[13:32:55] Uploaded https://youtu.be/94EAQyqJjYc (private, publishes 2026-12-21T00:30:00Z)
+[13:32:55] Short 'The Cold December Disappearance' goes public 2026-12-21T00:30:00Z (00:30 UK time)
+[13:32:57] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
