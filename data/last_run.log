@@ -1,156 +1,65 @@
-[16:47:36] Topic promised by the last video: Vlad the Impaler
-[16:47:36] Topic (evergreen, series Unsolved Mysteries): Vlad the Impaler - best YouTube video 17,380,789 views, 5 over 100k
-[16:47:37] YouTube views for 'Air France 447': best 9,420,304, 13 videos over 100k
-[16:47:37] Topic (evergreen, series Air Disasters): Air France Flight 447 - best YouTube video 9,420,304 views, 13 over 100k
-[16:47:37] Wikipedia facts failed: 'query'
-[16:47:37] Next topic 'Air France Flight 447' not promised: Wikipedia article too short for a full video (0 characters, need 10000)
-[16:47:37] YouTube views for 'Munich air disaster 1958': best 687,365, 15 videos over 100k
-[16:47:37] Topic (evergreen, series Air Disasters): Munich Air Disaster - best YouTube video 687,365 views, 15 over 100k
-[16:47:38] Facts source: Wikipedia 'Munich air disaster' (36618 chars)
-[16:47:38] Facts source: Wikipedia 'Vlad the Impaler' (51348 chars)
-[16:47:38] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[16:47:41] AI writer ok: groq openai/gpt-oss-120b
-[16:47:41] Angle not backed by the facts (Vlad's most infamous cruelty was sparked by a single diplomatic insult that backfired spectacularly) - asking again
-[16:47:44] Waiting 29s for openai/gpt-oss-120b token budget
-[16:48:22] groq openai/gpt-oss-120b: empty answer
-[16:48:29] groq openai/gpt-oss-20b: empty answer
-[16:48:33] AI writer ok: groq qwen/qwen3.8-27b
-[16:48:33] Topic: Vlad the Impaler (evergreen) | Vlad the Impaler: Why He Impaled Envoys to Spark War | angle: Vlad was the only European ruler to personally impale Ottoman envoys, triggering the Sultan’s massive 1462 invasion
-[16:48:36] Waiting 30s for openai/gpt-oss-120b token budget
-[16:49:10] AI writer ok: groq openai/gpt-oss-120b
-[16:49:10] Chapter 1 only 150 of ~330 words, asking for the full length
-[16:49:13] Waiting 25s for openai/gpt-oss-120b token budget
-[16:49:41] Chapter 1: 13 scenes
-[16:49:41] Chapter 2 only 166 of ~330 words, asking for the full length
-[16:49:44] Waiting 47s for openai/gpt-oss-120b token budget
-[16:50:34] Chapter 2: 13 scenes
-[16:50:37] Waiting 35s for openai/gpt-oss-120b token budget
-[16:51:18] Chapter 3: 13 scenes
-[16:51:18] Chapter 4 only 183 of ~330 words, asking for the full length
-[16:51:21] Waiting 25s for openai/gpt-oss-120b token budget
-[16:51:48] Chapter 4: 12 scenes
-[16:51:51] Waiting 51s for openai/gpt-oss-120b token budget
-[16:52:45] Chapter 5: 13 scenes
-[16:52:45] Hook gives the answer away, opening with the first scene line instead: Midnight, 16 June 1462: Vlad watches two Ottoman envoys step onto his courtyard
-[16:52:45] Opening scene: 4 lines (38 words)
-[16:52:48] Waiting 44s for openai/gpt-oss-120b token budget
-[16:53:35] Fact fix line 2: Implied that the envoys' impalement directly triggered a night raid by Mehmed II’s army, which is not supported.
-[16:53:35] Fact fix line 4: Describes a specific scene inside Eğrigöz that is not recorded in sources.
-[16:53:35] Fact fix line 9: Gives a precise date and circumstance for Vlad II’s death not found in the facts.
-[16:53:35] Fact fix line 17: Specifies April 1456 and a storming of Târgoviște’s gates, which the sources do not mention.
-[16:53:35] Fact fix line 18: Claims Vlad cut down Vladislav II with a sword near the Argeș River, an event not documented.
-[16:53:35] Fact fix line 19: Provides a specific date and location for a letter that is not supported.
-[16:53:35] Fact fix line 20: States a promise to Saxon burghers that is not recorded in the facts.
-[16:53:35] Fact fix line 21: Mentions a Saxon accusation letter to Ladislaus Hunyadi, which lacks source support.
-[16:53:35] Fact fix line 22: Describes burning villages and dragging survivors, details not in the source.
-[16:53:35] Fact fix line 27: Refers to a “whispered rumor” without source backing.
-[16:53:35] Fact fix line 33: Gives an exact council date (5 May 1462) not found in the facts.
-[16:53:35] Fact fix line 38: Claims Vlad ordered a hidden trench network, which is not documented.
-[16:53:35] Fact fix line 39: Specifies 15 June 1462 for the Ottoman camp, a date not in the sources.
-[16:53:35] Fact fix line 41: Contains a quoted whisper that is not sourced.
-[16:53:35] Fact check: 14 line(s) corrected (1208 -> 1173 words)
-[16:53:38] Waiting 46s for openai/gpt-oss-120b token budget
-[16:54:25] Made-up quote removed in line 41: He urged his warriors, “We must strike now, or face doom,” and the night raid was set.
-[16:54:29] Title not backed by the facts: 'Vlad the Impaler: Why He Impaled Envoys to Spark War' (Implies a causal motive not stated in the facts)
-[16:54:36] Title proof found in the article: 'The Ottoman Sultan, Mehmed II, ordered Vlad to pay homage to him personally, but Vlad had the Sultan's two envoys captur'
-[16:54:36] Title backed by the facts after rewriting: 'Vlad the Impaler: Did Impaling Envoys Trigger War?'
-[16:54:39] Waiting 45s for openai/gpt-oss-120b token budget
-[16:55:25] Documentary extras: place Târgoviște, journey -, people Vlad III, Mehmed II, year -
-[16:55:25] Story written with 17 AI requests
-[16:55:25] Voice for 69 scenes...
-[16:56:36] Voice: google, 5 requests for 69 scenes
-[16:56:36] Narration: 8.5 min
-[16:56:55] Caption sync: 1135/1193 words matched to the voice
-[16:56:55] Visuals...
-[16:56:56] Real evidence on scene 40: From the historical record
-[16:56:56] Real evidence on scene 15: Ataculde Noapte
-[16:56:57] Real evidence on scene 6: Vlad Dracul House in Sighișoara
-[16:56:57] Real evidence on scene 38: Visegrád around 1480, contemporary woodcut
-[16:56:57] Real evidence on scene 56: Vlad tepes painting
-[16:56:57] Real evidence shots: 5 (of 12 free photos in the article)
-[16:57:01] Visuals 1/69
-[16:57:22] Visuals 11/69
-[16:57:44] Visuals 21/69
-[16:58:01] AI image failed: <urlopen error [Errno 104] Connection reset by peer>
-[16:58:05] Visuals 31/69
-[16:58:39] Visuals 51/69
-[16:59:01] Visuals 61/69
-[16:59:16] Visuals for 69/69 scenes - historical film 0, stock video 11, archive photos 5, AI pictures from the script 52, other pictures 1 (AI-made 52)
-[16:59:16] AI-made realistic pictures in the video: 52 scene(s) -> synthetic-content label ON
-[16:59:30] Globe: zoom to Târgoviște (44.92444444, 25.45722222)
-[16:59:30] Person card: Vlad the Impaler (15th-century ruler of Wallachia)
-[16:59:30] Fact cards: 1
-[16:59:30] Scene clips...
-[16:59:39] Clip 1/69
-[17:01:57] Clip 11/69
-[17:04:48] Clip 21/69
-[17:06:50] Clip 31/69
-[17:08:44] Clip 41/69
-[17:11:34] Clip 51/69
-[17:14:07] Clip 61/69
-[17:16:30] Music: track.mp3 ['Music: "Darkest Child" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[17:19:30] Sound effects: battle cries, battle drums, birds chirping, birdsong, candle crackle, church bells, clashing steel, crackling fire, crowd murmur, crowd murmuring, dark drone, distant howl, distant screams, echoing footsteps, footsteps wood, forest night, forest wind, horse gallop, horse hooves, ink pen, low murmur,
-[17:19:33] Final long render...
-[17:34:49] Facts source: Wikipedia 'Amber Room' (12661 chars)
-[17:34:49] Short 1 (hidden_truth, round 1): The Curse of the Amber Room (Wikipedia 'Amber Room')
-[17:34:58] Waiting 28s for openai/gpt-oss-120b token budget
-[17:35:27] Fact fix line 3: Incorrect claim that the basement storing the crates was destroyed
-[17:35:27] Fact check: 1 line(s) corrected (87 -> 87 words)
-[17:35:31] Title not backed by the facts: 'The Lost Light of Amber' (Title implies a specific 'lost light' claim not found in the facts.)
-[17:35:34] Waiting 45s for openai/gpt-oss-120b token budget
-[17:36:19] Title backed by the facts after rewriting: 'What Happened to the Amber Room?'
-[17:36:27] Real evidence on scene 3: Tsarskoye Selo, Catherine Palace
-[17:36:27] Real evidence shots: 1 (of 11 free photos in the article)
-[17:36:31] Visuals 1/7
-[17:36:46] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[17:36:46] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[17:39:12] Short ready: short0.mp4 (39.2s, 7 lines, 'What Happened to the Amber Room?')
-[17:39:13] Short (one_night): no new topic found
-[17:39:23] Wikipedia facts failed: 'query'
-[17:39:24] Facts source: Wikipedia 'Saint Elmo, Colorado' (3072 chars)
-[17:39:24] Short 2 (vanished, round 1): Abandoned Mining Town St. Elmo (Wikipedia 'Saint Elmo, Colorado')
-[17:39:26] Waiting 31s for openai/gpt-oss-120b token budget
-[17:40:03] Fact check: 0 line(s) corrected (81 -> 81 words)
-[17:40:07] Title not backed by the facts: 'The Silent Rise of Saint Elmo' (Title implies a specific rise ('Silent Rise') not stated in the facts.)
-[17:40:11] Title backed by the facts after rewriting: 'What Drove Saint Elmo's Rapid Growth?'
-[17:40:18] Real evidence on scene 4: Scene in the ghost town of St
-[17:40:18] Real evidence shots: 1 (of 7 free photos in the article)
-[17:40:20] AI image failed: <urlopen error [Errno 104] Connection reset by peer>
-[17:40:25] Visuals 1/7
-[17:40:38] AI image failed: <urlopen error [Errno 104] Connection reset by peer>
-[17:40:43] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[17:40:43] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[17:42:25] Short ready: short1.mp4 (37.0s, 7 lines, 'What Drove Saint Elmo's Rapid Growth?')
-[17:42:27] Facts source: Wikipedia '1970 Bhola cyclone' (24624 chars)
-[17:42:27] Short 3 (strange_accident, round 1): The 1973 Great Flood of Bangladesh (Wikipedia '1970 Bhola cyclone')
-[17:42:29] Waiting 15s for openai/gpt-oss-120b token budget
-[17:42:48] Short script (The 1973 Great Flood of Bangladesh): no loop ending - writing again
-[17:42:51] Waiting 23s for openai/gpt-oss-120b token budget
-[17:43:19] Waiting 29s for openai/gpt-oss-120b token budget
-[17:43:53] Fact fix line 3: overstates death toll in Tazumuddin
-[17:43:53] Fact check: 1 line(s) corrected (96 -> 97 words)
-[17:43:56] Title not backed by the facts: 'The Night the Delta Was Swallowed' (Implies the delta was completely swallowed, which the facts do not claim.)
-[17:43:59] Waiting 45s for openai/gpt-oss-120b token budget
-[17:44:45] Title backed by the facts after rewriting: 'What Flood Swallowed the Ganges Delta?'
-[17:44:54] Real evidence on scene 1: Track map of 1970 Bhola cyclone of the 1970 North
-[17:44:55] Real evidence on scene 4: Cyclone Catarina from the ISS on March
-[17:44:55] Real evidence shots: 2 (of 4 free photos in the article)
-[17:44:56] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (79c72fcf-'
-[17:44:56] Cloudflare daily free limit reached - no more AI pictures today
-[17:44:57] Visuals 1/7
-[17:45:03] Visuals for 7/7 scenes - historical film 0, stock video 3, archive photos 2, AI pictures from the script 0, other pictures 2 (AI-made 0)
-[17:45:03] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[17:46:27] Short ready: short2.mp4 (44.3s, 7 lines, 'What Flood Swallowed the Ganges Delta?')
-[17:46:28] Long video ready: 8.5 min, 3 shorts
-[17:46:31] Uploaded https://youtu.be/BZqQG0XDz8w (public)
-[17:46:33] Thumbnail set
-[17:46:34] Subtitles (CC) uploaded
-[17:46:35] Added to playlist 'Unsolved Mysteries'
-[17:46:35] Comment posted: Which of Vlad's brutal tactics do you think was his biggest mistake?
-[17:46:40] Uploaded https://youtu.be/ypuQELbcbR8 (private, publishes 2026-12-21T18:15:00Z)
-[17:46:40] Short 'What Happened to the Amber Room?' goes public 2026-12-21T18:15:00Z (18:15 UK time)
-[17:46:43] Uploaded https://youtu.be/eJ-ajiOCtno (private, publishes 2026-12-21T21:30:00Z)
-[17:46:43] Short 'What Drove Saint Elmo's Rapid Growth?' goes public 2026-12-21T21:30:00Z (21:30 UK time)
-[17:46:46] Uploaded https://youtu.be/8dS7SA0kw8U (private, publishes 2026-12-22T17:30:00Z)
-[17:46:46] Short 'What Flood Swallowed the Ganges Delta?' goes public 2026-12-22T17:30:00Z (17:30 UK time)
-[17:46:48] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[14:54:44] Shorts-only day - documentaries are made on Monday, Thursday
+[14:54:55] Music: track.mp3 ['Music: "Lightless Dawn" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[14:55:01] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[14:55:03] AI writer ok: groq openai/gpt-oss-120b
+[14:55:03] Facts source: Wikipedia 'SS Eastland' (14905 chars)
+[14:55:03] Short 1 (one_night, round 1): Eastland Disaster Night (Wikipedia 'SS Eastland')
+[14:55:08] Short script (Eastland Disaster Night): no loop ending - writing again
+[14:55:11] Waiting 31s for openai/gpt-oss-120b token budget
+[14:55:45] Short script (Eastland Disaster Night): main claim not found in the facts - writing again
+[14:55:48] Waiting 31s for openai/gpt-oss-120b token budget
+[14:56:25] Waiting 21s for openai/gpt-oss-120b token budget
+[14:56:47] Fact fix line 1: Incorrect passenger count and deck detail not supported
+[14:56:47] Fact fix line 4: Unsupported claim about rescue boats and fire hoses
+[14:56:47] Fact fix line 5: Mischaracterizes grand jury findings as blame rather than indictment
+[14:56:47] Fact check: 3 line(s) corrected (85 -> 85 words)
+[14:56:51] Title not backed by the facts: 'The Night the Eastland Turned Into a Death Trap' (Title asserts the ship “turned into a death trap,” a claim not explicitly stated in the facts.)
+[14:56:54] Waiting 41s for openai/gpt-oss-120b token budget
+[14:57:40] Title proof found in the article: 'On July 24, 1915, the ship capsized while tied to a dock in the Chicago River.'
+[14:57:40] Title backed by the facts after rewriting: 'The Night the Eastland Capsized with Massive Losses'
+[14:57:48] Real evidence on scene 3: On July 24, 1915, Bob Satterfield was crossing
+[14:57:48] Real evidence on scene 5: SS Eastland under the state street bridge in chicago
+[14:57:48] Real evidence shots: 2 (of 9 free photos in the article)
+[14:57:50] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (ff94c954-'
+[14:57:50] Cloudflare daily free limit reached - no more AI pictures today
+[14:57:50] Visuals 1/7
+[14:57:52] Visuals for 7/7 scenes - historical film 0, stock video 2, archive photos 2, AI pictures from the script 0, other pictures 3 (AI-made 0)
+[14:57:52] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[14:59:06] Short ready: short0.mp4 (41.8s, 7 lines, 'The Night the Eastland Capsized with Massive Losses')
+[14:59:07] Facts source: Wikipedia 'Great Dayton Flood' (13187 chars)
+[14:59:07] Short 2 (hidden_truth, round 1): The 1913 Great Dayton Flood (Wikipedia 'Great Dayton Flood')
+[14:59:15] Waiting 28s for openai/gpt-oss-120b token budget
+[14:59:46] Fact fix line 6: Incorrect factual claim about how the disaster ended
+[14:59:46] Fact check: 1 line(s) corrected (98 -> 97 words)
+[14:59:49] Title not backed by the facts: 'When Dayton Became a River' (Title implies Dayton turned into a river, which the facts do not state.)
+[14:59:52] Waiting 45s for openai/gpt-oss-120b token budget
+[15:00:39] Title backed by the facts after rewriting: 'When Dayton Was Swallowed by Floodwaters'
+[15:00:47] Real evidence on scene 6: Flood waters at their crest on Fifth Street
+[15:00:47] Real evidence on scene 1: Dayton, Ohio -- Landing a big motor boat for rescue
+[15:00:47] Real evidence shots: 2 (of 7 free photos in the article)
+[15:00:49] Visuals 1/7
+[15:01:03] Visuals for 7/7 scenes - historical film 0, stock video 2, archive photos 4, AI pictures from the script 0, other pictures 1 (AI-made 0)
+[15:01:03] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[15:02:16] Short ready: short1.mp4 (40.7s, 7 lines, 'When Dayton Was Swallowed by Floodwaters')
+[15:02:19] Facts source: Wikipedia 'Franklin's lost expedition' (60272 chars)
+[15:02:19] Short 3 (vanished, round 1): Franklin's Lost Expedition (Wikipedia 'Franklin's lost expedition')
+[15:02:21] Waiting 20s for openai/gpt-oss-120b token budget
+[15:02:47] Waiting 33s for openai/gpt-oss-120b token budget
+[15:03:20] Fact fix line 0: Incorrect ship type (steam‑powered) not supported by facts
+[15:03:20] Fact check: 1 line(s) corrected (86 -> 86 words)
+[15:03:27] Title proof found in the article: 'Steam engines were fitted, driving a single screw propeller in each vessel; these engines were converted former locomoti'
+[15:03:35] Real evidence on scene 6: Franklin's-Lost-Expedition
+[15:03:35] Real evidence on scene 2: Francis Crozier monument in Banbridge, County Down
+[15:03:35] Real evidence shots: 2 (of 18 free photos in the article)
+[15:03:37] Visuals 1/7
+[15:03:55] Visuals for 7/7 scenes - historical film 0, stock video 2, archive photos 2, AI pictures from the script 0, other pictures 3 (AI-made 0)
+[15:03:55] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[15:04:54] Short ready: short2.mp4 (37.3s, 7 lines, 'The Ice That Swallowed Two Steam Ships')
+[15:04:55] Shorts ready: 3
+[15:04:57] Uploaded https://youtu.be/KwM8W9N_U3o (private, publishes 2026-12-22T18:15:00Z)
+[15:04:57] Short 'The Night the Eastland Capsized with Massive Losses' goes public 2026-12-22T18:15:00Z (18:15 UK time)
+[15:05:00] Uploaded https://youtu.be/3-ChOrJZzx8 (private, publishes 2026-12-22T21:30:00Z)
+[15:05:00] Short 'When Dayton Was Swallowed by Floodwaters' goes public 2026-12-22T21:30:00Z (21:30 UK time)
+[15:05:01] Uploaded https://youtu.be/6EDf4PsUDLQ (private, publishes 2026-12-23T17:30:00Z)
+[15:05:01] Short 'The Ice That Swallowed Two Steam Ships' goes public 2026-12-23T17:30:00Z (17:30 UK time)
+[15:05:04] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
