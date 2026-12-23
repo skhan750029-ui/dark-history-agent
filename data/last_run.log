@@ -1,65 +1,53 @@
-[14:54:44] Shorts-only day - documentaries are made on Monday, Thursday
-[14:54:55] Music: track.mp3 ['Music: "Lightless Dawn" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[14:55:01] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[14:55:03] AI writer ok: groq openai/gpt-oss-120b
-[14:55:03] Facts source: Wikipedia 'SS Eastland' (14905 chars)
-[14:55:03] Short 1 (one_night, round 1): Eastland Disaster Night (Wikipedia 'SS Eastland')
-[14:55:08] Short script (Eastland Disaster Night): no loop ending - writing again
-[14:55:11] Waiting 31s for openai/gpt-oss-120b token budget
-[14:55:45] Short script (Eastland Disaster Night): main claim not found in the facts - writing again
-[14:55:48] Waiting 31s for openai/gpt-oss-120b token budget
-[14:56:25] Waiting 21s for openai/gpt-oss-120b token budget
-[14:56:47] Fact fix line 1: Incorrect passenger count and deck detail not supported
-[14:56:47] Fact fix line 4: Unsupported claim about rescue boats and fire hoses
-[14:56:47] Fact fix line 5: Mischaracterizes grand jury findings as blame rather than indictment
-[14:56:47] Fact check: 3 line(s) corrected (85 -> 85 words)
-[14:56:51] Title not backed by the facts: 'The Night the Eastland Turned Into a Death Trap' (Title asserts the ship “turned into a death trap,” a claim not explicitly stated in the facts.)
-[14:56:54] Waiting 41s for openai/gpt-oss-120b token budget
-[14:57:40] Title proof found in the article: 'On July 24, 1915, the ship capsized while tied to a dock in the Chicago River.'
-[14:57:40] Title backed by the facts after rewriting: 'The Night the Eastland Capsized with Massive Losses'
-[14:57:48] Real evidence on scene 3: On July 24, 1915, Bob Satterfield was crossing
-[14:57:48] Real evidence on scene 5: SS Eastland under the state street bridge in chicago
-[14:57:48] Real evidence shots: 2 (of 9 free photos in the article)
-[14:57:50] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (ff94c954-'
-[14:57:50] Cloudflare daily free limit reached - no more AI pictures today
-[14:57:50] Visuals 1/7
-[14:57:52] Visuals for 7/7 scenes - historical film 0, stock video 2, archive photos 2, AI pictures from the script 0, other pictures 3 (AI-made 0)
-[14:57:52] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[14:59:06] Short ready: short0.mp4 (41.8s, 7 lines, 'The Night the Eastland Capsized with Massive Losses')
-[14:59:07] Facts source: Wikipedia 'Great Dayton Flood' (13187 chars)
-[14:59:07] Short 2 (hidden_truth, round 1): The 1913 Great Dayton Flood (Wikipedia 'Great Dayton Flood')
-[14:59:15] Waiting 28s for openai/gpt-oss-120b token budget
-[14:59:46] Fact fix line 6: Incorrect factual claim about how the disaster ended
-[14:59:46] Fact check: 1 line(s) corrected (98 -> 97 words)
-[14:59:49] Title not backed by the facts: 'When Dayton Became a River' (Title implies Dayton turned into a river, which the facts do not state.)
-[14:59:52] Waiting 45s for openai/gpt-oss-120b token budget
-[15:00:39] Title backed by the facts after rewriting: 'When Dayton Was Swallowed by Floodwaters'
-[15:00:47] Real evidence on scene 6: Flood waters at their crest on Fifth Street
-[15:00:47] Real evidence on scene 1: Dayton, Ohio -- Landing a big motor boat for rescue
-[15:00:47] Real evidence shots: 2 (of 7 free photos in the article)
-[15:00:49] Visuals 1/7
-[15:01:03] Visuals for 7/7 scenes - historical film 0, stock video 2, archive photos 4, AI pictures from the script 0, other pictures 1 (AI-made 0)
-[15:01:03] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[15:02:16] Short ready: short1.mp4 (40.7s, 7 lines, 'When Dayton Was Swallowed by Floodwaters')
-[15:02:19] Facts source: Wikipedia 'Franklin's lost expedition' (60272 chars)
-[15:02:19] Short 3 (vanished, round 1): Franklin's Lost Expedition (Wikipedia 'Franklin's lost expedition')
-[15:02:21] Waiting 20s for openai/gpt-oss-120b token budget
-[15:02:47] Waiting 33s for openai/gpt-oss-120b token budget
-[15:03:20] Fact fix line 0: Incorrect ship type (steam‑powered) not supported by facts
-[15:03:20] Fact check: 1 line(s) corrected (86 -> 86 words)
-[15:03:27] Title proof found in the article: 'Steam engines were fitted, driving a single screw propeller in each vessel; these engines were converted former locomoti'
-[15:03:35] Real evidence on scene 6: Franklin's-Lost-Expedition
-[15:03:35] Real evidence on scene 2: Francis Crozier monument in Banbridge, County Down
-[15:03:35] Real evidence shots: 2 (of 18 free photos in the article)
-[15:03:37] Visuals 1/7
-[15:03:55] Visuals for 7/7 scenes - historical film 0, stock video 2, archive photos 2, AI pictures from the script 0, other pictures 3 (AI-made 0)
-[15:03:55] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[15:04:54] Short ready: short2.mp4 (37.3s, 7 lines, 'The Ice That Swallowed Two Steam Ships')
-[15:04:55] Shorts ready: 3
-[15:04:57] Uploaded https://youtu.be/KwM8W9N_U3o (private, publishes 2026-12-22T18:15:00Z)
-[15:04:57] Short 'The Night the Eastland Capsized with Massive Losses' goes public 2026-12-22T18:15:00Z (18:15 UK time)
-[15:05:00] Uploaded https://youtu.be/3-ChOrJZzx8 (private, publishes 2026-12-22T21:30:00Z)
-[15:05:00] Short 'When Dayton Was Swallowed by Floodwaters' goes public 2026-12-22T21:30:00Z (21:30 UK time)
-[15:05:01] Uploaded https://youtu.be/6EDf4PsUDLQ (private, publishes 2026-12-23T17:30:00Z)
-[15:05:01] Short 'The Ice That Swallowed Two Steam Ships' goes public 2026-12-23T17:30:00Z (17:30 UK time)
-[15:05:04] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[14:46:03] Shorts-only day - documentaries are made on Monday, Thursday
+[14:46:53] Music: track.mp3 ['Music: "Static Motion" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[14:47:02] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[14:47:04] AI writer ok: groq openai/gpt-oss-120b
+[14:47:04] Facts source: Wikipedia '1966 Palomares accident' (19798 chars)
+[14:47:04] Short 1 (one_night, round 1): Palomares Nuclear Accident (Wikipedia '1966 Palomares accident')
+[14:47:12] Waiting 36s for openai/gpt-oss-120b token budget
+[14:47:48] Fact check: 0 line(s) corrected (85 -> 85 words)
+[14:47:52] Title not backed by the facts: 'The Night the Sky Over Palomares Turned Toxic' (Implies the sky became toxic, but facts only mention ground contamination.)
+[14:47:55] Waiting 36s for openai/gpt-oss-120b token budget
+[14:48:31] Title not backed by the facts: 'Did the Sky Over Palomares Turn Toxic?' (The facts discuss ground contamination, not toxic air or sky.)
+[14:48:35] Title not backed by the facts: 'Was the Air Over Palomares Contaminated?' (The facts describe soil and land contamination, not air contamination.)
+[14:48:38] Title backed by the facts after rewriting: 'Did the Palomares Accident Contaminate the Environment?'
+[14:48:47] Real evidence on scene 1: Operation Chrome Dome route
+[14:48:47] Real evidence on scene 4: ALVIN submersible
+[14:48:47] Real evidence shots: 2 (of 6 free photos in the article)
+[14:48:53] Visuals 1/6
+[14:49:03] Visuals for 6/6 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 3, other pictures 0 (AI-made 3)
+[14:49:03] AI-made realistic pictures in the video: 3 scene(s) -> synthetic-content label ON
+[14:52:03] Short ready: short0.mp4 (42.6s, 6 lines, 'Did the Palomares Accident Contaminate the Environment?')
+[14:52:04] Facts source: Wikipedia '1972 Nicaragua earthquake' (5874 chars)
+[14:52:04] Short 2 (on_this_day, round 1): 1972 Nicaragua earthquake (Wikipedia '1972 Nicaragua earthquake')
+[14:52:09] Waiting 28s for openai/gpt-oss-120b token budget
+[14:52:38] Fact check: 0 line(s) corrected (89 -> 89 words)
+[14:52:50] Real evidence on scene 2: Relief map of Central America
+[14:52:50] Real evidence shots: 1 (of 2 free photos in the article)
+[14:52:53] Visuals 1/7
+[14:53:08] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[14:53:08] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[14:56:50] Short ready: short1.mp4 (39.9s, 7 lines, 'The Night Managua Shook')
+[14:56:51] Facts source: Wikipedia 'Great Molasses Flood' (12401 chars)
+[14:56:51] Short 3 (strange_accident, round 1): The Great Molasses Flood (Wikipedia 'Great Molasses Flood')
+[14:57:00] Waiting 25s for openai/gpt-oss-120b token budget
+[14:57:26] Fact fix line 2: invented detail about crushing cars and homes not supported by sources
+[14:57:26] Fact check: 1 line(s) corrected (87 -> 87 words)
+[14:57:29] Waiting 41s for openai/gpt-oss-120b token budget
+[14:58:11] Title not backed by the facts: 'The Day Boston Was Drowned in Molasses' (Implies the entire city was drowned, but only parts were flooded.)
+[14:58:14] Title backed by the facts after rewriting: 'When Molasses Flooded Boston's Streets'
+[14:58:23] Real evidence on scene 1: Boston molasses detail map
+[14:58:24] Real evidence on scene 4: Boston Molasses Disaster
+[14:58:24] Real evidence shots: 2 (of 6 free photos in the article)
+[14:58:28] Visuals 1/8
+[14:59:02] Visuals for 8/8 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[14:59:02] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[15:01:16] Short ready: short2.mp4 (40.6s, 8 lines, 'When Molasses Flooded Boston's Streets')
+[15:01:17] Shorts ready: 3
+[15:01:20] Uploaded https://youtu.be/24nAC6kRxIg (private, publishes 2026-12-23T18:15:00Z)
+[15:01:20] Short 'Did the Palomares Accident Contaminate the Environment?' goes public 2026-12-23T18:15:00Z (18:15 UK time)
+[15:01:25] Uploaded https://youtu.be/Lgv240qy5qk (private, publishes 2026-12-23T21:30:00Z)
+[15:01:25] Short 'The Night Managua Shook' goes public 2026-12-23T21:30:00Z (21:30 UK time)
+[15:01:28] Uploaded https://youtu.be/KUwv-vO00Aw (private, publishes 2026-12-24T17:30:00Z)
+[15:01:28] Short 'When Molasses Flooded Boston's Streets' goes public 2026-12-24T17:30:00Z (17:30 UK time)
+[15:01:31] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
