@@ -1,53 +1,155 @@
-[14:46:03] Shorts-only day - documentaries are made on Monday, Thursday
-[14:46:53] Music: track.mp3 ['Music: "Static Motion" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[14:47:02] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[14:47:04] AI writer ok: groq openai/gpt-oss-120b
-[14:47:04] Facts source: Wikipedia '1966 Palomares accident' (19798 chars)
-[14:47:04] Short 1 (one_night, round 1): Palomares Nuclear Accident (Wikipedia '1966 Palomares accident')
-[14:47:12] Waiting 36s for openai/gpt-oss-120b token budget
-[14:47:48] Fact check: 0 line(s) corrected (85 -> 85 words)
-[14:47:52] Title not backed by the facts: 'The Night the Sky Over Palomares Turned Toxic' (Implies the sky became toxic, but facts only mention ground contamination.)
-[14:47:55] Waiting 36s for openai/gpt-oss-120b token budget
-[14:48:31] Title not backed by the facts: 'Did the Sky Over Palomares Turn Toxic?' (The facts discuss ground contamination, not toxic air or sky.)
-[14:48:35] Title not backed by the facts: 'Was the Air Over Palomares Contaminated?' (The facts describe soil and land contamination, not air contamination.)
-[14:48:38] Title backed by the facts after rewriting: 'Did the Palomares Accident Contaminate the Environment?'
-[14:48:47] Real evidence on scene 1: Operation Chrome Dome route
-[14:48:47] Real evidence on scene 4: ALVIN submersible
-[14:48:47] Real evidence shots: 2 (of 6 free photos in the article)
-[14:48:53] Visuals 1/6
-[14:49:03] Visuals for 6/6 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 3, other pictures 0 (AI-made 3)
-[14:49:03] AI-made realistic pictures in the video: 3 scene(s) -> synthetic-content label ON
-[14:52:03] Short ready: short0.mp4 (42.6s, 6 lines, 'Did the Palomares Accident Contaminate the Environment?')
-[14:52:04] Facts source: Wikipedia '1972 Nicaragua earthquake' (5874 chars)
-[14:52:04] Short 2 (on_this_day, round 1): 1972 Nicaragua earthquake (Wikipedia '1972 Nicaragua earthquake')
-[14:52:09] Waiting 28s for openai/gpt-oss-120b token budget
-[14:52:38] Fact check: 0 line(s) corrected (89 -> 89 words)
-[14:52:50] Real evidence on scene 2: Relief map of Central America
-[14:52:50] Real evidence shots: 1 (of 2 free photos in the article)
-[14:52:53] Visuals 1/7
-[14:53:08] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[14:53:08] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[14:56:50] Short ready: short1.mp4 (39.9s, 7 lines, 'The Night Managua Shook')
-[14:56:51] Facts source: Wikipedia 'Great Molasses Flood' (12401 chars)
-[14:56:51] Short 3 (strange_accident, round 1): The Great Molasses Flood (Wikipedia 'Great Molasses Flood')
-[14:57:00] Waiting 25s for openai/gpt-oss-120b token budget
-[14:57:26] Fact fix line 2: invented detail about crushing cars and homes not supported by sources
-[14:57:26] Fact check: 1 line(s) corrected (87 -> 87 words)
-[14:57:29] Waiting 41s for openai/gpt-oss-120b token budget
-[14:58:11] Title not backed by the facts: 'The Day Boston Was Drowned in Molasses' (Implies the entire city was drowned, but only parts were flooded.)
-[14:58:14] Title backed by the facts after rewriting: 'When Molasses Flooded Boston's Streets'
-[14:58:23] Real evidence on scene 1: Boston molasses detail map
-[14:58:24] Real evidence on scene 4: Boston Molasses Disaster
-[14:58:24] Real evidence shots: 2 (of 6 free photos in the article)
-[14:58:28] Visuals 1/8
-[14:59:02] Visuals for 8/8 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[14:59:02] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[15:01:16] Short ready: short2.mp4 (40.6s, 8 lines, 'When Molasses Flooded Boston's Streets')
-[15:01:17] Shorts ready: 3
-[15:01:20] Uploaded https://youtu.be/24nAC6kRxIg (private, publishes 2026-12-23T18:15:00Z)
-[15:01:20] Short 'Did the Palomares Accident Contaminate the Environment?' goes public 2026-12-23T18:15:00Z (18:15 UK time)
-[15:01:25] Uploaded https://youtu.be/Lgv240qy5qk (private, publishes 2026-12-23T21:30:00Z)
-[15:01:25] Short 'The Night Managua Shook' goes public 2026-12-23T21:30:00Z (21:30 UK time)
-[15:01:28] Uploaded https://youtu.be/KUwv-vO00Aw (private, publishes 2026-12-24T17:30:00Z)
-[15:01:28] Short 'When Molasses Flooded Boston's Streets' goes public 2026-12-24T17:30:00Z (17:30 UK time)
-[15:01:31] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[14:46:19] Topic promised by the last video: Munich Air Disaster
+[14:46:19] Topic (evergreen, series Air Disasters): Munich Air Disaster - best YouTube video 687,365 views, 15 over 100k
+[14:46:21] YouTube views for 'Cocoanut Grove fire': best 2,406,220, 3 videos over 100k
+[14:46:21] Topic (evergreen, series Nights That Shook America): Cocoanut Grove Fire - best YouTube video 2,406,220 views, 3 over 100k
+[14:46:22] Facts source: Wikipedia 'Cocoanut Grove fire' (29945 chars)
+[14:46:22] Facts source: Wikipedia 'Munich air disaster' (36618 chars)
+[14:46:22] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[14:46:25] AI writer ok: groq openai/gpt-oss-120b
+[14:46:25] Topic: Munich Air Disaster (evergreen) | Munich Air Disaster: The Journalist‑Goalkeeper Who Died | angle: The crash claimed the only journalist who was also a former rival goalkeeper, linking two football legends in death.
+[14:46:28] Waiting 28s for openai/gpt-oss-120b token budget
+[14:47:01] Chapter 1: 13 scenes
+[14:47:01] Chapter 2 only 202 of ~330 words, asking for the full length
+[14:47:04] Waiting 39s for openai/gpt-oss-120b token budget
+[14:47:46] Chapter 2: 13 scenes
+[14:47:49] Waiting 31s for openai/gpt-oss-120b token budget
+[14:48:23] Chapter 3: 13 scenes
+[14:48:23] Chapter 4: 13 scenes
+[14:48:26] Waiting 54s for openai/gpt-oss-120b token budget
+[14:49:22] Chapter 5: 13 scenes
+[14:49:22] Opening line left out - it gives the answer away (United): A snow‑laden runway, Manchester United’s stars, a desperate take‑off.
+[14:49:22] Opening line left out - it gives the answer away (Captain): Captain Thain rejected an overnight stay, pushing for a third attempt.
+[14:49:22] Note: chapter 1 has no exact year in it
+[14:49:22] Note: chapter 2 has no exact year in it
+[14:49:25] Waiting 23s for openai/gpt-oss-120b token budget
+[14:49:51] Fact fix line 0: invented reporter detail
+[14:49:51] Fact fix line 1: invented question and unsupported figure
+[14:49:51] Fact fix line 22: incorrect description of fuel‑truck location
+[14:49:51] Fact fix line 25: fabricated de‑icing kit fragment
+[14:49:51] Fact fix line 27: fabricated de‑icing kit detail
+[14:49:51] Fact fix line 32: incorrect description of Swift’s death location and claim of sole dual‑career victim
+[14:49:51] Fact fix line 36: fabricated de‑icing kit detail
+[14:49:51] Fact fix line 55: invented detail about a wooden crucifix
+[14:49:51] Fact fix line 57: unsubstantiated detail about Gregg’s reaction at the celebration
+[14:49:51] Fact check: 9 line(s) corrected (1280 -> 1230 words)
+[14:49:54] Waiting 41s for openai/gpt-oss-120b token budget
+[14:50:39] Waiting 25s for openai/gpt-oss-120b token budget
+[14:51:05] Documentary extras: place Munich, journey Belgrade -> Manchester, people James Thain, Kenneth Rayment, Harry Gregg, Matt Busby, year 1958
+[14:51:05] Statement read aloud: Kenneth Rayment: "(119 knots (220 km/h)), the minimum required to get off the ground. Thain expect..."
+[14:51:05] Statement skipped: the article does not give these words to Les Olive
+[14:51:05] Statement skipped: the article does not give these words to Harry Gregg
+[14:51:05] Story written with 8 AI requests
+[14:51:05] Voice for 68 scenes...
+[14:52:20] Voice: google, 7 requests for 68 scenes
+[14:52:20] Narration: 9.1 min
+[14:52:39] Caption sync: 1231/1294 words matched to the voice
+[14:52:39] Visuals...
+[14:52:39] Real evidence on scene 64: Statue of Duncan Edwards in Dudley
+[14:52:40] Real evidence on scene 54: National Football Museum Manchester
+[14:52:41] Real evidence on scene 62: Memorial cross at the Emplstraße in Munich
+[14:52:41] Real evidence on scene 28: Sign based on photograph with front view
+[14:52:41] Real evidence shots: 4 (of 8 free photos in the article)
+[14:52:43] Visuals 1/68
+[14:53:20] Visuals 11/68
+[14:53:48] Visuals 21/68
+[14:54:05] Visuals 31/68
+[14:54:28] Visuals 41/68
+[14:54:50] Visuals 51/68
+[14:55:07] Visuals 61/68
+[14:55:20] Visuals for 68/68 scenes - historical film 0, stock video 6, archive photos 7, AI pictures from the script 52, other pictures 3 (AI-made 52)
+[14:55:20] AI-made realistic pictures in the video: 52 scene(s) -> synthetic-content label ON
+[14:55:34] Globe: zoom to Munich (48.12611111, 11.67777778)
+[14:55:53] Globe: journey Belgrade -> Manchester
+[14:55:53] No free-licence photo for James Thain - name card skipped
+[14:55:53] No free-licence photo for Kenneth Rayment - name card skipped
+[14:55:53] Person card: Harry Gregg (Northern Irish footballer and manager (1932–2020))
+[14:55:54] Person card: Matt Busby (Scottish footballer, manager (1909–1994))
+[14:56:01] Newspaper: no free page found for Munich Air Disaster (1958)
+[14:56:01] No real newspaper page with the story's words was found - clipping skipped
+[14:56:01] Fact cards: 3
+[14:56:01] Scene clips...
+[14:56:20] Clip 1/68
+[14:59:25] Clip 11/68
+[15:02:51] Clip 21/68
+[15:05:05] Clip 31/68
+[15:07:08] Clip 41/68
+[15:09:33] Clip 51/68
+[15:12:11] Clip 61/68
+[15:14:34] Music: track.mp3 ['Music: "Mistake the Getaway" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[15:17:29] Sound effects: airplane engine, ball thud, chalk squeak, city ambience, clock ticking, cockpit chatter, construction, crash, crowd cheering, crowd murmur, cry, dark drone, distant thunder, engine hum, engine roar, engine rumble, engine spool, engine sputter, engine strain, explosion, farm birds, fire crackle, foot
+[15:17:32] Final long render...
+[15:32:48] Facts source: Wikipedia 'Black Death' (44183 chars)
+[15:32:48] Short 1 (hidden_truth, round 1): The Black Death's Origin (Wikipedia 'Black Death')
+[15:32:56] Waiting 31s for openai/gpt-oss-120b token budget
+[15:33:29] Fact fix line 0: date of siege incorrect
+[15:33:29] Fact check: 1 line(s) corrected (85 -> 85 words)
+[15:33:41] Real evidence on scene 4: Miniature by Pierart dou Tielt illustrating
+[15:33:42] Real evidence on scene 2: Yersinia pestis fluorescent
+[15:33:42] Real evidence shots: 2 (of 11 free photos in the article)
+[15:33:46] Visuals 1/7
+[15:33:54] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[15:33:54] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[15:36:27] Short ready: short0.mp4 (36.9s, 7 lines, 'The Siege That Unleashed Death')
+[15:36:28] Facts source: Wikipedia 'Roanoke Colony' (66602 chars)
+[15:36:28] Short (vanished): no new topic found
+[15:36:32] Facts source: Wikipedia 'Vajont Dam' (26859 chars)
+[15:36:32] Short 2 (one_night, round 1): Vajont Dam Collapse Night (Wikipedia 'Vajont Dam')
+[15:36:35] Waiting 20s for openai/gpt-oss-120b token budget
+[15:36:57] Short script (Vajont Dam Collapse Night): main claim not found in the facts - writing again
+[15:37:00] Waiting 24s for openai/gpt-oss-120b token budget
+[15:37:27] Short script (Vajont Dam Collapse Night): main claim not found in the facts - writing again
+[15:37:30] Waiting 41s for openai/gpt-oss-120b token budget
+[15:38:13] Short script (Vajont Dam Collapse Night): main claim not found in the facts - writing again
+[15:38:13] Short (one_night) failed: no usable Short script for Vajont Dam Collapse Night
+[15:38:14] Facts source: Wikipedia '1964 Brinks Hotel bombing' (16647 chars)
+[15:38:14] Short 2 (on_this_day, round 1): 1964 Brinks Hotel bombing (Wikipedia '1964 Brinks Hotel bombing')
+[15:38:16] Waiting 28s for openai/gpt-oss-120b token budget
+[15:38:46] Short script (1964 Brinks Hotel bombing): main claim not found in the facts - writing again
+[15:38:49] Waiting 28s for openai/gpt-oss-120b token budget
+[15:39:23] Waiting 29s for openai/gpt-oss-120b token budget
+[15:39:52] Fact fix line 5: overstates impact on Johnson's overall strategy
+[15:39:52] Fact check: 1 line(s) corrected (87 -> 87 words)
+[15:40:04] Real evidence on scene 2: At 5:55 p.m
+[15:40:04] Real evidence on scene 5: Maxwell D Taylor official portrait
+[15:40:04] Real evidence shots: 2 (of 4 free photos in the article)
+[15:40:07] Visuals 1/6
+[15:40:19] Scene 4: AI picture has fake writing in it - making a new one
+[15:40:24] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
+[15:40:24] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
+[15:42:29] Short ready: short1.mp4 (36.7s, 6 lines, 'The Night Saigon’s Officers Quarters Shook')
+[15:42:31] Facts source: Wikipedia 'Iroquois Theatre fire' (30231 chars)
+[15:42:31] Short 3 (strange_accident, round 1): Iroquois Theatre Fire (Wikipedia 'Iroquois Theatre fire')
+[15:42:36] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
+[15:42:39] Waiting 44s for openai/gpt-oss-120b token budget
+[15:43:26] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
+[15:43:29] Waiting 24s for openai/gpt-oss-120b token budget
+[15:43:55] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
+[15:43:55] Short (strange_accident) failed: no usable Short script for Iroquois Theatre Fire
+[15:43:58] Waiting 37s for openai/gpt-oss-120b token budget
+[15:44:37] Facts source: Wikipedia 'Roanoke Colony' (66602 chars)
+[15:44:37] Facts source: Wikipedia 'RMS Carpathia' (20636 chars)
+[15:44:37] Facts source: Wikipedia 'Herculaneum' (18943 chars)
+[15:44:37] Short 3 (vanished, round 2): The Lost Village of Herculaneum (Wikipedia 'Herculaneum')
+[15:44:45] Waiting 42s for openai/gpt-oss-120b token budget
+[15:45:28] Fact fix line 1: Implies burial occurred in seconds, which is unsupported; the town was buried over a longer period.
+[15:45:28] Fact check: 1 line(s) corrected (85 -> 85 words)
+[15:45:41] Real evidence on scene 4: Herculaneum Wall .Style
+[15:45:41] Real evidence on scene 1: Roman Road Surface at Herculaneum
+[15:45:41] Real evidence shots: 2 (of 25 free photos in the article)
+[15:45:44] Visuals 1/7
+[15:45:55] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[15:45:55] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[15:48:24] Short ready: short2.mp4 (40.1s, 7 lines, 'The Day Vesuvius Swallowed Herculaneum')
+[15:48:26] Long video ready: 9.1 min, 3 shorts
+[15:48:30] Uploaded https://youtu.be/TdySXCERVuU (public)
+[15:48:32] Thumbnail set
+[15:48:33] Subtitles (CC) uploaded
+[15:48:33] Added to playlist 'Air Disasters'
+[15:48:34] Comment posted: Which decision on that February night do you think sealed the tragedy?
+[15:48:38] Uploaded https://youtu.be/VIWAy1iU0xw (private, publishes 2026-12-24T18:15:00Z)
+[15:48:38] Short 'The Siege That Unleashed Death' goes public 2026-12-24T18:15:00Z (18:15 UK time)
+[15:48:40] Uploaded https://youtu.be/GfM4rg00M0c (private, publishes 2026-12-24T21:30:00Z)
+[15:48:40] Short 'The Night Saigon’s Officers Quarters Shook' goes public 2026-12-24T21:30:00Z (21:30 UK time)
+[15:48:43] Uploaded https://youtu.be/NZJ29YRECjk (private, publishes 2026-12-25T17:30:00Z)
+[15:48:43] Short 'The Day Vesuvius Swallowed Herculaneum' goes public 2026-12-25T17:30:00Z (17:30 UK time)
+[15:48:45] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
