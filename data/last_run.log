@@ -1,58 +1,59 @@
-[14:39:48] Shorts-only day - documentaries are made on Monday, Thursday
-[14:39:53] Music: track.mp3 ['Music: "Gathering Darkness" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[14:39:58] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[14:40:00] AI writer ok: groq openai/gpt-oss-120b
-[14:40:01] Facts source: Wikipedia 'Halifax Explosion' (37844 chars)
-[14:40:01] Short 1 (one_night, round 1): Halifax Explosion (Wikipedia 'Halifax Explosion')
-[14:40:03] Waiting 12s for openai/gpt-oss-120b token budget
-[14:40:21] Waiting 27s for openai/gpt-oss-120b token budget
-[14:40:49] Fact check: 0 line(s) corrected (86 -> 86 words)
-[14:40:52] Title not backed by the facts: 'The Night Halifax Harbor Became a Fireball' (Title implies the harbour became a fireball, which the facts do not state.)
-[14:40:55] Waiting 39s for openai/gpt-oss-120b token budget
-[14:41:35] Title not backed by the facts: 'The Night Halifax Harbor Turned to Fire?' (Title implies the harbor itself turned to fire, which the facts do not state)
-[14:41:39] Title backed by the facts after rewriting: 'What Set Halifax Harbor Ablaze?'
-[14:41:49] Real evidence on scene 3: Newspaper headlines and map ( The Boston Daily
-[14:41:50] Real evidence on scene 1: Mont Blanc Anchor Site
-[14:41:50] Real evidence shots: 2 (of 13 free photos in the article)
-[14:41:51] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (b3418638-'
-[14:41:51] Cloudflare daily free limit reached - no more AI pictures today
-[14:41:52] Visuals 1/7
-[14:41:56] Visuals for 7/7 scenes - historical film 0, stock video 1, archive photos 2, AI pictures from the script 0, other pictures 4 (AI-made 0)
-[14:41:56] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[14:43:04] Short ready: short0.mp4 (44.4s, 7 lines, 'What Set Halifax Harbor Ablaze?')
-[14:43:06] Facts source: Wikipedia 'Iroquois Theatre fire' (30231 chars)
-[14:43:06] Short 2 (hidden_truth, round 1): Iroquois Theatre Fire (Wikipedia 'Iroquois Theatre fire')
-[14:43:09] Waiting 20s for openai/gpt-oss-120b token budget
-[14:43:32] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
-[14:43:35] Waiting 33s for openai/gpt-oss-120b token budget
-[14:44:10] Short script (Iroquois Theatre Fire): main claim not found in the facts - writing again
-[14:44:13] Waiting 33s for openai/gpt-oss-120b token budget
-[14:44:51] Waiting 33s for openai/gpt-oss-120b token budget
-[14:45:25] Fact check: 0 line(s) corrected (75 -> 75 words)
-[14:45:32] Title proof found in the article: 'Despite being billed as "absolutely fireproof" in advertisements and playbills, numerous deficiencies in fire readiness '
-[14:45:40] Real evidence on scene 1: Escapees from the Iroquois Theatre fire
-[14:45:40] Real evidence shots: 1 (of 7 free photos in the article)
-[14:45:43] Visuals 1/7
-[14:45:50] Visuals for 7/7 scenes - historical film 0, stock video 2, archive photos 1, AI pictures from the script 0, other pictures 4 (AI-made 0)
-[14:45:50] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[14:46:44] Short ready: short1.mp4 (39.9s, 7 lines, 'The Night the 'Fireproof' Promise Crumbled')
-[14:46:46] Facts source: Wikipedia 'Great Baltimore Fire' (14133 chars)
-[14:46:46] Short 3 (strange_accident, round 1): Great Baltimore Fire (Wikipedia 'Great Baltimore Fire')
-[14:46:48] Waiting 20s for openai/gpt-oss-120b token budget
-[14:47:13] Waiting 26s for openai/gpt-oss-120b token budget
-[14:47:42] Fact fix line 5: invented detail – fire did not rip through City Hall and courthouse
-[14:47:42] Fact check: 1 line(s) corrected (86 -> 86 words)
-[14:47:54] Real evidence on scene 1: John E. Hurst Building, Baltimore
-[14:47:54] Real evidence shots: 1 (of 1 free photos in the article)
-[14:47:57] Visuals 1/8
-[14:48:07] Visuals for 8/8 scenes - historical film 0, stock video 7, archive photos 1, AI pictures from the script 0, other pictures 0 (AI-made 0)
-[14:48:07] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[14:49:17] Short ready: short2.mp4 (40.2s, 8 lines, 'The Night Baltimore's Flames Outpaced the Hoses')
-[14:49:18] Shorts ready: 3
-[14:49:20] Uploaded https://youtu.be/n-_EiNaSLuM (private, publishes 2026-12-25T18:15:00Z)
-[14:49:20] Short 'What Set Halifax Harbor Ablaze?' goes public 2026-12-25T18:15:00Z (18:15 UK time)
-[14:49:23] Uploaded https://youtu.be/yHLCHVNkvDE (private, publishes 2026-12-25T21:30:00Z)
-[14:49:23] Short 'The Night the 'Fireproof' Promise Crumbled' goes public 2026-12-25T21:30:00Z (21:30 UK time)
-[14:49:25] Uploaded https://youtu.be/lbaXI-U1GhU (private, publishes 2026-12-26T17:30:00Z)
-[14:49:25] Short 'The Night Baltimore's Flames Outpaced the Hoses' goes public 2026-12-26T17:30:00Z (17:30 UK time)
-[14:49:30] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[14:05:00] Shorts-only day - documentaries are made on Monday, Thursday
+[14:05:00] Music: track.mp3 ['Music: "Ossuary 6 - Air" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[14:05:05] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[14:05:07] AI writer ok: groq openai/gpt-oss-120b
+[14:05:08] Facts source: Wikipedia 'HMS Erebus (1826)' (12083 chars)
+[14:05:08] Short 1 (vanished, round 1): HMS Erebus Expedition (Wikipedia 'HMS Erebus (1826)')
+[14:05:15] Waiting 32s for openai/gpt-oss-120b token budget
+[14:05:49] Fact fix line 0: incorrect claim that ships vanished in 1845
+[14:05:49] Fact fix line 3: states ships were never seen again despite later discovery
+[14:05:49] Fact check: 2 line(s) corrected (91 -> 91 words)
+[14:05:52] Title not backed by the facts: 'The Frozen Silence of the Arctic' (Title implies a specific phenomenon ('Frozen Silence') not mentioned in the facts.)
+[14:05:56] Title not backed by the facts: 'What Caused the Frozen Silence in the Arctic?' (Title implies a cause ('Frozen Silence') not stated in the facts.)
+[14:06:00] Title not backed by the facts: 'What Led to the Franklin Expedition’s Silence?' (Title implies a cause for the expedition's silence, but the facts only describe its disappearance without stating a cause.)
+[14:06:03] Waiting 51s for openai/gpt-oss-120b token budget
+[14:06:55] Title backed by the facts after rewriting: 'The Mystery of the Franklin Expedition’s Silence'
+[14:07:03] Real evidence on scene 1: John Franklin expedition crew
+[14:07:03] Real evidence on scene 4: Canadian Prime Minister Stephen Harper appearing
+[14:07:03] Real evidence shots: 2 (of 7 free photos in the article)
+[14:07:09] Visuals 1/7
+[14:07:21] Visuals for 7/7 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
+[14:07:21] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
+[14:09:33] Short ready: short0.mp4 (43.1s, 7 lines, 'The Mystery of the Franklin Expedition’s Silence')
+[14:09:36] Facts source: Wikipedia 'Murder of John Lennon' (29117 chars)
+[14:09:36] Short 2 (one_night, round 1): John Lennon Assassination (Wikipedia 'Murder of John Lennon')
+[14:09:45] Waiting 47s for openai/gpt-oss-120b token budget
+[14:10:33] Fact fix line 0: Incorrect description of the person waiting
+[14:10:33] Fact fix line 1: Mischaracterization of Chapman's motivation
+[14:10:33] Fact fix line 5: Wrong location and phrasing of reading
+[14:10:33] Fact check: 3 line(s) corrected (95 -> 101 words)
+[14:10:45] Real evidence on scene 2: Photo of the entryway to the Dakota Apartments
+[14:10:46] Real evidence on scene 4: 1 West 72nd Street (The Dakota) entrance
+[14:10:46] Real evidence shots: 2 (of 9 free photos in the article)
+[14:10:49] Visuals 1/7
+[14:10:58] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[14:10:58] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[14:13:21] Short ready: short1.mp4 (40.4s, 7 lines, 'The Night a Fan Waited Outside the Dakota')
+[14:13:21] Facts source: Wikipedia 'Bugsy Siegel' (23941 chars)
+[14:13:21] Short 3 (on_this_day, round 1): Bugsy Siegel (Wikipedia 'Bugsy Siegel')
+[14:13:27] Waiting 27s for openai/gpt-oss-120b token budget
+[14:13:57] Fact fix line 3: invented detail about threatening crew
+[14:13:57] Fact fix line 5: incorrect claim that Flamingo was birthed that night
+[14:13:57] Fact check: 2 line(s) corrected (89 -> 89 words)
+[14:14:00] Waiting 40s for openai/gpt-oss-120b token budget
+[14:14:44] Title proof found in the article: 'The Flamingo opened on December 26, 1946, despite being unfinished.'
+[14:14:52] Real evidence on scene 1: Bugsy Siegel Memorial Flamingo
+[14:14:52] Real evidence on scene 4: Mugshot Benjamin Siegel
+[14:14:52] Real evidence shots: 2 (of 8 free photos in the article)
+[14:14:56] Visuals 1/6
+[14:15:02] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
+[14:15:02] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
+[14:17:39] Short ready: short2.mp4 (40.2s, 6 lines, 'The Flamingo's Dark Debut')
+[14:17:40] Shorts ready: 3
+[14:17:42] Uploaded https://youtu.be/NJsdaS4K7ks (private, publishes 2026-12-26T18:15:00Z)
+[14:17:42] Short 'The Mystery of the Franklin Expedition’s Silence' goes public 2026-12-26T18:15:00Z (18:15 UK time)
+[14:17:45] Uploaded https://youtu.be/gjg-wdet6ro (private, publishes 2026-12-26T21:30:00Z)
+[14:17:45] Short 'The Night a Fan Waited Outside the Dakota' goes public 2026-12-26T21:30:00Z (21:30 UK time)
+[14:17:47] Uploaded https://youtu.be/aC5oQ0zAYLM (private, publishes 2026-12-27T17:30:00Z)
+[14:17:47] Short 'The Flamingo's Dark Debut' goes public 2026-12-27T17:30:00Z (17:30 UK time)
+[14:17:50] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
