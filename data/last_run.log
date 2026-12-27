@@ -1,59 +1,79 @@
-[14:05:00] Shorts-only day - documentaries are made on Monday, Thursday
-[14:05:00] Music: track.mp3 ['Music: "Ossuary 6 - Air" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[14:05:05] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[14:05:07] AI writer ok: groq openai/gpt-oss-120b
-[14:05:08] Facts source: Wikipedia 'HMS Erebus (1826)' (12083 chars)
-[14:05:08] Short 1 (vanished, round 1): HMS Erebus Expedition (Wikipedia 'HMS Erebus (1826)')
-[14:05:15] Waiting 32s for openai/gpt-oss-120b token budget
-[14:05:49] Fact fix line 0: incorrect claim that ships vanished in 1845
-[14:05:49] Fact fix line 3: states ships were never seen again despite later discovery
-[14:05:49] Fact check: 2 line(s) corrected (91 -> 91 words)
-[14:05:52] Title not backed by the facts: 'The Frozen Silence of the Arctic' (Title implies a specific phenomenon ('Frozen Silence') not mentioned in the facts.)
-[14:05:56] Title not backed by the facts: 'What Caused the Frozen Silence in the Arctic?' (Title implies a cause ('Frozen Silence') not stated in the facts.)
-[14:06:00] Title not backed by the facts: 'What Led to the Franklin Expedition’s Silence?' (Title implies a cause for the expedition's silence, but the facts only describe its disappearance without stating a cause.)
-[14:06:03] Waiting 51s for openai/gpt-oss-120b token budget
-[14:06:55] Title backed by the facts after rewriting: 'The Mystery of the Franklin Expedition’s Silence'
-[14:07:03] Real evidence on scene 1: John Franklin expedition crew
-[14:07:03] Real evidence on scene 4: Canadian Prime Minister Stephen Harper appearing
-[14:07:03] Real evidence shots: 2 (of 7 free photos in the article)
-[14:07:09] Visuals 1/7
-[14:07:21] Visuals for 7/7 scenes - historical film 1, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
-[14:07:21] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
-[14:09:33] Short ready: short0.mp4 (43.1s, 7 lines, 'The Mystery of the Franklin Expedition’s Silence')
-[14:09:36] Facts source: Wikipedia 'Murder of John Lennon' (29117 chars)
-[14:09:36] Short 2 (one_night, round 1): John Lennon Assassination (Wikipedia 'Murder of John Lennon')
-[14:09:45] Waiting 47s for openai/gpt-oss-120b token budget
-[14:10:33] Fact fix line 0: Incorrect description of the person waiting
-[14:10:33] Fact fix line 1: Mischaracterization of Chapman's motivation
-[14:10:33] Fact fix line 5: Wrong location and phrasing of reading
-[14:10:33] Fact check: 3 line(s) corrected (95 -> 101 words)
-[14:10:45] Real evidence on scene 2: Photo of the entryway to the Dakota Apartments
-[14:10:46] Real evidence on scene 4: 1 West 72nd Street (The Dakota) entrance
-[14:10:46] Real evidence shots: 2 (of 9 free photos in the article)
-[14:10:49] Visuals 1/7
-[14:10:58] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[14:10:58] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[14:13:21] Short ready: short1.mp4 (40.4s, 7 lines, 'The Night a Fan Waited Outside the Dakota')
-[14:13:21] Facts source: Wikipedia 'Bugsy Siegel' (23941 chars)
-[14:13:21] Short 3 (on_this_day, round 1): Bugsy Siegel (Wikipedia 'Bugsy Siegel')
-[14:13:27] Waiting 27s for openai/gpt-oss-120b token budget
-[14:13:57] Fact fix line 3: invented detail about threatening crew
-[14:13:57] Fact fix line 5: incorrect claim that Flamingo was birthed that night
-[14:13:57] Fact check: 2 line(s) corrected (89 -> 89 words)
-[14:14:00] Waiting 40s for openai/gpt-oss-120b token budget
-[14:14:44] Title proof found in the article: 'The Flamingo opened on December 26, 1946, despite being unfinished.'
-[14:14:52] Real evidence on scene 1: Bugsy Siegel Memorial Flamingo
-[14:14:52] Real evidence on scene 4: Mugshot Benjamin Siegel
-[14:14:52] Real evidence shots: 2 (of 8 free photos in the article)
-[14:14:56] Visuals 1/6
-[14:15:02] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
-[14:15:02] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
-[14:17:39] Short ready: short2.mp4 (40.2s, 6 lines, 'The Flamingo's Dark Debut')
-[14:17:40] Shorts ready: 3
-[14:17:42] Uploaded https://youtu.be/NJsdaS4K7ks (private, publishes 2026-12-26T18:15:00Z)
-[14:17:42] Short 'The Mystery of the Franklin Expedition’s Silence' goes public 2026-12-26T18:15:00Z (18:15 UK time)
-[14:17:45] Uploaded https://youtu.be/gjg-wdet6ro (private, publishes 2026-12-26T21:30:00Z)
-[14:17:45] Short 'The Night a Fan Waited Outside the Dakota' goes public 2026-12-26T21:30:00Z (21:30 UK time)
-[14:17:47] Uploaded https://youtu.be/aC5oQ0zAYLM (private, publishes 2026-12-27T17:30:00Z)
-[14:17:47] Short 'The Flamingo's Dark Debut' goes public 2026-12-27T17:30:00Z (17:30 UK time)
-[14:17:50] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[14:23:44] Shorts-only day - documentaries are made on Monday, Thursday
+[14:24:14] Music: track.mp3 ['Music: "Ghost Story" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[14:24:23] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[14:24:23] AI writer ok: groq openai/gpt-oss-120b
+[14:24:23] Weekly Shorts study: 20 top Shorts from 20 channels; style weights {'on_this_day': 0.42, 'vanished': 0.84, 'strange_accident': 0.63, 'one_night': 1.0, 'hidden_truth': 0.79}; title shapes ['The ___ ___ ___', 'Why ___ ___ ___', '___: The ___ ___', '___ ___ ___: ___']
+[14:24:28] Facts source: Wikipedia 'Great Mississippi Flood of 1927' (13773 chars)
+[14:24:28] Short 1 (hidden_truth, round 1): Great Mississippi Flood of 1927 (Wikipedia 'Great Mississippi Flood of 1927')
+[14:24:36] Waiting 37s for openai/gpt-oss-120b token budget
+[14:25:15] Fact fix line 2: Incorrect detail about families and number; uses unsupported wording.
+[14:25:15] Fact check: 1 line(s) corrected (85 -> 85 words)
+[14:25:18] Waiting 40s for openai/gpt-oss-120b token budget
+[14:25:58] Title not backed by the facts: 'The Flood That Redrew America' (Title implies the flood fundamentally reshaped America, a claim not directly stated in the facts.)
+[14:26:05] Title proof found in the article: 'To prevent future floods, the federal government built the world's longest system of levees and flood-ways.'
+[14:26:05] Title backed by the facts after rewriting: 'How the 1927 Flood Reshaped America?'
+[14:26:17] Real evidence on scene 1: LA Flood Map
+[14:26:18] Real evidence on scene 3: Mississippi Flood Blowing Levee
+[14:26:18] Real evidence shots: 2 (of 6 free photos in the article)
+[14:26:20] Visuals 1/7
+[14:26:28] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[14:26:28] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[14:28:48] Short ready: short0.mp4 (39.9s, 7 lines, 'How the 1927 Flood Reshaped America?')
+[14:28:50] Facts source: Wikipedia 'Pyramiden' (4602 chars)
+[14:28:50] Short 2 (vanished, round 1): Abandoned Village Pyramiden (Wikipedia 'Pyramiden')
+[14:28:54] Short script (Abandoned Village Pyramiden): no loop ending - writing again
+[14:28:57] Waiting 28s for openai/gpt-oss-120b token budget
+[14:29:31] Waiting 28s for openai/gpt-oss-120b token budget
+[14:30:01] Fact fix line 1: Incorrect sale year; 'twelve years later' contradicts source (sold in 1927, 17 years later).
+[14:30:01] Fact check: 1 line(s) corrected (88 -> 87 words)
+[14:30:04] Title not backed by the facts: 'The Ghost Town That Time Forgot' (Implied metaphor "Time Forgot" not stated in facts)
+[14:30:07] Title backed by the facts after rewriting: 'What Makes Pyramiden the Ghost Town Frozen in Time?'
+[14:30:20] Real evidence on scene 1: Piramida Svalbard IMG
+[14:30:20] Real evidence on scene 3: White writing above the abandoned coal mine
+[14:30:20] Real evidence shots: 2 (of 6 free photos in the article)
+[14:30:22] Visuals 1/7
+[14:30:35] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[14:30:35] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[14:33:34] Short ready: short1.mp4 (39.5s, 7 lines, 'What Makes Pyramiden the Ghost Town Frozen in Time?')
+[14:33:35] Facts source: Wikipedia '1897 Yellow River flood' (217 chars)
+[14:33:35] Facts source: Wikipedia '1975 Banqiao Dam failure' (14578 chars)
+[14:33:35] Short 3 (strange_accident, round 1): The 1975 Banqiao Dam Failure (Wikipedia '1975 Banqiao Dam failure')
+[14:33:37] Waiting 20s for openai/gpt-oss-120b token budget
+[14:34:00] Short script (The 1975 Banqiao Dam Failure): main claim not found in the facts - writing again
+[14:34:03] Waiting 22s for openai/gpt-oss-120b token budget
+[14:34:27] Short script (The 1975 Banqiao Dam Failure): main claim not found in the facts - writing again
+[14:34:30] Waiting 41s for openai/gpt-oss-120b token budget
+[14:35:14] Short script (The 1975 Banqiao Dam Failure): main claim not found in the facts - writing again
+[14:35:14] Short (strange_accident) failed: no usable Short script for The 1975 Banqiao Dam Failure
+[14:35:18] Facts source: Wikipedia 'Bombing of Dresden' (66934 chars)
+[14:35:18] Short 3 (one_night, round 1): The Night Dresden Fell (Wikipedia 'Bombing of Dresden')
+[14:35:21] Waiting 42s for openai/gpt-oss-120b token budget
+[14:36:05] Short script (The Night Dresden Fell): main claim not found in the facts - writing again
+[14:36:08] Waiting 34s for openai/gpt-oss-120b token budget
+[14:36:44] Short script (The Night Dresden Fell): main claim not found in the facts - writing again
+[14:36:47] Waiting 34s for openai/gpt-oss-120b token budget
+[14:37:24] Short script (The Night Dresden Fell): main claim not found in the facts - writing again
+[14:37:24] Short (one_night) failed: no usable Short script for The Night Dresden Fell
+[14:37:25] Facts source: Wikipedia 'HM Prison Maze' (12387 chars)
+[14:37:25] Short 3 (on_this_day, round 1): HM Prison Maze (Wikipedia 'HM Prison Maze')
+[14:37:27] Waiting 34s for openai/gpt-oss-120b token budget
+[14:38:04] Short script (HM Prison Maze): no loop ending - writing again
+[14:38:07] Waiting 30s for openai/gpt-oss-120b token budget
+[14:38:42] Waiting 30s for openai/gpt-oss-120b token budget
+[14:39:13] Fact check: 0 line(s) corrected (86 -> 86 words)
+[14:39:17] Title not backed by the facts: 'The Murder That Shook Maze Prison' (Title claims a specific murder that shook the prison, which is not stated in the facts.)
+[14:39:21] Title backed by the facts after rewriting: 'What Murder Shook Maze Prison?'
+[14:39:30] Real evidence on scene 1: Maze Prison - geograph
+[14:39:30] Real evidence shots: 1 (of 4 free photos in the article)
+[14:39:33] Visuals 1/7
+[14:39:43] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[14:39:43] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[14:42:24] Short ready: short2.mp4 (36.9s, 7 lines, 'What Murder Shook Maze Prison?')
+[14:42:25] Shorts ready: 3
+[14:42:28] Uploaded https://youtu.be/mMRTeZsT28g (private, publishes 2026-12-27T18:15:00Z)
+[14:42:28] Short 'How the 1927 Flood Reshaped America?' goes public 2026-12-27T18:15:00Z (18:15 UK time)
+[14:42:30] Uploaded https://youtu.be/cb8_Upkt3j0 (private, publishes 2026-12-27T21:30:00Z)
+[14:42:30] Short 'What Makes Pyramiden the Ghost Town Frozen in Time?' goes public 2026-12-27T21:30:00Z (21:30 UK time)
+[14:42:33] Uploaded https://youtu.be/H2aG0ombzjY (private, publishes 2026-12-28T17:30:00Z)
+[14:42:33] Short 'What Murder Shook Maze Prison?' goes public 2026-12-28T17:30:00Z (17:30 UK time)
+[14:42:35] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
