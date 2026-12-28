@@ -1,79 +1,172 @@
-[14:23:44] Shorts-only day - documentaries are made on Monday, Thursday
-[14:24:14] Music: track.mp3 ['Music: "Ghost Story" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[14:24:23] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[14:24:23] AI writer ok: groq openai/gpt-oss-120b
-[14:24:23] Weekly Shorts study: 20 top Shorts from 20 channels; style weights {'on_this_day': 0.42, 'vanished': 0.84, 'strange_accident': 0.63, 'one_night': 1.0, 'hidden_truth': 0.79}; title shapes ['The ___ ___ ___', 'Why ___ ___ ___', '___: The ___ ___', '___ ___ ___: ___']
-[14:24:28] Facts source: Wikipedia 'Great Mississippi Flood of 1927' (13773 chars)
-[14:24:28] Short 1 (hidden_truth, round 1): Great Mississippi Flood of 1927 (Wikipedia 'Great Mississippi Flood of 1927')
-[14:24:36] Waiting 37s for openai/gpt-oss-120b token budget
-[14:25:15] Fact fix line 2: Incorrect detail about families and number; uses unsupported wording.
-[14:25:15] Fact check: 1 line(s) corrected (85 -> 85 words)
-[14:25:18] Waiting 40s for openai/gpt-oss-120b token budget
-[14:25:58] Title not backed by the facts: 'The Flood That Redrew America' (Title implies the flood fundamentally reshaped America, a claim not directly stated in the facts.)
-[14:26:05] Title proof found in the article: 'To prevent future floods, the federal government built the world's longest system of levees and flood-ways.'
-[14:26:05] Title backed by the facts after rewriting: 'How the 1927 Flood Reshaped America?'
-[14:26:17] Real evidence on scene 1: LA Flood Map
-[14:26:18] Real evidence on scene 3: Mississippi Flood Blowing Levee
-[14:26:18] Real evidence shots: 2 (of 6 free photos in the article)
-[14:26:20] Visuals 1/7
-[14:26:28] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[14:26:28] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[14:28:48] Short ready: short0.mp4 (39.9s, 7 lines, 'How the 1927 Flood Reshaped America?')
-[14:28:50] Facts source: Wikipedia 'Pyramiden' (4602 chars)
-[14:28:50] Short 2 (vanished, round 1): Abandoned Village Pyramiden (Wikipedia 'Pyramiden')
-[14:28:54] Short script (Abandoned Village Pyramiden): no loop ending - writing again
-[14:28:57] Waiting 28s for openai/gpt-oss-120b token budget
-[14:29:31] Waiting 28s for openai/gpt-oss-120b token budget
-[14:30:01] Fact fix line 1: Incorrect sale year; 'twelve years later' contradicts source (sold in 1927, 17 years later).
-[14:30:01] Fact check: 1 line(s) corrected (88 -> 87 words)
-[14:30:04] Title not backed by the facts: 'The Ghost Town That Time Forgot' (Implied metaphor "Time Forgot" not stated in facts)
-[14:30:07] Title backed by the facts after rewriting: 'What Makes Pyramiden the Ghost Town Frozen in Time?'
-[14:30:20] Real evidence on scene 1: Piramida Svalbard IMG
-[14:30:20] Real evidence on scene 3: White writing above the abandoned coal mine
-[14:30:20] Real evidence shots: 2 (of 6 free photos in the article)
-[14:30:22] Visuals 1/7
-[14:30:35] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[14:30:35] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[14:33:34] Short ready: short1.mp4 (39.5s, 7 lines, 'What Makes Pyramiden the Ghost Town Frozen in Time?')
-[14:33:35] Facts source: Wikipedia '1897 Yellow River flood' (217 chars)
-[14:33:35] Facts source: Wikipedia '1975 Banqiao Dam failure' (14578 chars)
-[14:33:35] Short 3 (strange_accident, round 1): The 1975 Banqiao Dam Failure (Wikipedia '1975 Banqiao Dam failure')
-[14:33:37] Waiting 20s for openai/gpt-oss-120b token budget
-[14:34:00] Short script (The 1975 Banqiao Dam Failure): main claim not found in the facts - writing again
-[14:34:03] Waiting 22s for openai/gpt-oss-120b token budget
-[14:34:27] Short script (The 1975 Banqiao Dam Failure): main claim not found in the facts - writing again
-[14:34:30] Waiting 41s for openai/gpt-oss-120b token budget
-[14:35:14] Short script (The 1975 Banqiao Dam Failure): main claim not found in the facts - writing again
-[14:35:14] Short (strange_accident) failed: no usable Short script for The 1975 Banqiao Dam Failure
-[14:35:18] Facts source: Wikipedia 'Bombing of Dresden' (66934 chars)
-[14:35:18] Short 3 (one_night, round 1): The Night Dresden Fell (Wikipedia 'Bombing of Dresden')
-[14:35:21] Waiting 42s for openai/gpt-oss-120b token budget
-[14:36:05] Short script (The Night Dresden Fell): main claim not found in the facts - writing again
-[14:36:08] Waiting 34s for openai/gpt-oss-120b token budget
-[14:36:44] Short script (The Night Dresden Fell): main claim not found in the facts - writing again
-[14:36:47] Waiting 34s for openai/gpt-oss-120b token budget
-[14:37:24] Short script (The Night Dresden Fell): main claim not found in the facts - writing again
-[14:37:24] Short (one_night) failed: no usable Short script for The Night Dresden Fell
-[14:37:25] Facts source: Wikipedia 'HM Prison Maze' (12387 chars)
-[14:37:25] Short 3 (on_this_day, round 1): HM Prison Maze (Wikipedia 'HM Prison Maze')
-[14:37:27] Waiting 34s for openai/gpt-oss-120b token budget
-[14:38:04] Short script (HM Prison Maze): no loop ending - writing again
-[14:38:07] Waiting 30s for openai/gpt-oss-120b token budget
-[14:38:42] Waiting 30s for openai/gpt-oss-120b token budget
-[14:39:13] Fact check: 0 line(s) corrected (86 -> 86 words)
-[14:39:17] Title not backed by the facts: 'The Murder That Shook Maze Prison' (Title claims a specific murder that shook the prison, which is not stated in the facts.)
-[14:39:21] Title backed by the facts after rewriting: 'What Murder Shook Maze Prison?'
-[14:39:30] Real evidence on scene 1: Maze Prison - geograph
-[14:39:30] Real evidence shots: 1 (of 4 free photos in the article)
-[14:39:33] Visuals 1/7
-[14:39:43] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[14:39:43] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[14:42:24] Short ready: short2.mp4 (36.9s, 7 lines, 'What Murder Shook Maze Prison?')
-[14:42:25] Shorts ready: 3
-[14:42:28] Uploaded https://youtu.be/mMRTeZsT28g (private, publishes 2026-12-27T18:15:00Z)
-[14:42:28] Short 'How the 1927 Flood Reshaped America?' goes public 2026-12-27T18:15:00Z (18:15 UK time)
-[14:42:30] Uploaded https://youtu.be/cb8_Upkt3j0 (private, publishes 2026-12-27T21:30:00Z)
-[14:42:30] Short 'What Makes Pyramiden the Ghost Town Frozen in Time?' goes public 2026-12-27T21:30:00Z (21:30 UK time)
-[14:42:33] Uploaded https://youtu.be/H2aG0ombzjY (private, publishes 2026-12-28T17:30:00Z)
-[14:42:33] Short 'What Murder Shook Maze Prison?' goes public 2026-12-28T17:30:00Z (17:30 UK time)
-[14:42:35] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[17:39:48] Comment posted: Did the prison security ever suspect an inside job?
+[17:39:48] Question comments posted under 1 Short(s); 0 waiting
+[17:39:48] Topic promised by the last video: Cocoanut Grove Fire
+[17:39:48] Topic (evergreen, series Nights That Shook America): Cocoanut Grove Fire - best YouTube video 2,406,220 views, 3 over 100k
+[17:39:48] YouTube views for 'Exercise Tiger Slapton Sands': best 551,825, 1 videos over 100k
+[17:39:48] Famous topic 'Exercise Tiger' skipped: best YouTube video only 551,825 views
+[17:39:48] YouTube views for 'Lost Battalion WW1': best 46,080,883, 10 videos over 100k
+[17:39:48] Topic (evergreen, series Secrets of War): Lost Battalion - best YouTube video 46,080,883 views, 10 over 100k
+[17:39:49] Facts source: Wikipedia 'Lost Battalion (World War I)' (20545 chars)
+[17:39:50] Facts source: Wikipedia 'Cocoanut Grove fire' (29945 chars)
+[17:39:50] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[17:39:52] AI writer ok: groq openai/gpt-oss-120b
+[17:39:56] Topic: Cocoanut Grove Fire (evergreen) | Cocoanut Grove Fire: 16‑yr‑old Busboy Who Started It | angle: The 16‑year‑old busboy who unwittingly sparked the fire was also the only under‑age worker ever found on the club’s payroll.
+[17:39:59] Waiting 34s for openai/gpt-oss-120b token budget
+[17:40:37] Chapter 1: 13 scenes
+[17:40:37] Chapter 2: 12 scenes
+[17:40:40] Waiting 37s for openai/gpt-oss-120b token budget
+[17:41:21] Chapter 3 only 210 of ~330 words, asking for the full length
+[17:41:24] Waiting 47s for openai/gpt-oss-120b token budget
+[17:42:13] Chapter 3: 13 scenes
+[17:42:13] Chapter 4 only 195 of ~330 words, asking for the full length
+[17:42:16] Waiting 41s for openai/gpt-oss-120b token budget
+[17:43:00] Chapter 4: 13 scenes
+[17:43:03] Waiting 42s for openai/gpt-oss-120b token budget
+[17:43:47] Chapter 5: 13 scenes
+[17:43:47] Opening scene: 5 lines (55 words)
+[17:43:50] Waiting 22s for openai/gpt-oss-120b token budget
+[17:44:13] Fact check: 0 line(s) corrected (1284 -> 1284 words)
+[17:44:16] Waiting 48s for openai/gpt-oss-120b token budget
+[17:45:05] Title not backed by the facts: 'Cocoanut Grove Fire: 16‑yr‑old Busboy Who Started It' (Title claims the busboy started the fire, but source says his actions were not found to be the source and origin is unknown.)
+[17:45:09] Title not backed by the facts: 'Cocoanut Grove Fire: 16‑yr‑old Busboy Who Started It' (Title claims the busboy started the fire, but sources say the cause is unknown and his actions were not found to be the source.)
+[17:45:13] Title not backed by the facts: 'Cocoanut Grove Fire: 16‑yr‑old Busboy Who Started It' (Title asserts the busboy started the fire, but sources say the cause is unknown and his actions were not found to be the source.)
+[17:45:16] Title not backed by the facts: 'Cocoanut Grove Fire: 16‑yr‑old Busboy Who Started It' (Implies the 16‑year‑old busboy started the fire, but source says his actions were not found to be the source.)
+[17:45:16] Story attempt 1 failed: title could not be backed by the facts - not uploading: 'Cocoanut Grove Fire: 16‑yr‑old Busboy Who Started It'
+[17:45:16] Topic promised by the last video: Cocoanut Grove Fire
+[17:45:16] Topic (evergreen, series Nights That Shook America): Cocoanut Grove Fire - best YouTube video 2,406,220 views, 3 over 100k
+[17:45:16] Famous topic 'Exercise Tiger' skipped: best YouTube video only 551,825 views
+[17:45:16] Topic (evergreen, series Secrets of War): Lost Battalion - best YouTube video 46,080,883 views, 10 over 100k
+[17:45:17] Facts source: Wikipedia 'Lost Battalion (World War I)' (20545 chars)
+[17:45:18] Facts source: Wikipedia 'Cocoanut Grove fire' (29945 chars)
+[17:45:19] Waiting 30s for openai/gpt-oss-120b token budget
+[17:45:52] Topic: Cocoanut Grove Fire (evergreen) | Cocoanut Grove Fire: The Owner Who Escaped Justice | angle: Barney Welansky, the Mafia‑linked owner, was quietly pardoned by Mayor Maurice J. Tobin, the very politician who had helped him run the club.
+[17:45:55] Waiting 34s for openai/gpt-oss-120b token budget
+[17:46:34] Chapter 1: 13 scenes
+[17:46:34] Chapter 2: 13 scenes
+[17:46:37] Waiting 26s for openai/gpt-oss-120b token budget
+[17:47:08] Chapter 3: 13 scenes
+[17:47:08] Chapter 4: 12 scenes
+[17:47:11] Waiting 30s for openai/gpt-oss-120b token budget
+[17:47:44] Chapter 5: 13 scenes
+[17:47:44] Opening scene: 5 lines (56 words)
+[17:47:44] Note: chapter 2 has no exact year in it
+[17:47:47] Waiting 47s for openai/gpt-oss-120b token budget
+[17:48:34] Fact check: 0 line(s) corrected (1322 -> 1322 words)
+[17:48:37] Waiting 48s for openai/gpt-oss-120b token budget
+[17:49:26] Title not backed by the facts: 'Cocoanut Grove Fire: The Owner Who Escaped Justice' (Implies the owner escaped justice, but facts show he was convicted and served prison time.)
+[17:49:30] Title not backed by the facts: 'Cocoanut Grove Fire: Did the Owner Really Avoid Justice?' (Implies the owner avoided justice, but facts show he served prison time.)
+[17:49:34] Title backed by the facts after rewriting: 'Cocoanut Grove Fire: Did the Owner Escape Full Punishment?'
+[17:49:37] Waiting 26s for openai/gpt-oss-120b token budget
+[17:50:04] Documentary extras: place Boston, Massachusetts, journey -, people Barnet "Barney" Welansky, Maurice J. Tobin, Mickey Alpert, year 1942
+[17:50:04] Statement skipped: the article does not give these words to Barnet "Barney" Welansky
+[17:50:04] Story written with 21 AI requests
+[17:50:04] Voice for 70 scenes...
+[17:51:21] Voice: google, 5 requests for 70 scenes
+[17:51:21] Narration: 9.5 min
+[17:51:44] Caption sync: 1293/1341 words matched to the voice
+[17:51:44] Visuals...
+[17:51:44] Real evidence shots: 0 (of 2 free photos in the article)
+[17:51:47] Visuals 1/70
+[17:52:13] Visuals 11/70
+[17:52:30] Visuals 21/70
+[17:52:55] Visuals 31/70
+[17:53:13] Commons film skip File:Hiroshima Aftermath 1946 USAF Film.ogv: could not convert string to float: 'N/A'
+[17:53:13] Commons film skip File:Country Lads (1941).webm: Command failed: ffmpeg -y -user_agent DarkHistoryStudio/2.1 (https://github.com/skhan750029-ui/dark-history-agent; educa
+[17:53:27] Visuals 41/70
+[17:53:50] Visuals 51/70
+[17:54:17] Visuals 61/70
+[17:54:36] Visuals for 70/70 scenes - historical film 0, stock video 13, archive photos 0, AI pictures from the script 52, other pictures 5 (AI-made 52)
+[17:54:36] AI-made realistic pictures in the video: 52 scene(s) -> synthetic-content label ON
+[17:55:03] Globe: zoom to Boston, Massachusetts (42.35, -71.06833333)
+[17:55:04] No free-licence photo for Barnet "Barney" Welansky - name card skipped
+[17:55:04] Person card: Maurice J. Tobin (American politician (1901–1953))
+[17:55:15] Newspaper clipping: 19210602 Tulsa Dead Total 85 - Wikimedia Commons
+[17:55:15] Fact cards: 4
+[17:55:15] Scene clips...
+[17:55:32] Clip 1/70
+[17:58:15] Clip 11/70
+[18:01:17] Clip 21/70
+[18:04:11] Clip 31/70
+[18:07:47] Clip 41/70
+[18:10:45] Clip 51/70
+[18:14:02] Clip 61/70
+[18:16:55] Music: track.mp3 ['Music: "Unseen Horrors" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[18:19:25] Sound effects: ambulance siren, brick thud, camera click, chalk scribble, city murmur, city night, construction noise, courtroom murmur, crackling fire, crowd chant, crowd gasp, crowd murmur, dark drone, door clang, door creak, drip water, footsteps echo, footsteps wood, gavel, glass clink, glass shatter, heart mo
+[18:19:28] Final long render...
+[18:38:41] Facts source: Wikipedia 'USS Indianapolis (CA-35)' (35848 chars)
+[18:38:41] Short 1 (one_night, round 1): USS Indianapolis Sinking (Wikipedia 'USS Indianapolis (CA-35)')
+[18:38:44] Waiting 20s for openai/gpt-oss-120b token budget
+[18:39:06] Short script (USS Indianapolis Sinking): main claim not found in the facts - writing again
+[18:39:09] Waiting 26s for openai/gpt-oss-120b token budget
+[18:39:37] Short script (USS Indianapolis Sinking): no loop ending - writing again
+[18:39:40] Waiting 32s for openai/gpt-oss-120b token budget
+[18:40:14] Short script (USS Indianapolis Sinking): main claim not found in the facts - writing again
+[18:40:14] Short (one_night) failed: no usable Short script for USS Indianapolis Sinking
+[18:40:19] Facts source: Wikipedia 'Vajont Dam' (26859 chars)
+[18:40:19] Short 1 (strange_accident, round 1): Vajont Dam Disaster (Wikipedia 'Vajont Dam')
+[18:40:22] Waiting 39s for openai/gpt-oss-120b token budget
+[18:41:04] Short script (Vajont Dam Disaster): main claim not found in the facts - writing again
+[18:41:07] Waiting 31s for openai/gpt-oss-120b token budget
+[18:41:43] Waiting 31s for openai/gpt-oss-120b token budget
+[18:42:16] Fact check: 0 line(s) corrected (91 -> 91 words)
+[18:42:19] Title not backed by the facts: 'The Mountain That Hid a Deadly Wave' (Implies the mountain concealed the wave, a claim not stated in the facts.)
+[18:42:25] Waiting 48s for openai/gpt-oss-120b token budget
+[18:43:18] Title proof found in the article: 'On 9 October 1963, during initial filling of the lake, a landslide caused a megatsunami'
+[18:43:18] Title backed by the facts after rewriting: 'What Triggered the Vajont Megatsunami?'
+[18:43:26] Real evidence on scene 5: Longarone before Vajont dam disaster
+[18:43:27] Real evidence on scene 3: Vajont1963usarmy
+[18:43:27] Real evidence shots: 2 (of 5 free photos in the article)
+[18:43:30] Visuals 1/7
+[18:43:38] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[18:43:38] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[18:46:01] Short ready: short0.mp4 (42.7s, 7 lines, 'What Triggered the Vajont Megatsunami?')
+[18:46:02] Facts source: Wikipedia 'Sodder children disappearance' (26306 chars)
+[18:46:02] Short 2 (hidden_truth, round 1): The Disappearance of the Sodder Children (Wikipedia 'Sodder children disappearance')
+[18:46:04] Waiting 20s for openai/gpt-oss-120b token budget
+[18:46:30] Waiting 29s for openai/gpt-oss-120b token budget
+[18:47:00] Fact check: 0 line(s) corrected (90 -> 90 words)
+[18:47:11] No free-licence photos in the article - no real evidence shots
+[18:47:14] Visuals 1/7
+[18:47:21] Scene 3: AI picture has fake writing in it - making a new one
+[18:47:29] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 0, AI pictures from the script 7, other pictures 0 (AI-made 7)
+[18:47:29] AI-made realistic pictures in the video: 7 scene(s) -> synthetic-content label ON
+[18:51:29] Short ready: short1.mp4 (38.9s, 7 lines, 'The Night Five Children Vanished')
+[18:51:30] Facts source: Wikipedia 'Saint-Gilles, Belgium' (7674 chars)
+[18:51:30] Short 3 (vanished, round 1): The Vanished Village of St. Gilles (Wikipedia 'Saint-Gilles, Belgium')
+[18:51:33] Waiting 20s for openai/gpt-oss-120b token budget
+[18:51:56] Short script (The Vanished Village of St. Gilles): main claim not found in the facts - writing again
+[18:51:59] Waiting 30s for openai/gpt-oss-120b token budget
+[18:52:31] Short script (The Vanished Village of St. Gilles): main claim not found in the facts - writing again
+[18:52:34] Waiting 20s for openai/gpt-oss-120b token budget
+[18:52:57] Short script (The Vanished Village of St. Gilles): main claim not found in the facts - writing again
+[18:52:57] Short (vanished) failed: no usable Short script for The Vanished Village of St. Gilles
+[18:52:58] Facts source: Wikipedia '893 Dvin earthquake' (4213 chars)
+[18:52:58] Short 3 (on_this_day, round 1): 893 Dvin earthquake (Wikipedia '893 Dvin earthquake')
+[18:53:00] Waiting 24s for openai/gpt-oss-120b token budget
+[18:53:27] Short script (893 Dvin earthquake): main claim not found in the facts - writing again
+[18:53:30] Waiting 36s for openai/gpt-oss-120b token budget
+[18:54:09] Short script (893 Dvin earthquake): main claim not found in the facts - writing again
+[18:54:17] Waiting 34s for openai/gpt-oss-120b token budget
+[18:54:51] Fact check: 0 line(s) corrected (77 -> 77 words)
+[18:54:58] Title proof found in the article: 'The 893 Dvin earthquake occurred on 28 December 893 at around midnight.'
+[18:55:06] Real evidence on scene 1: Relief Map of Armenia
+[18:55:06] Real evidence shots: 1 (of 2 free photos in the article)
+[18:55:07] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (db8d2457-'
+[18:55:07] Cloudflare daily free limit reached - no more AI pictures today
+[18:55:08] Visuals 1/7
+[18:55:13] Visuals for 7/7 scenes - historical film 0, stock video 4, archive photos 1, AI pictures from the script 0, other pictures 2 (AI-made 0)
+[18:55:13] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[18:56:22] Short ready: short2.mp4 (36.3s, 7 lines, 'The Midnight Collapse of Dvin')
+[18:56:24] Long video ready: 9.5 min, 3 shorts
+[18:56:29] Uploaded https://youtu.be/zT4kp87xsLM (public)
+[18:56:31] Thumbnail set
+[18:56:32] Subtitles (CC) uploaded
+[18:56:33] Added to playlist 'Nights That Shook America'
+[18:56:33] Comment posted: What do you think about a mayor pardoning the man who caused the tragedy?
+[18:56:36] Uploaded https://youtu.be/VG9cWUnBD2Q (private, publishes 2026-12-28T19:30:00Z)
+[18:56:36] Short 'What Triggered the Vajont Megatsunami?' goes public 2026-12-28T19:30:00Z (19:30 UK time)
+[18:56:37] Uploaded https://youtu.be/MF-8d8s2pFA (private, publishes 2026-12-28T22:00:00Z)
+[18:56:37] Short 'The Night Five Children Vanished' goes public 2026-12-28T22:00:00Z (22:00 UK time)
+[18:56:40] Uploaded https://youtu.be/ij1l3mr3toM (private, publishes 2026-12-29T00:30:00Z)
+[18:56:40] Short 'The Midnight Collapse of Dvin' goes public 2026-12-29T00:30:00Z (00:30 UK time)
+[18:56:42] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
