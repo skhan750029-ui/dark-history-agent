@@ -1,67 +1,75 @@
-[15:50:51] Shorts-only day - documentaries are made on Monday, Thursday
-[15:50:52] Music: track.mp3 ['Music: "Dark Walk" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[15:50:59] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[15:51:00] AI writer ok: groq openai/gpt-oss-120b
-[15:51:00] Facts source: Wikipedia 'Great Chicago Fire' (20600 chars)
-[15:51:00] Short 1 (one_night, round 1): The Night the Great Fire of Chicago Raged (Wikipedia 'Great Chicago Fire')
-[15:51:05] Short script (The Night the Great Fire of Chicago Raged): main claim not found in the facts - writing again
-[15:51:08] Waiting 26s for openai/gpt-oss-120b token budget
-[15:51:39] Waiting 22s for openai/gpt-oss-120b token budget
-[15:52:03] Fact fix line 0: states a cause not supported by facts
-[15:52:03] Fact fix line 1: presents a specific cause not verified by facts
-[15:52:03] Fact fix line 3: misstates the condition of the South Branch River
-[15:52:03] Fact check: 3 line(s) corrected (94 -> 101 words)
-[15:52:06] Title not backed by the facts: 'The Night a Spark Turned Chicago to Ashes' (Implies a specific cause (a spark) that the facts do not confirm.)
-[15:52:09] Waiting 41s for openai/gpt-oss-120b token budget
-[15:52:51] Title not backed by the facts: 'What Spark Ignited Chicago's Devastating Fire?' (Implies a specific cause ('spark') which is not established by the facts.)
-[15:52:55] Title backed by the facts after rewriting: 'What Started the Great Chicago Fire?'
-[15:53:05] Real evidence on scene 2: The Currier &amp
-[15:53:05] Real evidence shots: 1 (of 6 free photos in the article)
-[15:53:07] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (8908f615-'
-[15:53:07] Cloudflare daily free limit reached - no more AI pictures today
-[15:53:08] Visuals 1/7
-[15:53:14] Visuals for 7/7 scenes - historical film 0, stock video 4, archive photos 1, AI pictures from the script 0, other pictures 2 (AI-made 0)
-[15:53:14] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[15:54:39] Short ready: short0.mp4 (44.3s, 7 lines, 'What Started the Great Chicago Fire?')
-[15:54:41] Facts source: Wikipedia 'Craco' (3884 chars)
-[15:54:41] Short 2 (vanished, round 1): Village of Craco Abandoned (Wikipedia 'Craco')
-[15:54:49] Waiting 39s for openai/gpt-oss-120b token budget
-[15:55:30] Fact fix line 2: invented detail about houses crumbling and residents fleeing at the quake
-[15:55:30] Fact check: 1 line(s) corrected (89 -> 88 words)
-[15:55:34] Title not backed by the facts: 'The Cliffside Mystery of Craco' (Title suggests a mystery not mentioned in the facts.)
-[15:55:37] Title not backed by the facts: 'What Lies on Craco’s Cliffside?' (Title implies specific content on the cliffside not mentioned in facts)
-[15:55:41] Title not backed by the facts: 'What Is on Craco’s Cliffside?' (The title implies a specific feature on the cliffside, which the source does not describe.)
-[15:55:44] Title backed by the facts after rewriting: 'Why Was Craco Built on a Steep Cliffside?'
-[15:55:53] Real evidence on scene 1: Craco il paese fantasma
-[15:55:53] Real evidence shots: 1 (of 4 free photos in the article)
-[15:55:56] Visuals 1/7
-[15:56:10] Visuals for 7/7 scenes - historical film 0, stock video 4, archive photos 1, AI pictures from the script 0, other pictures 2 (AI-made 0)
-[15:56:10] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[15:57:26] Short ready: short1.mp4 (38.9s, 7 lines, 'Why Was Craco Built on a Steep Cliffside?')
-[15:57:29] Facts source: Wikipedia 'Uruguayan Air Force Flight 571' (50515 chars)
-[15:57:29] Short 3 (strange_accident, round 1): Andes Plane Crash (Wikipedia 'Uruguayan Air Force Flight 571')
-[15:57:37] Waiting 46s for openai/gpt-oss-120b token budget
-[15:58:24] Fact fix line 0: Incorrect verb; the plane crashed, it did not merely vanish
-[15:58:24] Fact fix line 3: Incorrect death count from the avalanche; the avalanche contributed to the total of 13 later deaths, not eight
-[15:58:24] Fact fix line 5: Duration of the trek is inaccurate; the survivors walked for about ten days, not nine
-[15:58:24] Fact check: 3 line(s) corrected (92 -> 94 words)
-[15:58:28] Title not backed by the facts: 'The Andes Mystery That Defied Death' (Title claims a "mystery" not mentioned in the facts)
-[15:58:32] Title not backed by the facts: 'What Saved the Andes Survivors?' (Title implies a specific cause of survival not directly stated in facts)
-[15:58:35] Waiting 43s for openai/gpt-oss-120b token budget
-[15:59:18] Title not backed by the facts: 'What Helped the Andes Survivors?' (Implies a specific cause without factual support)
-[15:59:21] Title backed by the facts after rewriting: 'What Factors Allowed the Andes Survivors to Endure?'
-[15:59:30] Real evidence on scene 1: Crash site
-[15:59:31] Real evidence on scene 4: Fokker Ande1972
-[15:59:31] Real evidence shots: 2 (of 9 free photos in the article)
-[15:59:35] Visuals 1/7
-[15:59:52] Visuals for 7/7 scenes - historical film 1, stock video 2, archive photos 2, AI pictures from the script 0, other pictures 2 (AI-made 0)
-[15:59:52] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
-[16:01:14] Short ready: short2.mp4 (42.2s, 7 lines, 'What Factors Allowed the Andes Survivors to Endure?')
-[16:01:15] Shorts ready: 3
-[16:01:18] Uploaded https://youtu.be/YvqzM2f51qc (private, publishes 2026-12-29T17:30:00Z)
-[16:01:18] Short 'What Started the Great Chicago Fire?' goes public 2026-12-29T17:30:00Z (17:30 UK time)
-[16:01:21] Uploaded https://youtu.be/8gqr5hMgb7A (private, publishes 2026-12-29T21:00:00Z)
-[16:01:21] Short 'Why Was Craco Built on a Steep Cliffside?' goes public 2026-12-29T21:00:00Z (21:00 UK time)
-[16:01:23] Uploaded https://youtu.be/aOnX69c7Z6U (private, publishes 2026-12-30T00:30:00Z)
-[16:01:23] Short 'What Factors Allowed the Andes Survivors to Endure?' goes public 2026-12-30T00:30:00Z (00:30 UK time)
-[16:01:30] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[14:59:05] Shorts-only day - documentaries are made on Monday, Thursday
+[14:59:06] Music: track.mp3 ['Music: "Static Motion" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[14:59:13] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[14:59:14] AI writer ok: groq openai/gpt-oss-120b
+[14:59:14] Facts source: Wikipedia 'Death of Edgar Allan Poe' (19978 chars)
+[14:59:14] Short 1 (hidden_truth, round 1): Mysterious Death of Edgar Allan Poe (Wikipedia 'Death of Edgar Allan Poe')
+[14:59:19] Short script (Mysterious Death of Edgar Allan Poe): title 'The Night the Poet Vanished' already used - writing again
+[14:59:22] Waiting 28s for openai/gpt-oss-120b token budget
+[14:59:56] Waiting 27s for openai/gpt-oss-120b token budget
+[15:00:26] Fact fix line 0: invented detail – “mysterious stranger” not supported
+[15:00:26] Fact fix line 1: invented details – “smoky rooms and worried onlookers” not in sources
+[15:00:26] Fact fix line 2: invented detail – “his own notes” not supported
+[15:00:26] Fact check: 3 line(s) corrected (89 -> 84 words)
+[15:00:29] Title not backed by the facts: 'The Shadow Behind Poe's End' (Title implies a hidden cause or secret behind Poe's death, which the facts do not specify)
+[15:00:33] Title not backed by the facts: 'What Lies Behind Poe's Mysterious End' (Title implies a specific hidden cause ('What Lies Behind') which the facts do not confirm.)
+[15:00:36] Title not backed by the facts: 'What Explains Poe's Mysterious End?' (Title implies a definitive explanation for Poe's death, but facts state the cause remains mysterious and unproven.)
+[15:00:39] Waiting 38s for openai/gpt-oss-120b token budget
+[15:01:25] Title proof found in the article: 'The death of American author Edgar Allan Poe on October 7, 1849, has remained mysterious in regard to both the cause of '
+[15:01:25] Title backed by the facts after rewriting: 'What Remains Unknown About Poe's Final Days?'
+[15:01:33] Real evidence on scene 5: Edgar Allan Poe Grave
+[15:01:34] Real evidence on scene 3: Edgar Allan Poe
+[15:01:34] Real evidence shots: 2 (of 4 free photos in the article)
+[15:01:37] Visuals 1/7
+[15:01:59] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[15:01:59] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[15:04:29] Short ready: short0.mp4 (36.6s, 7 lines, 'What Remains Unknown About Poe's Final Days?')
+[15:04:31] Facts source: Wikipedia 'Lindbergh kidnapping' (27580 chars)
+[15:04:31] Short 2 (one_night, round 1): Lindbergh Kidnapping Night (Wikipedia 'Lindbergh kidnapping')
+[15:04:34] Waiting 20s for openai/gpt-oss-120b token budget
+[15:04:56] Short script (Lindbergh Kidnapping Night): main claim not found in the facts - writing again
+[15:04:59] Waiting 21s for openai/gpt-oss-120b token budget
+[15:05:22] Short script (Lindbergh Kidnapping Night): title 'The Night the Lindbergh Baby Vanished' already used - writing again
+[15:05:25] Waiting 39s for openai/gpt-oss-120b token budget
+[15:06:10] Waiting 30s for openai/gpt-oss-120b token budget
+[15:06:40] Fact check: 0 line(s) corrected (93 -> 93 words)
+[15:06:44] Title not backed by the facts: 'The Night the Lindbergh Ransom Disappeared' (Title claims the ransom disappeared, which is not stated in the facts.)
+[15:06:51] Waiting 45s for openai/gpt-oss-120b token budget
+[15:07:36] Title not backed by the facts: 'The Night the Lindbergh Kidnapping Began' (no proof in the article)
+[15:07:43] Title not backed by the facts: 'The Night the Lindbergh Kidnapping Began' (no proof in the article)
+[15:07:46] Waiting 36s for openai/gpt-oss-120b token budget
+[15:08:29] Title proof found in the article: 'Charles Augustus Lindbergh Jr. (June 22, 1930 - March 1, 1932), the 20-month-old son of Col. Charles Lindbergh and his w'
+[15:08:29] Title backed by the facts after rewriting: 'The Night the Lindbergh Kidnapping Began'
+[15:08:39] Real evidence on scene 1: Lindbergh baby poster1
+[15:08:39] Real evidence on scene 3: $10 Gold Certificate , Series 1928, ( Serial #1 )
+[15:08:39] Real evidence shots: 2 (of 5 free photos in the article)
+[15:08:43] Visuals 1/7
+[15:09:21] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[15:09:21] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[15:11:57] Short ready: short1.mp4 (39.4s, 7 lines, 'The Night the Lindbergh Kidnapping Began')
+[15:11:59] Facts source: Wikipedia 'Roanoke Colony' (66602 chars)
+[15:11:59] Facts source: Wikipedia 'Poveglia' (4801 chars)
+[15:11:59] Short 3 (vanished, round 1): The Vanished Town of Poveglia (Wikipedia 'Poveglia')
+[15:12:05] Short script (The Vanished Town of Poveglia): main claim not found in the facts - writing again
+[15:12:08] Waiting 38s for openai/gpt-oss-120b token budget
+[15:12:53] Fact fix line 6: incomplete and unsupported claim
+[15:12:53] Fact check: 1 line(s) corrected (88 -> 88 words)
+[15:12:56] Waiting 44s for openai/gpt-oss-120b token budget
+[15:13:40] Title not backed by the facts: 'What Haunted Poveglia's Silent Shores' (Title asserts the island is haunted, but sources say hauntings are a TV‑show myth.)
+[15:13:44] Title not backed by the facts: 'What Makes Poveglia's Shores Seem Haunted?' (Implies a cause for haunting not supported by facts)
+[15:13:51] Title proof found in the article: 'According to the CICAP, the claims that the island is haunted and that over 100,000 people are buried in plague pits wer'
+[15:13:51] Title backed by the facts after rewriting: 'Why Do People Call Poveglia Haunted?'
+[15:14:00] Real evidence on scene 1: Poveglia Closeup of Hospital
+[15:14:00] Real evidence shots: 1 (of 4 free photos in the article)
+[15:14:04] Visuals 1/7
+[15:14:19] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[15:14:19] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[15:17:32] Short ready: short2.mp4 (43.9s, 7 lines, 'Why Do People Call Poveglia Haunted?')
+[15:17:33] Shorts ready: 3
+[15:17:35] Uploaded https://youtu.be/H2_wzupkjGA (private, publishes 2026-12-30T17:30:00Z)
+[15:17:35] Short 'What Remains Unknown About Poe's Final Days?' goes public 2026-12-30T17:30:00Z (17:30 UK time)
+[15:17:37] Uploaded https://youtu.be/SSH66G1B6bY (private, publishes 2026-12-30T21:00:00Z)
+[15:17:37] Short 'The Night the Lindbergh Kidnapping Began' goes public 2026-12-30T21:00:00Z (21:00 UK time)
+[15:17:39] Uploaded https://youtu.be/dX_9avk5Tt8 (private, publishes 2026-12-31T00:30:00Z)
+[15:17:39] Short 'Why Do People Call Poveglia Haunted?' goes public 2026-12-31T00:30:00Z (00:30 UK time)
+[15:17:41] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
