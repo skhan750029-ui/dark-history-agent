@@ -1,75 +1,153 @@
-[14:59:05] Shorts-only day - documentaries are made on Monday, Thursday
-[14:59:06] Music: track.mp3 ['Music: "Static Motion" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[14:59:13] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[14:59:14] AI writer ok: groq openai/gpt-oss-120b
-[14:59:14] Facts source: Wikipedia 'Death of Edgar Allan Poe' (19978 chars)
-[14:59:14] Short 1 (hidden_truth, round 1): Mysterious Death of Edgar Allan Poe (Wikipedia 'Death of Edgar Allan Poe')
-[14:59:19] Short script (Mysterious Death of Edgar Allan Poe): title 'The Night the Poet Vanished' already used - writing again
-[14:59:22] Waiting 28s for openai/gpt-oss-120b token budget
-[14:59:56] Waiting 27s for openai/gpt-oss-120b token budget
-[15:00:26] Fact fix line 0: invented detail – “mysterious stranger” not supported
-[15:00:26] Fact fix line 1: invented details – “smoky rooms and worried onlookers” not in sources
-[15:00:26] Fact fix line 2: invented detail – “his own notes” not supported
-[15:00:26] Fact check: 3 line(s) corrected (89 -> 84 words)
-[15:00:29] Title not backed by the facts: 'The Shadow Behind Poe's End' (Title implies a hidden cause or secret behind Poe's death, which the facts do not specify)
-[15:00:33] Title not backed by the facts: 'What Lies Behind Poe's Mysterious End' (Title implies a specific hidden cause ('What Lies Behind') which the facts do not confirm.)
-[15:00:36] Title not backed by the facts: 'What Explains Poe's Mysterious End?' (Title implies a definitive explanation for Poe's death, but facts state the cause remains mysterious and unproven.)
-[15:00:39] Waiting 38s for openai/gpt-oss-120b token budget
-[15:01:25] Title proof found in the article: 'The death of American author Edgar Allan Poe on October 7, 1849, has remained mysterious in regard to both the cause of '
-[15:01:25] Title backed by the facts after rewriting: 'What Remains Unknown About Poe's Final Days?'
-[15:01:33] Real evidence on scene 5: Edgar Allan Poe Grave
-[15:01:34] Real evidence on scene 3: Edgar Allan Poe
-[15:01:34] Real evidence shots: 2 (of 4 free photos in the article)
-[15:01:37] Visuals 1/7
-[15:01:59] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[15:01:59] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[15:04:29] Short ready: short0.mp4 (36.6s, 7 lines, 'What Remains Unknown About Poe's Final Days?')
-[15:04:31] Facts source: Wikipedia 'Lindbergh kidnapping' (27580 chars)
-[15:04:31] Short 2 (one_night, round 1): Lindbergh Kidnapping Night (Wikipedia 'Lindbergh kidnapping')
-[15:04:34] Waiting 20s for openai/gpt-oss-120b token budget
-[15:04:56] Short script (Lindbergh Kidnapping Night): main claim not found in the facts - writing again
-[15:04:59] Waiting 21s for openai/gpt-oss-120b token budget
-[15:05:22] Short script (Lindbergh Kidnapping Night): title 'The Night the Lindbergh Baby Vanished' already used - writing again
-[15:05:25] Waiting 39s for openai/gpt-oss-120b token budget
-[15:06:10] Waiting 30s for openai/gpt-oss-120b token budget
-[15:06:40] Fact check: 0 line(s) corrected (93 -> 93 words)
-[15:06:44] Title not backed by the facts: 'The Night the Lindbergh Ransom Disappeared' (Title claims the ransom disappeared, which is not stated in the facts.)
-[15:06:51] Waiting 45s for openai/gpt-oss-120b token budget
-[15:07:36] Title not backed by the facts: 'The Night the Lindbergh Kidnapping Began' (no proof in the article)
-[15:07:43] Title not backed by the facts: 'The Night the Lindbergh Kidnapping Began' (no proof in the article)
-[15:07:46] Waiting 36s for openai/gpt-oss-120b token budget
-[15:08:29] Title proof found in the article: 'Charles Augustus Lindbergh Jr. (June 22, 1930 - March 1, 1932), the 20-month-old son of Col. Charles Lindbergh and his w'
-[15:08:29] Title backed by the facts after rewriting: 'The Night the Lindbergh Kidnapping Began'
-[15:08:39] Real evidence on scene 1: Lindbergh baby poster1
-[15:08:39] Real evidence on scene 3: $10 Gold Certificate , Series 1928, ( Serial #1 )
-[15:08:39] Real evidence shots: 2 (of 5 free photos in the article)
-[15:08:43] Visuals 1/7
-[15:09:21] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
-[15:09:21] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
-[15:11:57] Short ready: short1.mp4 (39.4s, 7 lines, 'The Night the Lindbergh Kidnapping Began')
-[15:11:59] Facts source: Wikipedia 'Roanoke Colony' (66602 chars)
-[15:11:59] Facts source: Wikipedia 'Poveglia' (4801 chars)
-[15:11:59] Short 3 (vanished, round 1): The Vanished Town of Poveglia (Wikipedia 'Poveglia')
-[15:12:05] Short script (The Vanished Town of Poveglia): main claim not found in the facts - writing again
-[15:12:08] Waiting 38s for openai/gpt-oss-120b token budget
-[15:12:53] Fact fix line 6: incomplete and unsupported claim
-[15:12:53] Fact check: 1 line(s) corrected (88 -> 88 words)
-[15:12:56] Waiting 44s for openai/gpt-oss-120b token budget
-[15:13:40] Title not backed by the facts: 'What Haunted Poveglia's Silent Shores' (Title asserts the island is haunted, but sources say hauntings are a TV‑show myth.)
-[15:13:44] Title not backed by the facts: 'What Makes Poveglia's Shores Seem Haunted?' (Implies a cause for haunting not supported by facts)
-[15:13:51] Title proof found in the article: 'According to the CICAP, the claims that the island is haunted and that over 100,000 people are buried in plague pits wer'
-[15:13:51] Title backed by the facts after rewriting: 'Why Do People Call Poveglia Haunted?'
-[15:14:00] Real evidence on scene 1: Poveglia Closeup of Hospital
-[15:14:00] Real evidence shots: 1 (of 4 free photos in the article)
-[15:14:04] Visuals 1/7
-[15:14:19] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[15:14:19] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[15:17:32] Short ready: short2.mp4 (43.9s, 7 lines, 'Why Do People Call Poveglia Haunted?')
-[15:17:33] Shorts ready: 3
-[15:17:35] Uploaded https://youtu.be/H2_wzupkjGA (private, publishes 2026-12-30T17:30:00Z)
-[15:17:35] Short 'What Remains Unknown About Poe's Final Days?' goes public 2026-12-30T17:30:00Z (17:30 UK time)
-[15:17:37] Uploaded https://youtu.be/SSH66G1B6bY (private, publishes 2026-12-30T21:00:00Z)
-[15:17:37] Short 'The Night the Lindbergh Kidnapping Began' goes public 2026-12-30T21:00:00Z (21:00 UK time)
-[15:17:39] Uploaded https://youtu.be/dX_9avk5Tt8 (private, publishes 2026-12-31T00:30:00Z)
-[15:17:39] Short 'Why Do People Call Poveglia Haunted?' goes public 2026-12-31T00:30:00Z (00:30 UK time)
-[15:17:41] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[15:13:33] Topic promised by the last video: Lost Battalion
+[15:13:33] Topic (evergreen, series Secrets of War): Lost Battalion - best YouTube video 46,080,883 views, 10 over 100k
+[15:13:33] YouTube views for 'SS Arctic disaster': best 6,823,358, 3 videos over 100k
+[15:13:33] Topic (evergreen, series Lost at Sea): SS Arctic - best YouTube video 6,823,358 views, 3 over 100k
+[15:13:34] Facts source: Wikipedia 'SS Arctic' (9821 chars)
+[15:13:34] Next topic 'SS Arctic' not promised: Wikipedia article too short for a full video (9821 characters, need 10000)
+[15:13:34] YouTube views for 'Britannic sinking': best 15,325,260, 6 videos over 100k
+[15:13:34] Topic (evergreen, series Lost at Sea): Britannic - best YouTube video 15,325,260 views, 6 over 100k
+[15:13:34] Wikipedia facts failed: 'query'
+[15:13:34] Next topic 'Britannic' not promised: Wikipedia article too short for a full video (0 characters, need 10000)
+[15:13:35] YouTube views for 'Mary Celeste': best 5,602,280, 13 videos over 100k
+[15:13:35] Topic (evergreen, series Lost at Sea): Mary Celeste - best YouTube video 5,602,280 views, 13 over 100k
+[15:13:35] Facts source: Wikipedia 'Mary Celeste' (37111 chars)
+[15:13:36] Facts source: Wikipedia 'Lost Battalion (World War I)' (20545 chars)
+[15:13:36] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[15:13:38] AI writer ok: groq openai/gpt-oss-120b
+[15:13:38] Topic: Lost Battalion (evergreen) | Lost Battalion: The Pigeon That Stopped Friendly Fire | angle: The only messenger that stopped friendly fire was a wounded carrier pigeon.
+[15:13:41] Waiting 26s for openai/gpt-oss-120b token budget
+[15:14:11] Chapter 1 only 187 of ~330 words, asking for the full length
+[15:14:14] Waiting 37s for openai/gpt-oss-120b token budget
+[15:14:54] Chapter 1: 14 scenes
+[15:14:54] Chapter 2 only 157 of ~330 words, asking for the full length
+[15:14:57] Waiting 29s for openai/gpt-oss-120b token budget
+[15:15:29] Chapter 2: 13 scenes
+[15:15:32] Waiting 47s for openai/gpt-oss-120b token budget
+[15:16:24] Chapter 3: 13 scenes
+[15:16:24] Chapter 4: 12 scenes
+[15:16:27] Waiting 24s for openai/gpt-oss-120b token budget
+[15:16:51] groq openai/gpt-oss-120b: 429 rate limit, waiting 1s then retrying
+[15:16:56] Chapter 5: 13 scenes
+[15:16:56] Opening scene: 5 lines (53 words)
+[15:16:59] Waiting 44s for openai/gpt-oss-120b token budget
+[15:17:46] Fact fix line 0: overstates casualties and personifies pigeon
+[15:17:46] Fact fix line 19: incorrect date of encirclement
+[15:17:46] Fact fix line 31: invented hidden German radio claim
+[15:17:46] Fact fix line 43: unsubstantiated hidden German radio rumor
+[15:17:46] Fact fix line 50: fabricated German radio sabotage story
+[15:17:46] Fact fix line 55: invented sealed envelope with cryptic line
+[15:17:46] Fact fix line 63: unverified leg donation date
+[15:17:46] Fact check: 7 line(s) corrected (1352 -> 1292 words)
+[15:17:49] Waiting 54s for openai/gpt-oss-120b token budget
+[15:18:44] Made-up quote removed in line 16: The note read, “We are along the road parallel 276.4… our artillery is dropping a barrage 
+[15:18:44] Made-up quote removed in line 40: The note read, “We are along the road paralell 276.4… our artillery is dropping a barrage 
+[15:18:44] Made-up quote removed in line 61: The pigeon’s story spread quickly, and newspapers on 5 October 1918 called him “the feathe
+[15:18:51] Waiting 28s for openai/gpt-oss-120b token budget
+[15:19:20] Documentary extras: place Argonne Forest, journey Ravine d’Argonne -> Charlevaux Mill, people Charles W. Whittlesey, Arthur McKeogh, Hunter Liggett, year 1918
+[15:19:20] Story written with 10 AI requests
+[15:19:20] Voice for 71 scenes...
+[15:20:36] Voice: google, 5 requests for 71 scenes
+[15:20:36] Narration: 8.9 min
+[15:20:59] Caption sync: 1248/1317 words matched to the voice
+[15:20:59] Visuals...
+[15:21:00] Real evidence on scene 0: Lost Battalion Monument
+[15:21:01] Real evidence on scene 8: Rough Riders
+[15:21:01] Real evidence on scene 46: Major Whittlesey commander of "Lost Battalion"
+[15:21:02] Real evidence on scene 62: The 1st or Famous Lost Battalion, 308th Infantry
+[15:21:02] Real evidence shots: 4 (of 6 free photos in the article)
+[15:21:34] Visuals 11/71
+[15:22:10] Scene 18: AI picture has fake writing in it - making a new one
+[15:22:18] Visuals 21/71
+[15:22:42] Visuals 31/71
+[15:23:10] Visuals 41/71
+[15:23:31] Visuals 51/71
+[15:23:54] Visuals 61/71
+[15:24:09] Visuals 71/71
+[15:24:09] Visuals for 71/71 scenes - historical film 3, stock video 10, archive photos 5, AI pictures from the script 52, other pictures 1 (AI-made 52)
+[15:24:09] AI-made realistic pictures in the video: 52 scene(s) -> synthetic-content label ON
+[15:24:10] No free-licence photo for Charles W. Whittlesey - name card skipped
+[15:25:15] Newspaper clipping: Image 3 Of The Ronan Pioneer, 1918-12-27 - Chronicling America, Library of Congress
+[15:25:15] Fact cards: 2
+[15:25:15] Scene clips...
+[15:25:21] Clip 1/71
+[15:27:41] Clip 11/71
+[15:30:40] Clip 21/71
+[15:33:46] Clip 31/71
+[15:37:23] Clip 41/71
+[15:40:17] Clip 51/71
+[15:43:27] Clip 61/71
+[15:46:58] Clip 71/71
+[15:47:00] Music: track.mp3 ['Music: "Mistake the Getaway" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[15:50:08] Sound effects: artillery boom, bird call, bird coo, bird flapping, bird wing, cooing pigeon, crackling fire, crowd applause, crowd murmur, dark drone, distant artillery, distant boom, distant murmurs, door creak, explosion, explosion echo, explosion thud, footsteps mud, forest birds, forest night, forest wind, gla
+[15:50:12] Final long render...
+[16:11:13] Facts source: Wikipedia 'Teton Dam' (14076 chars)
+[16:11:13] Short 1 (strange_accident, round 1): Teton Dam Collapse (Wikipedia 'Teton Dam')
+[16:11:19] Short script (Teton Dam Collapse): main claim not found in the facts - writing again
+[16:11:22] Waiting 30s for openai/gpt-oss-120b token budget
+[16:11:56] Short script (Teton Dam Collapse): main claim not found in the facts - writing again
+[16:11:59] Waiting 40s for openai/gpt-oss-120b token budget
+[16:12:41] Short script (Teton Dam Collapse): main claim not found in the facts - writing again
+[16:12:41] Short (strange_accident) failed: no usable Short script for Teton Dam Collapse
+[16:12:41] Facts source: Wikipedia 'Brandon Teena' (14071 chars)
+[16:12:41] Short 1 (on_this_day, round 1): Brandon Teena (Wikipedia 'Brandon Teena')
+[16:12:50] Waiting 43s for openai/gpt-oss-120b token budget
+[16:13:34] Fact fix line 2: Incorrect description of relationship; they were not friends.
+[16:13:34] Fact fix line 4: Implies he was left to die; he actually escaped after the shower.
+[16:13:34] Fact check: 2 line(s) corrected (91 -> 90 words)
+[16:13:45] Real evidence on scene 1: Robotron Personalcomputer EC 1835 Prototype (1990)
+[16:13:45] Real evidence shots: 1 (of 1 free photos in the article)
+[16:13:48] Visuals 1/7
+[16:14:13] Visuals for 7/7 scenes - historical film 1, stock video 0, archive photos 1, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[16:14:13] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[16:17:26] Short ready: short0.mp4 (38.6s, 7 lines, 'The Night That Shattered a Silent Life')
+[16:17:28] Facts source: Wikipedia 'RMS Lusitania' (59665 chars)
+[16:17:28] Short 2 (one_night, round 1): Lusitania Sinking Night (Wikipedia 'RMS Lusitania')
+[16:17:30] Waiting 20s for openai/gpt-oss-120b token budget
+[16:17:53] Short script (Lusitania Sinking Night): main claim not found in the facts - writing again
+[16:17:56] Waiting 34s for openai/gpt-oss-120b token budget
+[16:18:33] Short script (Lusitania Sinking Night): main claim not found in the facts - writing again
+[16:18:35] Waiting 33s for openai/gpt-oss-120b token budget
+[16:19:11] Short script (Lusitania Sinking Night): main claim not found in the facts - writing again
+[16:19:11] Short (one_night) failed: no usable Short script for Lusitania Sinking Night
+[16:19:16] Facts source: Wikipedia 'Cleveland Clinic' (19313 chars)
+[16:19:16] Short 2 (hidden_truth, round 1): Cleveland Clinic Fire (Wikipedia 'Cleveland Clinic')
+[16:19:18] Waiting 50s for openai/gpt-oss-120b token budget
+[16:20:11] Short script (Cleveland Clinic Fire): 67 words - writing again
+[16:20:14] Waiting 33s for openai/gpt-oss-120b token budget
+[16:20:49] Short script (Cleveland Clinic Fire): no loop ending - writing again
+[16:20:52] Waiting 33s for openai/gpt-oss-120b token budget
+[16:21:30] Waiting 33s for openai/gpt-oss-120b token budget
+[16:22:03] Fact check: 0 line(s) corrected (91 -> 91 words)
+[16:22:14] Real evidence on scene 5: Cleveland Clinic Original Building
+[16:22:14] Real evidence shots: 1 (of 6 free photos in the article)
+[16:22:16] AI image HTTP 429: b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (e27099d6-'
+[16:22:16] Cloudflare daily free limit reached - no more AI pictures today
+[16:22:17] Visuals 1/6
+[16:22:21] Visuals for 6/6 scenes - historical film 0, stock video 3, archive photos 1, AI pictures from the script 0, other pictures 2 (AI-made 0)
+[16:22:21] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[16:23:52] Short ready: short1.mp4 (42.9s, 6 lines, 'The Night the Clinic's Basement Ignited')
+[16:23:54] Facts source: Wikipedia 'Carroll A. Deering' (11187 chars)
+[16:23:54] Short 3 (vanished, round 1): Mysterious Disappearance of SS Carroll (Wikipedia 'Carroll A. Deering')
+[16:24:03] Waiting 30s for openai/gpt-oss-120b token budget
+[16:24:34] Fact fix line 1: Incorrect detail about cargo origin; the ship did not leave Puerto Rico with coal.
+[16:24:34] Fact fix line 2: Wrong captain for the final voyage; Captain Merritt was replaced by Willis B. Wormell.
+[16:24:34] Fact check: 2 line(s) corrected (95 -> 100 words)
+[16:24:47] Real evidence on scene 3: Carroll A. Deering article -Feb
+[16:24:47] Real evidence shots: 1 (of 1 free photos in the article)
+[16:24:51] Visuals 1/7
+[16:25:04] Visuals for 7/7 scenes - historical film 0, stock video 3, archive photos 2, AI pictures from the script 0, other pictures 2 (AI-made 0)
+[16:25:04] AI-made realistic pictures in the video: 0 scene(s) -> synthetic-content label off
+[16:26:41] Short ready: short2.mp4 (44.3s, 7 lines, 'What Vanished on Diamond Shoals?')
+[16:26:43] Long video ready: 8.9 min, 3 shorts
+[16:26:47] Uploaded https://youtu.be/rxUkLDw-k7o (public)
+[16:26:49] Thumbnail set
+[16:26:50] Subtitles (CC) uploaded
+[16:26:50] Added to playlist 'Secrets of War'
+[16:26:51] Comment posted: Do you think the Lost Battalion could have survived without Cher Ami?
+[16:26:53] Uploaded https://youtu.be/esg2uWiAvcs (private, publishes 2026-12-31T17:30:00Z)
+[16:26:53] Short 'The Night That Shattered a Silent Life' goes public 2026-12-31T17:30:00Z (17:30 UK time)
+[16:26:55] Uploaded https://youtu.be/leYT6EcCHUg (private, publishes 2026-12-31T21:00:00Z)
+[16:26:55] Short 'The Night the Clinic's Basement Ignited' goes public 2026-12-31T21:00:00Z (21:00 UK time)
+[16:26:57] Uploaded https://youtu.be/9erqBPo0FUs (private, publishes 2027-01-01T00:30:00Z)
+[16:26:57] Short 'What Vanished on Diamond Shoals?' goes public 2027-01-01T00:30:00Z (00:30 UK time)
+[16:27:00] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
