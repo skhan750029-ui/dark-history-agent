@@ -2,8 +2,11 @@
 
   * 3D globe: spins to the place of the story and zooms in; a journey is drawn as a line
   * real old newspaper clippings (Library of Congress / Wikimedia Commons, only free licences / public
-    domain) with the key line highlighted in yellow (found with OCR on the real page)
-  * fact cards (exact dates and numbers from the narration that the Wikipedia article also has)
+    domain) with the key line highlighted in yellow (found with OCR on the real page); in the documentary
+    the camera pushes in and the highlighter + a red ring are drawn when the narrator SAYS the key word,
+    and a stamp with the page's own printing date lands on it (no other stamp - nothing untrue on a page)
+  * fact cards (exact dates and numbers from the narration that the Wikipedia article also has), landing
+    like a stamp with a thump the moment the number is said
   * chapter cards
   * real statements from the Wikipedia article, read in a second voice, with a "read aloud" card
   * real photos of real people (free licence only) with a name card
@@ -11,6 +14,7 @@
 Nothing is invented: no fake interviews, no fake news tickers, no footage from other channels.
 studio.py calls bind(studio) once; every helper here then uses its http/run/log/font.
 """
+import html
 import json
 import math
 import os
@@ -96,17 +100,29 @@ def chapter_card(n, title, path):
 
 
 def fact_card(big, label, path, source="Source: Wikipedia"):
-    """A date or number card, lower left: big gold figure, what it is, and the source."""
+    """A date or number card, big and centred in the upper half (the captions sit in the middle of the
+    screen): a huge gold figure, what it is, and the source - readable on a phone in one second."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    f1, f2, f3 = big_font(112), body_font(38), body_font(26)
-    bw = max(d.textlength(big, font=f1), d.textlength(label, font=f2), d.textlength(source, font=f3)) + 90
-    x0, y0, y1 = 96, 700, 980
-    d.rounded_rectangle([x0, y0, x0 + bw, y1], radius=18, fill=(8, 10, 14, 185))
-    d.rectangle([x0, y0 + 18, x0 + 9, y1 - 18], fill=GOLD)
-    d.text((x0 + 44, y0 + 18), big, font=f1, fill=GOLD)
-    d.text((x0 + 46, y0 + 168), label, font=f2, fill=WHITE)
-    d.text((x0 + 46, y0 + 226), source, font=f3, fill=DIM)
+    size = 215
+    while size > 120 and d.textlength(big, font=big_font(size)) > W - 360:
+        size -= 10
+    f1, f2, f3 = big_font(size), body_font(66), body_font(36)
+    label = label.strip()
+    while len(label) > 8 and d.textlength(label, font=f2) > W - 360:
+        label = label[:-1]
+    label = label.rstrip(" ,;:-")
+    rows = [(big, f1, GOLD, 30), (label, f2, WHITE, 18), (source, f3, DIM, 0)]
+    boxes = [d.textbbox((0, 0), t, font=f) for t, f, _, _ in rows]
+    bw = max(b[2] - b[0] for b in boxes) + 160
+    bh = sum(b[3] - b[1] + gap for b, (_, _, _, gap) in zip(boxes, rows)) + 2 * 38
+    x0, y0 = (W - bw) / 2, max(24, 425 - bh)  # ends above the middle captions
+    d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], radius=22, fill=(8, 10, 14, 215))
+    d.rectangle([x0 + 40, y0, x0 + bw - 40, y0 + 8], fill=GOLD)
+    y = y0 + 38
+    for (t, f, col, gap), b in zip(rows, boxes):
+        d.text(((W - (b[2] - b[0])) / 2 - b[0], y - b[1]), t, font=f, fill=col)
+        y += b[3] - b[1] + gap
     img.save(path)
     return path
 
@@ -125,6 +141,45 @@ def name_card(name, desc, path):
     if desc:
         d.text((x0 + 40, y0 + 100), desc, font=f2, fill=DIM)
     img.save(path)
+    return path
+
+
+def silhouette_card(name, path):
+    """A real person with no free-licence photo: a plain grey head-and-shoulders shape on a calm dark
+    background, their name on a plate and 'No photo available'. Deliberately NOT a mugshot (no height
+    lines, no number board, no police look) - victims and innocent people must never look like suspects.
+    Everything important sits in the middle 2/3 of the frame, so the centre close-up keeps it."""
+    img = Image.new("RGB", (W, H), (18, 20, 24))
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse([W / 2 - 620, 40, W / 2 + 620, 1000], fill=255)
+    glow = glow.filter(ImageFilter.GaussianBlur(160))
+    img = Image.composite(Image.new("RGB", (W, H), (46, 50, 58)), img, glow)
+    shape = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(shape)
+    cx = W // 2
+    d.ellipse([cx - 112, 205, cx + 112, 470], fill=255)                     # head
+    d.rectangle([cx - 52, 440, cx + 52, 520], fill=255)                     # neck
+    d.rounded_rectangle([cx - 270, 495, cx + 270, 760], radius=150, fill=255)  # shoulders
+    shape = shape.filter(ImageFilter.GaussianBlur(3))
+    img = Image.composite(Image.new("RGB", (W, H), (92, 97, 106)), img, shape)
+    canvas = img.convert("RGBA")
+    d = ImageDraw.Draw(canvas)
+    f1, f2 = big_font(64), body_font(28)
+    name = (name or "").strip().upper()[:40]
+    while len(name) > 4 and d.textlength(name, font=f1) > W - 560:
+        name = name[:-1]
+    label = "NO PHOTO AVAILABLE"
+    lab_w = d.textlength(label, font=f2) + 6 * len(label)
+    bw = max(d.textlength(name, font=f1), lab_w) + 120
+    x0, y0 = (W - bw) / 2, 690
+    d.rounded_rectangle([x0, y0, x0 + bw, y0 + 158], radius=14, fill=(10, 12, 16, 235))
+    d.rectangle([x0, y0 + 152, x0 + bw, y0 + 158], fill=GOLD)
+    d.text(((W - d.textlength(name, font=f1)) / 2, y0 + 16), name, font=f1, fill=WHITE)
+    x = (W - lab_w) / 2
+    for ch in label:  # letter-spaced, quiet grey
+        d.text((x, y0 + 106), ch, font=f2, fill=DIM)
+        x += d.textlength(ch, font=f2) + 6
+    canvas.convert("RGB").save(path, quality=94)
     return path
 
 
@@ -166,13 +221,64 @@ def evidence_card(caption, path, w=W, h=H):
     return path
 
 
+SLAM_N = 6  # frames of the stamp-like landing (0.2 s at 30 fps)
+
+
+def slam_frames(png):
+    """Frames of a card landing like a stamp: 1.5x -> 1x around its own centre, fading in fast.
+    Returns an ffmpeg image-sequence pattern."""
+    card = Image.open(png).convert("RGBA")
+    box = card.getbbox()
+    if not box:
+        return None
+    part = card.crop(box)
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    stem = Path(png).with_suffix("")
+    for j in range(SLAM_N):
+        u = (j + 1) / SLAM_N
+        z = 1 + 0.5 * (1 - u) ** 2
+        p = part.resize((max(1, int(part.width * z)), max(1, int(part.height * z))), Image.BILINEAR)
+        if u < 0.5:
+            p.putalpha(p.getchannel("A").point(lambda v, a=u * 2: int(v * a)))
+        fr = Image.new("RGBA", card.size, (0, 0, 0, 0))
+        fr.alpha_composite(p, (int(max(0, cx - p.width / 2)), int(max(0, cy - p.height / 2))))
+        fr.save(f"{stem}_slam{j:02d}.png")
+    return f"{stem}_slam%02d.png"
+
+
 def apply_overlays(clip, overlays, dur, out):
-    """Burns timed transparent cards onto one scene clip (fade in / out). overlays: [(png, t0, t1)]."""
+    """Burns timed transparent cards onto one scene clip (fade in / out). overlays: [(png, t0, t1)] or
+    [(png, t0, t1, 'slam')]: a card that comes down like a stamp at t0 (big -> its size in 0.2 s)."""
     ins, fc, last, k = ["-i", clip], "", "0:v", 0
-    for png, t0, t1 in overlays:
+    for ov in overlays:
+        png, t0, t1 = ov[:3]
         t1 = min(t1, dur - 0.05)
         if t1 - t0 < 0.8:
             continue
+        if len(ov) > 3 and ov[3] == "slam":
+            try:
+                frames = slam_frames(png)
+            except Exception as e:
+                S.log(f"Stamp animation skipped: {str(e)[:120]}")
+                frames = None
+            if frames:
+                # while the card is up, the picture behind it goes soft and a little darker
+                fc += (f"[{last}]split[sa{k}][sb{k}];[sb{k}]boxblur=20:2,eq=brightness=-0.10,format=rgba,"
+                       f"fade=t=in:st={t0:.3f}:d=0.2:alpha=1,fade=t=out:st={t1 - 0.35:.2f}:d=0.35:alpha=1[sl{k}];"
+                       f"[sa{k}][sl{k}]overlay=0:0[sk{k}];")
+                last = f"sk{k}"
+                k += 1
+                ins += ["-framerate", str(S.FPS), "-i", frames]
+                fc += (f"[{k}:v]format=rgba,setpts=PTS+{t0:.3f}/TB[o{k}];"
+                       f"[{last}][o{k}]overlay=0:0:eof_action=pass[b{k}];")
+                last = f"b{k}"
+                t0 = t0 + SLAM_N / S.FPS
+                k += 1
+                ins += ["-loop", "1", "-t", f"{dur:.3f}", "-i", png]
+                fc += (f"[{k}:v]format=rgba,fade=t=out:st={t1 - 0.35:.2f}:d=0.35:alpha=1[o{k}];"
+                       f"[{last}][o{k}]overlay=0:0:eof_action=pass:enable='gte(t,{t0:.3f})'[b{k}];")
+                last = f"b{k}"
+                continue
         k += 1
         ins += ["-loop", "1", "-t", f"{dur:.3f}", "-i", png]
         fc += (f"[{k}:v]format=rgba,fade=t=in:st={t0:.2f}:d=0.35:alpha=1,"
@@ -387,17 +493,21 @@ def ocr_lines(img_path):
             continue
         key = (c[2], c[3], c[4])
         x, y, w, h = map(int, c[6:10])
-        ln = lines.setdefault(key, {"words": [], "box": [x, y, x + w, y + h]})
+        ln = lines.setdefault(key, {"words": [], "boxes": [], "box": [x, y, x + w, y + h]})
         ln["words"].append(c[11])
+        ln["boxes"].append([x, y, x + w, y + h])
         b = ln["box"]
         ln["box"] = [min(b[0], x), min(b[1], y), max(b[2], x + w), max(b[3], y + h)]
-    return [{"text": " ".join(v["words"]), "box": v["box"]} for v in lines.values()]
+    return [{"text": " ".join(v["words"]), "box": v["box"], "words": list(zip(v["words"], v["boxes"]))}
+            for v in lines.values()]
 
 
-def highlight_clipping(page, keywords, out, caption, min_hits=1, lines=None):
-    """Finds the line with the key words on the real page, crops around it, marks it with a yellow
-    highlighter and lays the clipping on a dark desk. False if the words are not on the page."""
-    lines = ocr_lines(page) if lines is None else lines
+def _norm(w):
+    return re.sub(r"[^a-z0-9]", "", (w or "").lower())
+
+
+def _key_line(lines, keywords, min_hits=1):
+    """The OCR line with most key words, and in it the box of the rarest-looking key word (or None)."""
     kws = [k.lower() for k in keywords if len(k) >= 4]
     best = None
     for ln in lines:
@@ -406,40 +516,262 @@ def highlight_clipping(page, keywords, out, caption, min_hits=1, lines=None):
         if hits >= min_hits and (not best or (hits, len(t)) > best[0]):
             best = ((hits, len(t)), ln)
     if not best:
-        return False
+        return None, None, None
     ln = best[1]
-    img = Image.open(page).convert("RGB")
-    x0, y0, x1, y1 = ln["box"]
-    lw = x1 - x0
-    cw = int(min(img.width, max(lw * 1.6, 900)))
-    ch = int(min(img.height, cw * 0.62))
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    left = int(min(max(0, cx - cw / 2), img.width - cw))
-    top = int(min(max(0, cy - ch / 2), img.height - ch))
-    crop = img.crop((left, top, left + cw, top + ch))
-    mark = Image.new("RGB", crop.size, (255, 255, 255))  # highlighter: multiply a yellow band
-    md = ImageDraw.Draw(mark)
-    pad = max(6, (y1 - y0) // 4)
-    md.rectangle([x0 - left - pad, y0 - top - pad, x1 - left + pad, y1 - top + pad], fill=(255, 226, 60))
-    crop = ImageChops.multiply(crop, mark)
-    desk = img.resize((W, H)).filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.28))
-    paper = crop.resize((1500, int(1500 * crop.height / crop.width)))
-    if paper.height > 860:
-        paper = paper.resize((int(paper.width * 860 / paper.height), 860))
-    shadow = Image.new("RGBA", (paper.width + 60, paper.height + 60), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rectangle([30, 30, paper.width + 30, paper.height + 30], fill=(0, 0, 0, 170))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(16)).rotate(-1.2, expand=True)
-    rot = paper.convert("RGBA").rotate(-1.2, expand=True, resample=Image.BICUBIC)
-    canvas = desk.convert("RGBA")
-    px, py = (W - rot.width) // 2, (H - 60 - rot.height) // 2
-    canvas.alpha_composite(shadow, (px - 18, py - 10))
-    canvas.alpha_composite(rot, (px, py))
-    d = ImageDraw.Draw(canvas)
-    f = body_font(28)
-    d.rectangle([0, H - 64, W, H], fill=(8, 10, 14, 220))
-    d.text((40, H - 50), caption[:120], font=f, fill=(230, 226, 215))
-    canvas.convert("RGB").save(out, quality=94)
-    return True
+    word, wbox, rank = None, None, None
+    for w, box in ln.get("words") or []:  # the longest key word OCR read as one word (ties: the first given)
+        n = _norm(w)
+        k = next((k for k in sorted(kws, key=len, reverse=True) if len(n) >= 4 and (k in n or n in k)), None)
+        if k and (rank is None or (len(k), -kws.index(k)) > rank):
+            word, wbox, rank = k, box, (len(k), -kws.index(k))
+    return ln, word, wbox
+
+
+def _stamp_img(label, scale=1.0):
+    """A red rubber stamp (uneven ink, slightly turned) - only ever with a true label, e.g. the page's date."""
+    f = big_font(int(64 * scale))
+    tmp = ImageDraw.Draw(Image.new("L", (1, 1)))
+    l, t, r, b = tmp.textbbox((0, 0), label, font=f)  # measured, whatever font is installed
+    pad = int(26 * scale)
+    w, h = (r - l) + 2 * pad, (b - t) + 2 * pad
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    lw = max(3, int(7 * scale))
+    d.rounded_rectangle([lw, lw, w - lw, h - lw], radius=int(12 * scale), outline=(178, 30, 34, 235), width=lw)
+    d.text((pad - l, pad - t), label, font=f, fill=(178, 30, 34, 235))
+    import random
+    rnd = random.Random(label)
+    ink = Image.new("L", img.size, 255)  # worn ink: small gaps
+    di = ImageDraw.Draw(ink)
+    for _ in range(int(w * h / 900)):
+        x, y, r = rnd.randrange(w), rnd.randrange(h), rnd.randint(1, max(2, int(4 * scale)))
+        di.ellipse([x - r, y - r, x + r, y + r], fill=rnd.randint(40, 170))
+    a = ImageChops.multiply(img.getchannel("A"), ink.filter(ImageFilter.GaussianBlur(0.8)))
+    img.putalpha(a)
+    return img.rotate(7, expand=True, resample=Image.BICUBIC)
+
+
+TILT = -1.2  # degrees the paper clipping lies turned on the desk
+
+
+class Clipping:
+    """A real page laid on a dark desk as a paper clipping; the key line can be marked step by step:
+    hl (0-1) = how far the yellow highlighter has run, circle (0-1) = how much of the red ring around the
+    key word is drawn (an underline when OCR gave no word box), stamp_k (0-1) = how far the stamp has come
+    down. `scale` renders bigger so the camera can move in without blur."""
+
+    def __init__(self, page, ln, wbox, caption, stamp=None, scale=1.0):
+        img = Image.open(page).convert("RGB")
+        self.scale, self.caption, self.stamp = scale, caption, stamp
+        x0, y0, x1, y1 = ln["box"]
+        cw = int(min(img.width, max((x1 - x0) * 1.6, 900)))
+        ch = int(min(img.height, cw * 0.62))
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        left = int(min(max(0, cx - cw / 2), img.width - cw))
+        top = int(min(max(0, cy - ch / 2), img.height - ch))
+        crop = img.crop((left, top, left + cw, top + ch))
+        pw = int(1500 * scale)
+        k = pw / crop.width
+        if crop.height * k > 860 * scale:
+            k = 860 * scale / crop.height
+        self.paper = crop.resize((int(crop.width * k), int(crop.height * k)), Image.LANCZOS)
+        tr = lambda b: [(b[0] - left) * k, (b[1] - top) * k, (b[2] - left) * k, (b[3] - top) * k]  # noqa: E731
+        self.line, self.word, self.tr = tr(ln["box"]), (tr(wbox) if wbox else None), tr
+        # free space to the next word on each side, so the ring goes round this word only
+        self.gaps = (None, None)
+        if wbox and ln.get("words"):
+            others = [b for _, b in ln["words"] if list(b) != list(wbox)]
+            gl = [wbox[0] - b[2] for b in others if b[2] <= wbox[0] + 2 and b[1] < wbox[3] and b[3] > wbox[1]]
+            gr = [b[0] - wbox[2] for b in others if b[0] >= wbox[2] - 2 and b[1] < wbox[3] and b[3] > wbox[1]]
+            self.gaps = (max(0, min(gl)) * k if gl else None, max(0, min(gr)) * k if gr else None)
+        Wc, Hc = int(W * scale), int(H * scale)
+        self.size = (Wc, Hc)
+        desk = img.resize((Wc, Hc)).filter(ImageFilter.GaussianBlur(18 * scale)).point(lambda v: int(v * 0.28))
+        pwid, phei = self.paper.size
+        sh = Image.new("RGBA", (pwid + int(60 * scale), phei + int(60 * scale)), (0, 0, 0, 0))
+        o = int(30 * scale)
+        ImageDraw.Draw(sh).rectangle([o, o, pwid + o, phei + o], fill=(0, 0, 0, 170))
+        sh = sh.filter(ImageFilter.GaussianBlur(16 * scale)).rotate(TILT, expand=True)
+        # the paper lies a little turned; it is turned ONCE and the marks are drawn on it at the turned spots
+        self.rpaper = self.paper.convert("RGBA").rotate(TILT, expand=True, resample=Image.BICUBIC)
+        rw = self.rpaper.size
+        self.pos = ((Wc - rw[0]) // 2, (Hc - int(60 * scale) - rw[1]) // 2)
+        self.desk = desk.convert("RGBA")
+        self.desk.alpha_composite(sh, (self.pos[0] - int(18 * scale), self.pos[1] - int(10 * scale)))
+        d = ImageDraw.Draw(self.desk)
+        d.rectangle([0, Hc - int(64 * scale), Wc, Hc], fill=(8, 10, 14, 220))
+        d.text((int(40 * scale), Hc - int(50 * scale)), caption[:120], font=body_font(int(28 * scale)),
+               fill=(230, 226, 215))
+        self.stamp_img = _stamp_img(stamp, scale) if stamp else None
+        self._cache = {}
+
+    def rp(self, x, y):
+        """A point on the flat paper -> the same point on the turned paper (PIL's own rotate maths)."""
+        a = math.radians(-TILT)
+        dx, dy = x - self.paper.width / 2, y - self.paper.height / 2
+        return (self.rpaper.width / 2 + dx * math.cos(a) - dy * math.sin(a),
+                self.rpaper.height / 2 + dx * math.sin(a) + dy * math.cos(a))
+
+    def target(self):
+        """Where the key line is on the canvas (for the camera)."""
+        x0, y0, x1, y1 = self.word or self.line
+        x, y = self.rp((x0 + x1) / 2, (y0 + y1) / 2)
+        return self.pos[0] + x, self.pos[1] + y
+
+    def _ring(self, u):
+        """Strokes [(points, width)] of the ring round the key word once fraction u of it is drawn.
+        A rounded box (superellipse) whose sides run down the middle of the space to the next word, so it
+        never touches the neighbours (the line gets thinner in a tight gap). It is tall
+        enough that the inner edge of the line clears the word's corners."""
+        s = self.scale
+        a0, b0, a1, b1 = self.word
+        hh = (b1 - b0) / 2
+        ml, mr = [None if g is None else max(g / 2, 2.0) for g in self.gaps]
+        # a side with no word next to it gets a little more room than the other side, not a lot (even look)
+        ml = ml if ml is not None else (mr + 4 * s if mr is not None else hh)
+        mr = mr if mr is not None else ml + 4 * s
+        lw = max(2, min(int(6 * s), int(min(ml, mr) * 0.45)))
+        n = 6.0
+        rx = (a1 - a0 + ml + mr) / 2
+        cx, cy = (a0 - ml + a1 + mr) / 2, (b0 + b1) / 2
+        hw, rxi = max(a1 - cx, cx - a0), rx - lw / 2 - 1
+        q = min(0.97, (hw / rxi) ** n) if rxi > hw else 0.97
+        ry = min(hh / (1 - q) ** (1 / n) + lw / 2 + 3 * s, 2.4 * hh + lw)
+
+        def path(t0, t1, ryy, dy):
+            out, steps = [], max(2, int(abs(t1 - t0) / 3))
+            for j in range(steps + 1):
+                th = math.radians(t0 + (t1 - t0) * j / steps)
+                c, sn = math.cos(th), math.sin(th)
+                out.append(self.rp(cx + rx * math.copysign(abs(c) ** (2 / n), c),
+                                   cy + dy + ryy * math.copysign(abs(sn) ** (2 / n), sn)))
+            return out
+
+        sweep = 400 * u
+        strokes = [(path(200, 200 + sweep, ry, 0), lw)]
+        if sweep > 300:  # the pen goes round a second time, a little lower and looser (same sides)
+            strokes.append((path(200, 200 + sweep - 300, ry * 1.07, 2 * s), max(2, lw - 2)))
+        return strokes
+
+    def frame(self, hl=1.0, circle=1.0, stamp_k=0.0):
+        key = (round(hl, 3), round(circle, 3), round(stamp_k, 3))
+        if key in self._cache:
+            return self._cache[key]
+        s = self.scale
+        paper = self.rpaper
+        x0, y0, x1, y1 = self.line
+        pad = max(6 * s, (y1 - y0) / 4)
+        if hl > 0:  # highlighter: a yellow band multiplied onto the paper, running left to right
+            mark = Image.new("RGBA", paper.size, (255, 255, 255, 255))
+            xe = x0 - pad + (x1 - x0 + 2 * pad) * _ease(hl)
+            ImageDraw.Draw(mark).polygon([self.rp(x0 - pad, y0 - pad), self.rp(xe, y0 - pad), self.rp(xe, y1 + pad),
+                                          self.rp(x0 - pad, y1 + pad)], fill=(255, 226, 60, 255))
+            paper = ImageChops.multiply(paper, mark)
+        else:
+            paper = paper.copy()
+        d = ImageDraw.Draw(paper)
+        red, lw = (200, 30, 30, 235), max(3, int(6 * s))
+        if circle > 0 and self.word:  # a ring round the word: a bit more than one turn, two strokes
+            for pts, wid in self._ring(_ease(circle)):
+                if len(pts) > 1:
+                    d.line(pts, fill=red, width=wid, joint="curve")
+        elif circle > 0:  # no word box: a red underline drawn under the line
+            yy = y1 + pad + 4 * s
+            d.line([self.rp(x0, yy), self.rp(x0 + (x1 - x0) * _ease(circle), yy)], fill=red, width=lw)
+        if self.stamp_img is not None and stamp_k > 0:
+            k = 1.0 + 0.6 * (1 - _ease(stamp_k))  # comes down from above, lands at full size
+            st = self.stamp_img.resize((max(1, int(self.stamp_img.width * k)), max(1, int(self.stamp_img.height * k))))
+            if stamp_k < 1:
+                st.putalpha(st.getchannel("A").point(lambda v: int(v * _ease(stamp_k * 1.6))))
+            # just above the end of the key line, so it is in the shot when the camera is close
+            sw, sh = self.stamp_img.size
+            cx, cy = self.rp(min(self.paper.width - sw / 2 - 20 * s, x1 - sw * 0.2),
+                             max(sh / 2 + 10 * s, y0 - pad - sh * 0.6))
+            paper.alpha_composite(st, (int(max(0, cx - st.width / 2)), int(max(0, cy - st.height / 2))))
+        canvas = self.desk.copy()
+        canvas.alpha_composite(paper, self.pos)
+        out = canvas.convert("RGB")
+        if all(v in (0.0, 1.0) for v in key):  # settled states repeat for many frames; moving ones never
+            self._cache[key] = out
+        return out
+
+
+def highlight_clipping(page, keywords, out, caption, min_hits=1, lines=None, stamp=None):
+    """Finds the line with the key words on the real page, crops around it, marks it with a yellow
+    highlighter (+ a red ring round the key word) and lays the clipping on a dark desk. Returns what an
+    animated version needs ({page, line, word, caption, stamp}) or False if the words are not on the page."""
+    lines = ocr_lines(page) if lines is None else lines
+    ln, word, wbox = _key_line(lines, keywords, min_hits)
+    if not ln:
+        return False
+    Clipping(page, ln, wbox, caption, stamp).frame(1.0, 1.0, 1.0).save(out, quality=94)
+    return {"page": str(page), "line": ln, "word": word, "wbox": wbox, "caption": caption, "stamp": stamp,
+            "still": str(out)}
+
+
+def doc_clip(doc, dur, t_word, out, fps=None):
+    """The clipping as a moving shot: the camera slowly pushes in on the key line; when the narrator says the
+    key word the highlighter runs and the ring is drawn; a true stamp (e.g. the page's date) lands 0.7 s
+    later. A scene longer than 6 s cuts once to a closer shot (one framing never stays more than ~6 s).
+    Returns (out, [(time, 'scribble'|'stamp')]) for the sound effects."""
+    import subprocess
+    fps = fps or S.FPS
+    c = Clipping(doc["page"], doc["line"], doc.get("wbox"), doc["caption"], doc.get("stamp"), scale=1.5)
+    n = max(2, int(round(dur * fps)))
+    t_word = min(max(0.4, t_word), max(0.4, dur - 1.2))
+    t_stamp = t_word + 0.7 if doc.get("stamp") else None
+    cut = round(dur / 2 * fps) / fps if dur > 6.0 else None
+    tx, ty = c.target()
+    Wc, Hc = c.size
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                          "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                          "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+    try:
+        for f in range(n):
+            t = f / fps
+            hl = (t - t_word + 0.15) / 0.55
+            ring = (t - t_word) / 0.5
+            sk = (t - t_stamp) / 0.14 if t_stamp else 0.0
+            img = c.frame(max(0.0, min(1.0, hl)), max(0.0, min(1.0, ring)), max(0.0, min(1.0, sk)))
+            if cut is not None and t >= cut:  # second shot: closer on the key line, still drifting in
+                u = (t - cut) / max(0.1, dur - cut)
+                z, pull = 1.32 + 0.1 * u, 0.85
+            else:
+                u = t / (cut or dur)
+                z, pull = 1.0 + 0.16 * _ease(u), 0.7 * _ease(u)
+            shake = 0.0
+            if t_stamp and 0 <= t - t_stamp - 0.14 < 0.16:  # the stamp's hit shakes the camera a little
+                shake = 6 * math.sin((t - t_stamp) * 90)
+            cx = Wc / 2 + (tx - Wc / 2) * pull + 12 * math.sin(t * 0.7) + shake
+            cy = Hc / 2 + (ty - Hc / 2) * pull + 8 * math.cos(t * 0.5)
+            w, h = Wc / z, Hc / z
+            x0 = min(max(0, cx - w / 2), Wc - w)
+            y0 = min(max(0, cy - h / 2), Hc - h)
+            p.stdin.write(img.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.BILINEAR)
+                          .tobytes())
+    finally:
+        p.stdin.close()
+        p.wait()
+    if p.returncode:
+        raise RuntimeError(f"ffmpeg failed on the clipping animation ({p.returncode})")
+    cues = [(t_word, "scribble")] + ([(t_stamp + 0.12, "stamp")] if t_stamp else [])
+    return out, cues
+
+
+def word_time(scenes, durs, i, words, frac=0.35):
+    """When (seconds from the start of scene i) the narrator says the first of `words` in that scene's
+    line: from the real voice timing when known, else by its position in the line."""
+    line = scenes[i]["ur"].split()
+    keys = [_norm(w) for w in words if _norm(w)]
+    k = next((j for j, w in enumerate(line) if any(len(_norm(w)) >= 2 and (key == _norm(w) or
+             (len(key) >= 4 and (key in _norm(w) or _norm(w).startswith(key[:5])))) for key in keys)), None)
+    start = sum(durs[:i])
+    times = (S.WORD_TIMES or {}).get(i) if S else None
+    if k is not None and times and len(times) == len(line) and times[k]:
+        return max(0.0, min(durs[i] - 0.3, times[k][0] - start))
+    if k is not None:
+        return durs[i] * k / max(1, len(line))
+    return durs[i] * frac
 
 
 def loc_pages(keywords, year):
@@ -470,10 +802,11 @@ def loc_pages(keywords, year):
 
 def newspaper_clipping(name, year, keywords, out, work):
     """(path, credit) of a highlighted real clipping about the story, or None."""
-    tries = []
+    tries, stamps = [], {}
     for p in loc_pages(keywords, year)[:5]:
         tries.append((p["url"], f"{p['paper']}, {p['date']} - Chronicling America, Library of Congress",
                       f"{p['paper']}, {p['date']} - Chronicling America, Library of Congress (public domain)"))
+        stamps[p["url"]] = date_stamp(p["date"])  # the page's own printing date - the only stamp we put on it
     used = set()
     word = (keywords or [name])[0]
     # Wikimedia Commons: free-licence / public-domain newspaper scans of any year
@@ -496,10 +829,19 @@ def newspaper_clipping(name, year, keywords, out, work):
         except Exception as e:
             S.log(f"Newspaper page download failed: {str(e)[:120]}")
             continue
-        if highlight_clipping(page, keywords, out, caption):
+        doc = highlight_clipping(page, keywords, out, caption, stamp=stamps.get(url))
+        if doc:
             S.log(f"Newspaper clipping: {caption}")
-            return out, credit
+            return out, credit, doc
     return None
+
+
+def date_stamp(date):
+    """'1912-04-15' -> '15 APR 1912' (None when the date is not a full, real date)."""
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", date or "")
+    if not m or not 1 <= int(m.group(2)) <= 12:
+        return None
+    return f"{int(m.group(3))} {MONTHS[int(m.group(2)) - 1][:3].upper()} {m.group(1)}"
 
 
 # ---------------------------------------------------------------- real people (free photo + name card)
@@ -553,11 +895,17 @@ def _words(s):
     return {w for w in re.findall(r"[a-z]{4,}", (s or "").lower()) if w not in EVIDENCE_STOP and w not in S.STOP}
 
 
+def _file_key(s):
+    """File names and wikitext in one spelling (_ or space, %20, &amp;, upper or lower case)."""
+    return re.sub(r"[\s_]+", " ", html.unescape(urllib.parse.unquote(s or ""))).lower()
+
+
 def case_images(title, limit=40):
     """Real photos and documents used in the story's own Wikipedia article that are on Wikimedia Commons with a
     free licence (local 'fair use' files are not on Commons, so they never come back): [{url, caption,
     words, credit, lead, wide}]."""
-    q = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "images|pageimages", "piprop": "name",
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "images|pageimages|revisions",
+                                "piprop": "name", "rvprop": "content", "rvslots": "main",
                                 "imlimit": 60, "titles": title, "redirects": 1})
     try:
         page = next(iter(S.http("https://en.wikipedia.org/w/api.php?" + q, timeout=30)["query"]["pages"].values()))
@@ -565,7 +913,17 @@ def case_images(title, limit=40):
         S.log(f"Case photos lookup failed: {str(e)[:150]}")
         return []
     lead = (page.get("pageimage") or "").replace("_", " ")
-    names = [i["title"] for i in page.get("images") or [] if not JUNK_FILE.search(i.get("title", ""))][:limit]
+    names = [i["title"] for i in page.get("images") or [] if not JUNK_FILE.search(i.get("title", ""))]
+    # only pictures the article's own text puts there: 'images' also lists the ones that navigation boxes and
+    # portal links bring in (a 1990 computer, the Computing icon, was shown as a 'real picture' of a murder case)
+    try:
+        body = _file_key(page["revisions"][0]["slots"]["main"]["*"])
+    except (KeyError, IndexError, TypeError):
+        body = ""
+    own = [n for n in names if _file_key(n.split(":", 1)[-1]) in body or n.split(":", 1)[-1] == lead]
+    if len(own) < len(names):
+        S.log(f"Pictures from navigation boxes left out: {len(names) - len(own)}")
+    names = own[:limit]
     if not names:
         return []
     q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": "|".join(names[:50]),
@@ -663,9 +1021,11 @@ def case_evidence(story, scenes, durs, work, offline, max_n=10, short=False):
             lines = [ln for ln in ocr_lines(str(p)) if len(re.findall(r"[A-Za-z]{3,}", ln["text"])) >= 3]
             if len(lines) >= 4:
                 hl = work / f"evidence_{i:03d}_hl.jpg"
-                if highlight_clipping(str(p), sorted(_words(scenes[i].get("ur", "")) - common), hl,
-                                      img["caption"], min_hits=2, lines=lines):
+                doc = highlight_clipping(str(p), sorted(_words(scenes[i].get("ur", "")) - common), hl,
+                                         img["caption"], min_hits=2, lines=lines)
+                if doc:
                     p = hl
+                    scenes[i]["doc"] = doc  # the documentary animates it (ring drawn on the spoken word)
                     S.log(f"Document line highlighted on scene {i}")
         except Exception as e:
             S.log(f"Document highlight skipped: {str(e)[:120]}")
@@ -823,9 +1183,24 @@ def enhance(story, scenes, durs, work, offline):
                    not any(s.get(x) for x in SPECIAL), 0)
         if not ok(i, 3.0):
             continue
-        got = person_photo(person.get("wikipedia") or person["name"], work / f"person_{k}.jpg")
+        try:
+            got = person_photo(person.get("wikipedia") or person["name"], work / f"person_{k}.jpg")
+        except Exception as e:
+            S.log(f"Photo lookup for {person.get('name')} failed: {str(e)[:120]}")
+            continue  # unknown whether a photo exists: nothing is shown in its place
         if not got:
-            S.log(f"No free-licence photo for {person.get('name')} - name card skipped")
+            # no free photo: a plain silhouette with the name - never an AI face, never a mugshot
+            if (os.getenv("SILHOUETTES") or "on") != "off":
+                try:
+                    p = silhouette_card(person["name"], work / f"silhouette_{k}.jpg")
+                    scenes[i].update(asset=p, kind="image", asset2=None, ai_pic=False, ai_made=False,
+                                     silhouette=True)
+                    busy.add(i)
+                    S.log(f"No free-licence photo for {person.get('name')} - silhouette with name plate")
+                except Exception as e:
+                    S.log(f"Silhouette for {person.get('name')} skipped: {str(e)[:120]}")
+            else:
+                S.log(f"No free-licence photo for {person.get('name')} - name card skipped")
             continue
         path, name, desc, credit = got
         scenes[i].update(asset=path, kind="image", asset2=None, ai_pic=False, ai_made=False)
@@ -850,6 +1225,8 @@ def enhance(story, scenes, durs, work, offline):
                                          work / f"news_{i:03d}.jpg", work)
                 if got:
                     scenes[i].update(asset=got[0], kind="image", asset2=None, ai_pic=False, ai_made=False)
+                    if len(got) > 2 and got[2]:
+                        scenes[i]["doc"] = got[2]
                     credits.append(got[1])
                     busy.add(i)
                 else:
@@ -862,13 +1239,17 @@ def enhance(story, scenes, durs, work, offline):
     for i, sc in enumerate(scenes):
         if n >= 8 or any(sc.get(k) for k in ("outro", "quote")) or i - last_i < 4:
             continue
-        start = max([t1 for _, _, t1 in sc["overlays"]], default=0.2) + 0.2  # after a chapter / name card
+        start = max([ov[2] for ov in sc["overlays"]], default=0.2) + 0.2  # after a chapter / name card
         if durs[i] - start < 2.5:
             continue
         got = find_fact(sc["ur"], full)
         if got:
             png = fact_card(got[0], got[1], work / f"card_fact{i}.png")
-            sc["overlays"].append((png, start, min(durs[i] - 0.2, start + 4.6)))
+            # the card slams down like a stamp the moment the date / number is said (not before other cards end)
+            said = word_time(scenes, durs, i, got[0].replace(",", "").split()[:2], frac=0.3)
+            t0 = min(max(start, said - 0.05), max(start, durs[i] - 2.6))
+            sc["overlays"].append((png, t0, min(durs[i] - 0.2, t0 + 4.6), "slam"))
+            sc.setdefault("sfx_at", []).append((t0, "stamp"))
             n, last_i = n + 1, i
     if n:
         S.log(f"Fact cards: {n}")

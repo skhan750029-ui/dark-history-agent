@@ -2836,11 +2836,33 @@ def make_whoosh(path):
          "-af", "bandpass=f=1400:w=1800,volume='sin(PI*t/1.2)^3':eval=frame,highpass=f=250", "-ac", "2", path])
 
 
+def make_stamp_sound(path):
+    """A rubber stamp hitting paper on a desk: a short low thump + a dry slap."""
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i",
+         "aevalsrc='0.9*sin(2*PI*70*t)*exp(-30*t)+0.6*(random(0)-0.5)*exp(-55*t)':s=44100:d=0.45",
+         "-af", "lowpass=f=2500,highpass=f=40", "-ac", "2", path])
+
+
+def make_scribble(path):
+    """A red marker drawing a ring on paper: soft filtered noise with a stroke-like wobble, 0.5 s."""
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anoisesrc=c=white:a=0.5:r=44100:d=0.5",
+         "-af", "bandpass=f=3200:w=2600,volume='0.6*(0.6+0.4*sin(2*PI*9*t))*sin(PI*t/0.5)':eval=frame",
+         "-ac", "2", path])
+
+
 def build_sfx(scenes, durs, work):
-    """One background-sound track aligned with the narration: ambience per scene + hits + whooshes."""
+    """One background-sound track aligned with the narration: ambience per scene + hits + whooshes, and
+    the sounds of what happens on screen at its exact moment (stamp thumps, marker on paper)."""
     hit, whoosh = work / "hit.wav", work / "whoosh.wav"
     make_hit(hit)
     make_whoosh(whoosh)
+    cue_sounds = {}
+    try:
+        make_stamp_sound(work / "stamp.wav")
+        make_scribble(work / "scribble.wav")
+        cue_sounds = {"stamp": (work / "stamp.wav", 0.9), "scribble": (work / "scribble.wav", 0.5)}
+    except Exception as e:
+        log(f"Stamp / marker sounds skipped: {str(e)[:150]}")
     parts = []
     for i, (sc, du) in enumerate(zip(scenes, durs)):
         out = work / f"sfx_{i:03d}.wav"
@@ -2853,13 +2875,17 @@ def build_sfx(scenes, durs, work):
             mix.append("[amb]")
         accents = []
         if sc.get("hit") in (True, "true", "True", 1):
-            accents.append((hit, 0.9))
+            accents.append((hit, 0.9, 0.0))
         if i > 0 and scenes[i - 1]["chapter"] != sc["chapter"]:
-            accents.append((whoosh, 0.6))
-        for k, (a, vol) in enumerate(accents):
-            idx = len(inputs) // 2 if not src else 1 + k
+            accents.append((whoosh, 0.6, 0.0))
+        for at, what in sc.get("sfx_at") or []:  # on-screen events: stamp, marker ring
+            if what in cue_sounds and 0 <= at < du - 0.1:
+                accents.append((*cue_sounds[what], at))
+        for k, (a, vol, at) in enumerate(accents):
+            idx = inputs.count("-i")
             inputs += ["-i", a]
-            fc.append(f"[{idx}:a]volume={vol}[x{k}]")
+            delay = f"adelay={int(at * 1000)}|{int(at * 1000)}," if at > 0 else ""
+            fc.append(f"[{idx}:a]{delay}volume={vol}[x{k}]")
             mix.append(f"[x{k}]")
         if not mix:
             run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", f"{du:.3f}", out])
@@ -3081,6 +3107,26 @@ def with_overlays(clip, overlays, dur):
         return clip
 
 
+def doc_scene(sc, scenes, durs, i, clip):
+    """A real page whose key line was found (newspaper clipping / case document): rendered as a moving shot
+    where the ring is drawn when the narrator says the key word. False -> the normal still is used."""
+    doc = sc.get("doc")
+    if not doc or str(sc.get("asset")) != str(doc.get("still")) or (os.getenv("DOC_ANIM") or "on") == "off":
+        return False
+    try:
+        words = ([doc["word"]] if doc.get("word") else
+                 [w for w in doc["line"]["text"].split() if len(docfx._norm(w)) >= 5])
+        t = docfx.word_time(scenes, durs, i, words, frac=0.3)
+        _, cues = docfx.doc_clip(doc, durs[i], t, clip)
+        sc.setdefault("sfx_at", []).extend(cues)
+        log(f"Document scene {i}: ring on '{doc.get('word') or 'the line'}' at {t:.1f}s"
+            f"{', stamp ' + doc['stamp'] if doc.get('stamp') else ''}")
+        return True
+    except Exception as e:
+        log(f"Document animation {i} failed, still picture instead: {str(e)[:200]}")
+        return False
+
+
 MAX_STILL = float(os.getenv("MAX_STILL_SECONDS") or 6.0)  # owner's choice: one picture at most 5-6 s
 
 
@@ -3150,6 +3196,8 @@ def render_long(story, work, offline):
                 ovs = []
             else:
                 video_clip(sc["asset"], du, clip, idx=i)
+        elif doc_scene(sc, scenes, durs, i, clip):
+            pass  # a real document: camera pushes in, highlighter + ring on the spoken word (+ true date stamp)
         else:
             fr = work / f"f_{i:03d}.jpg"
             still_frame(sc["asset"], fr, W, H, fill=bool(sc.get("ai_pic")))
@@ -3158,8 +3206,8 @@ def render_long(story, work, offline):
             pieces = []
             for k, pdur in enumerate(parts):
                 pf, pc = (fr, clip) if len(parts) == 1 else (work / f"f_{i:03d}_{k}.jpg", work / f"c_{i:03d}_{k}.mp4")
-                if len(parts) > 1:
-                    closeup(fr, pf, k)
+                if len(parts) > 1:  # a silhouette card: whole <-> centre (the name plate stays in view)
+                    closeup(fr, pf, (0 if k % 2 == 0 else 3) if sc.get("silhouette") else k)
                 done = False
                 if sc.get("ai_pic"):  # the picture comes alive: camera move, parallax, rain / fog / waves ...
                     try:
@@ -3430,6 +3478,13 @@ def otd_events(d=None, limit=20):
     return out[:limit]
 
 
+def broken_name(name):
+    """True for a topic name the AI garbled ('Night the H. H. M. M. M. M. ...'): far too long, or the same
+    word three times or more."""
+    words = [w for w in norm_topic(name).split() if w not in ("the", "of", "and", "in", "a", "at", "on")]
+    return len(name) > 90 or any(words.count(w) >= 3 for w in set(words))
+
+
 def short_candidates(style, avoid_names):
     if style == "on_this_day":  # every past year's dark event on today's date, one after another
         return [{"name": t, "wikipedia": t, "why": d} for t, d in otd_events()]
@@ -3473,6 +3528,9 @@ def pick_short_topic(style, used, names):
         if otd and not (DARK_EVENT.search(full[:600]) and not LEAD_THING.search(full[:300])):
             log(f"On this day: '{wt}' is not an article about a dark event - skipped")
             continue
+        if broken_name(c["name"]):  # the article's own title is always a clean name
+            log(f"Topic name garbled ({len(c['name'])} characters) - using the article title '{wt}'")
+            c = {**c, "name": wt}
         return {**c, "wikipedia": wt, "facts": fact_digest(full, 7000), "full": full}
     return None
 
@@ -4090,6 +4148,19 @@ def long_privacy(now=None):
     return "private" if day in PRIVATE_LONG_DAYS else PRIVACY
 
 
+def safe_tags(tags):
+    """Tags YouTube accepts: no < or >, none over 80 characters, and at most 15 that together stay under its
+    500-character limit (a tag with a space counts 2 more, each comma 1). One bad tag = HTTP 400, no video."""
+    out, total = [], 0
+    for t in tags:
+        t = re.sub(r"\s+", " ", re.sub(r"[<>]", "", text(t))).strip()
+        size = len(t) + 1 + (2 if " " in t else 0)
+        if t and len(t) <= 80 and total + size <= 480 and len(out) < 15:
+            out.append(t)
+            total += size
+    return out
+
+
 def yt_upload(tok, video, title, desc, tags, publish_at=None, thumb=None, synthetic=None, privacy=None):
     synthetic = SYNTHETIC["on"] if synthetic is None else synthetic
     privacy = privacy or PRIVACY
@@ -4098,7 +4169,8 @@ def yt_upload(tok, video, title, desc, tags, publish_at=None, thumb=None, synthe
     if publish_at and privacy == "public":
         status["privacyStatus"] = "private"
         status["publishAt"] = publish_at
-    meta = {"snippet": {"title": title[:100], "description": desc[:4900], "tags": tags[:15],
+    title, desc = re.sub(r"[<>]", "", title), re.sub(r"[<>]", "", desc)  # YouTube refuses < and >
+    meta = {"snippet": {"title": title[:100], "description": desc[:4900], "tags": safe_tags(tags),
                         "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": LANG},  # the voice is English unless NARRATION_LANG=ur
             "status": status}
     size = Path(video).stat().st_size
@@ -4434,7 +4506,13 @@ def upload_shorts(tok, shorts, doc_vid, now=None):
             log(f"Short '{sh['title']}' goes public {when} "
                 f"({(times[k] + dt.timedelta(hours=uk_offset(times[k]))).strftime('%H:%M')} UK time)")
         except Exception as e:
-            log(f"Short upload failed: {e}")
+            why = ""
+            if isinstance(e, urllib.error.HTTPError):  # YouTube's own reason
+                try:
+                    why = f" {e.read()[:300]!r}"
+                except Exception:
+                    pass
+            log(f"Short upload failed: {e}{why}")
     save_pending(queue)
     return results, rows
 
