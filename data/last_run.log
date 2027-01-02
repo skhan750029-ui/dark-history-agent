@@ -1,108 +1,72 @@
-[15:43:45] Shorts-only day - documentaries are made on Monday, Thursday
-[15:43:46] Music: track.mp3 ['Music: "Gathering Darkness" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
-[15:43:54] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
-[15:43:56] AI writer ok: groq openai/gpt-oss-120b
-[15:43:56] Facts source: Wikipedia 'HMS Bounty' (15856 chars)
-[15:43:56] Short 1 (one_night, round 1): Night the H. H. M. N. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M. M (Wikipedia 'HMS Bounty')
-[15:44:05] Waiting 45s for openai/gpt-oss-120b token budget
-[15:44:52] Fact fix line 4: invented details about the wreck being hidden for centuries and only charred timbers remain, which are not supported by 
-[15:44:52] Fact check: 1 line(s) corrected (89 -> 89 words)
-[15:44:55] Waiting 38s for openai/gpt-oss-120b token budget
-[15:45:42] Real evidence on scene 4: THIS IS THE MOST HISTORIC AND FAMOUS EXHIBIT
-[15:45:42] Real evidence on scene 1: Bounty (ex-'Bethia') RMG D3970
-[15:45:42] Real evidence shots: 2 (of 17 free photos in the article)
-[15:45:46] Visuals 1/6
-[15:45:51] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
-[15:45:51] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
-[15:48:21] Short ready: short0.mp4 (42.4s, 6 lines, 'The Night the Bounty Burned on Pitcairn')
-[15:48:22] Facts source: Wikipedia 'RMS Lusitania' (59665 chars)
-[15:48:22] Short 2 (strange_accident, round 1): The Sinking of the RMS Lusitania (Wikipedia 'RMS Lusitania')
-[15:48:24] Waiting 29s for openai/gpt-oss-120b token budget
-[15:48:57] Short script (The Sinking of the RMS Lusitania): main claim not found in the facts - writing again
-[15:49:00] Waiting 36s for openai/gpt-oss-120b token budget
-[15:49:38] Short script (The Sinking of the RMS Lusitania): main claim not found in the facts - writing again
-[15:49:41] Waiting 37s for openai/gpt-oss-120b token budget
-[15:50:20] Short script (The Sinking of the RMS Lusitania): main claim not found in the facts - writing again
-[15:50:20] Short (strange_accident) failed: no usable Short script for The Sinking of the RMS Lusitania
-[15:50:23] Waiting 36s for openai/gpt-oss-120b token budget
-[15:51:00] Facts source: Wikipedia 'Radium Girls' (16427 chars)
-[15:51:00] Short 2 (hidden_truth, round 1): Radium Girls Tragedy (Wikipedia 'Radium Girls')
-[15:51:03] Waiting 29s for openai/gpt-oss-120b token budget
-[15:51:34] Short script (Radium Girls Tragedy): no loop ending - writing again
-[15:51:37] Waiting 32s for openai/gpt-oss-120b token budget
-[15:52:13] Short script (Radium Girls Tragedy): main claim not found in the facts - writing again
-[15:52:16] Waiting 19s for openai/gpt-oss-120b token budget
-[15:52:37] Short script (Radium Girls Tragedy): main claim not found in the facts - writing again
-[15:52:37] Short (hidden_truth) failed: no usable Short script for Radium Girls Tragedy
-[15:52:40] Waiting 33s for openai/gpt-oss-120b token budget
-[15:53:14] Facts source: Wikipedia 'Roanoke Colony' (66602 chars)
-[15:53:14] Facts source: Wikipedia 'Angikuni Lake' (4130 chars)
-[15:53:14] Facts source: Wikipedia 'Dwarka' (18038 chars)
-[15:53:14] Short 2 (vanished, round 1): Ancient City of Dwarka (Wikipedia 'Dwarka')
-[15:53:17] Waiting 29s for openai/gpt-oss-120b token budget
-[15:53:49] Short script (Ancient City of Dwarka): no loop ending - writing again
-[15:53:52] Waiting 38s for openai/gpt-oss-120b token budget
-[15:54:33] Short script (Ancient City of Dwarka): main claim not found in the facts - writing again
-[15:54:36] Waiting 38s for openai/gpt-oss-120b token budget
-[15:55:16] Short script (Ancient City of Dwarka): main claim not found in the facts - writing again
-[15:55:16] Short (vanished) failed: no usable Short script for Ancient City of Dwarka
-[15:55:16] Wikipedia facts failed: 'query'
-[15:55:16] Wikipedia facts failed: 'query'
-[15:55:17] Facts source: Wikipedia 'List of United States federal prisons' (4055 chars)
-[15:55:17] Short 2 (on_this_day, round 1): List of United States federal prisons (Wikipedia 'List of United States federal prisons')
-[15:55:19] Waiting 38s for openai/gpt-oss-120b token budget
-[15:56:02] Waiting 31s for openai/gpt-oss-120b token budget
-[15:56:34] Fact fix line 0: Alcatraz was never a federal prison; it was a U.S. military fort turned federal penitentiary in 1934, not part of the BO
-[15:56:34] Fact fix line 1: Describes Alcatraz as “the notorious rock” but the source facts discuss USP facilities, not Alcatraz.
-[15:56:34] Fact fix line 2: Escape difficulty is dramatized; source facts do not address Alcatraz’s geography.
-[15:56:34] Fact fix line 3: Exact arrival month and reputation are not supported by source facts.
-[15:56:34] Fact fix line 4: Specific early‑year escape attempts are not documented in the source facts.
-[15:56:34] Fact fix line 5: The 1962 escape is not mentioned in the source facts and is presented as fact.
-[15:56:34] Fact check: 6 line(s) corrected (95 -> 106 words)
-[15:56:38] Title not backed by the facts: 'The Rock That Became a Federal Fortress' (Title implies a rock became a federal prison, which is not mentioned in the facts.)
-[15:56:41] Title not backed by the facts: 'What Rock Became a Federal Prison?' (The title implies a rock became a federal prison, which is not mentioned in the source facts.)
-[15:56:45] Title not backed by the facts: 'Did a Rock Ever Become a Federal Prison?' (The title claims a rock became a federal prison, which the source facts never mention.)
-[15:56:48] Title not backed by the facts: 'Did Any Facility Ever Switch From Prison to Something Else?' (Title implies a prison became a non‑prison use, which the facts do not mention.)
-[15:56:48] Short (on_this_day) failed: title could not be backed by the facts - not uploading: 'Did Any Federal Prison Ever Change Its Security Level?'
-[15:56:51] Waiting 33s for openai/gpt-oss-120b token budget
-[15:57:26] Facts source: Wikipedia 'Courrières mine disaster' (7336 chars)
-[15:57:26] Short 2 (strange_accident, round 2): Courrières Mine Disaster (Wikipedia 'Courrières mine disaster')
-[15:57:28] Waiting 29s for openai/gpt-oss-120b token budget
-[15:58:02] Waiting 29s for openai/gpt-oss-120b token budget
-[15:58:34] Fact fix line 2: invented detail about debris scattering to villages
-[15:58:34] Fact check: 1 line(s) corrected (82 -> 83 words)
-[15:58:37] Title not backed by the facts: 'The Day Darkness Swallowed Courrières' (Title implies darkness caused the disaster, which is not stated in the facts)
-[15:58:40] Title backed by the facts after rewriting: 'The Day a Coal‑Dust Explosion Darkened Courrières'
-[15:58:49] Real evidence on scene 2: Courrières mine disaster , the tenth march 1906
-[15:58:49] Real evidence shots: 1 (of 5 free photos in the article)
-[15:58:51] Visuals 1/7
-[15:59:17] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
-[15:59:17] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
-[16:02:47] Short ready: short1.mp4 (37.9s, 7 lines, 'The Day a Coal‑Dust Explosion Darkened Courrières')
-[16:02:48] Facts source: Wikipedia 'Mona Lisa' (33718 chars)
-[16:02:48] Short 3 (hidden_truth, round 2): Mona Lisa's Hidden Sketch (Wikipedia 'Mona Lisa')
-[16:02:50] Waiting 23s for openai/gpt-oss-120b token budget
-[16:03:16] Short script (Mona Lisa's Hidden Sketch): no loop ending - writing again
-[16:03:19] Waiting 23s for openai/gpt-oss-120b token budget
-[16:03:45] Short script (Mona Lisa's Hidden Sketch): no loop ending - writing again
-[16:03:48] Waiting 34s for openai/gpt-oss-120b token budget
-[16:04:27] Waiting 36s for openai/gpt-oss-120b token budget
-[16:05:05] Fact fix line 0: Incorrect year; the hidden sketch was discovered in the 21st century, not 1913.
-[16:05:05] Fact fix line 2: The description of the underlying figure is inaccurate; sources say the sitter looks to the side, not a "mysterious youn
-[16:05:05] Fact check: 2 line(s) corrected (83 -> 83 words)
-[16:05:09] Title not backed by the facts: 'The Secret Sketch Beneath' (Title claims a secret sketch beneath the Mona Lisa, but facts only mention an existing Raphael sketch, not a hidden one.)
-[16:05:12] Title backed by the facts after rewriting: 'What Does Raphael's Sketch Reveal?'
-[16:05:21] Real evidence on scene 5: Monalisa uffizi
-[16:05:21] Real evidence on scene 2: Sketch of the Mona Lisa by Raphael
-[16:05:21] Real evidence shots: 2 (of 19 free photos in the article)
-[16:05:23] Visuals 1/6
-[16:05:30] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
-[16:05:30] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
-[16:07:58] Short ready: short2.mp4 (35.9s, 6 lines, 'What Does Raphael's Sketch Reveal?')
-[16:07:59] Shorts ready: 3
-[16:08:00] Short upload failed: HTTP Error 400: Bad Request
-[16:08:01] Uploaded https://youtu.be/-mOLz4Gw1nY (private, publishes 2027-01-01T21:00:00Z)
-[16:08:01] Short 'The Day a Coal‑Dust Explosion Darkened Courrières' goes public 2027-01-01T21:00:00Z (21:00 UK time)
-[16:08:03] Uploaded https://youtu.be/S9b2qBIDaRk (private, publishes 2027-01-02T00:30:00Z)
-[16:08:03] Short 'What Does Raphael's Sketch Reveal?' goes public 2027-01-02T00:30:00Z (00:30 UK time)
-[16:08:05] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
+[14:23:06] Shorts-only day - documentaries are made on Monday, Thursday
+[14:23:17] Music: track.mp3 ['Music: "Unseen Horrors" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/']
+[14:23:22] AI writers: groq:gpt-oss-120b, groq:gpt-oss-20b, groq:qwen3.8-27b, cloudflare:llama-3.3-70b-instruct-fp8-fast, cloudflare:llama-4-scout-17b-16e-instruct, cloudflare:mistral-small-3.1-24b-instruct
+[14:23:23] AI writer ok: groq openai/gpt-oss-120b
+[14:23:23] Facts source: Wikipedia 'USS Maine (1890)' (50893 chars)
+[14:23:23] Short 1 (one_night, round 1): USS Maine Explosion Night (Wikipedia 'USS Maine (1890)')
+[14:23:28] Short script (USS Maine Explosion Night): no loop ending - writing again
+[14:23:31] Waiting 35s for openai/gpt-oss-120b token budget
+[14:24:08] Short script (USS Maine Explosion Night): main claim not found in the facts - writing again
+[14:24:11] Waiting 40s for openai/gpt-oss-120b token budget
+[14:24:57] Waiting 23s for openai/gpt-oss-120b token budget
+[14:25:21] Fact check: 0 line(s) corrected (86 -> 86 words)
+[14:25:24] Waiting 41s for openai/gpt-oss-120b token budget
+[14:26:05] Made-up quote removed in line 4: The Navy board blamed an external mine, sparking ‘Remember the Maine!’
+[14:26:19] Real evidence on scene 4: USS Maine  Monument Columbus Circle NYC
+[14:26:19] Real evidence on scene 1: USS Maine ACR- in Havana harbor before explosion
+[14:26:19] Real evidence shots: 2 (of 30 free photos in the article)
+[14:26:22] Visuals 1/7
+[14:26:36] Scene 6: AI picture has fake writing in it - making a new one
+[14:26:38] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 5, other pictures 0 (AI-made 5)
+[14:26:38] AI-made realistic pictures in the video: 5 scene(s) -> synthetic-content label ON
+[14:29:36] Short ready: short0.mp4 (44.1s, 7 lines, 'What Ignited the Havana Blast?')
+[14:29:38] Facts source: Wikipedia 'Angikuni Lake' (4130 chars)
+[14:29:38] Facts source: Wikipedia 'Cahokia' (39151 chars)
+[14:29:38] Short 2 (vanished, round 1): The Lost City of Cahokia (Wikipedia 'Cahokia')
+[14:29:40] Waiting 20s for openai/gpt-oss-120b token budget
+[14:30:03] Short script (The Lost City of Cahokia): main claim not found in the facts - writing again
+[14:30:06] Waiting 36s for openai/gpt-oss-120b token budget
+[14:30:44] Short script (The Lost City of Cahokia): main claim not found in the facts - writing again
+[14:30:47] Waiting 22s for openai/gpt-oss-120b token budget
+[14:31:12] Short script (The Lost City of Cahokia): main claim not found in the facts - writing again
+[14:31:12] Short (vanished) failed: no usable Short script for The Lost City of Cahokia
+[14:31:13] Facts source: Wikipedia 'Peter Sutcliffe' (63362 chars)
+[14:31:13] Short 2 (on_this_day, round 1): Peter Sutcliffe (Wikipedia 'Peter Sutcliffe')
+[14:31:15] Waiting 37s for openai/gpt-oss-120b token budget
+[14:31:57] Waiting 35s for openai/gpt-oss-120b token budget
+[14:32:34] Fact fix line 2: invented evidence of hammer and bloody jacket not supported by facts
+[14:32:34] Fact check: 1 line(s) corrected (94 -> 94 words)
+[14:32:38] Title not backed by the facts: 'Why the Hunt Ended on Jan 2' (Title claims a specific date (Jan 2) not mentioned in facts)
+[14:32:41] Title not backed by the facts: 'Why Did the Hunt End in January 1981?' (Title implies a reason for the hunt ending, which the facts do not provide)
+[14:32:44] Waiting 40s for openai/gpt-oss-120b token budget
+[14:33:28] Title proof found in the article: 'On 2 January 1981, Sutcliffe was stopped by police with 24-year-old prostitute Olivia Reivers in the driveway of Light T'
+[14:33:28] Title backed by the facts after rewriting: 'What Ended the Yorkshire Ripper Hunt in Jan 1981?'
+[14:33:37] Real evidence on scene 1: Millgarth Police Station in Leeds
+[14:33:37] Real evidence shots: 1 (of 1 free photos in the article)
+[14:33:40] Visuals 1/7
+[14:33:54] Visuals for 7/7 scenes - historical film 0, stock video 0, archive photos 1, AI pictures from the script 6, other pictures 0 (AI-made 6)
+[14:33:54] AI-made realistic pictures in the video: 6 scene(s) -> synthetic-content label ON
+[14:36:19] Short ready: short1.mp4 (36.1s, 7 lines, 'What Ended the Yorkshire Ripper Hunt in Jan 1981?')
+[14:36:20] Facts source: Wikipedia 'Boeing B-50 Superfortress' (19216 chars)
+[14:36:20] Short 3 (strange_accident, round 1): The 1945 B-29 Fireball Crash (Wikipedia 'Boeing B-50 Superfortress')
+[14:36:25] Short script (The 1945 B-29 Fireball Crash): main claim not found in the facts - writing again
+[14:36:28] Waiting 35s for openai/gpt-oss-120b token budget
+[14:37:11] Waiting 56s for openai/gpt-oss-120b token budget
+[14:38:09] Fact fix line 1: invented takeoff detail
+[14:38:09] Fact check: 1 line(s) corrected (72 -> 72 words)
+[14:38:20] Title proof found in the article: 'These tanker and hurricane-hunter variants were retired in March 1965 after metal fatigue and corrosion were found in th'
+[14:38:28] Real evidence on scene 2: c/n 16127. Full US military serial 49-0351. One
+[14:38:28] Real evidence on scene 5: Boeing WB-50D WRS BWD
+[14:38:28] Real evidence shots: 2 (of 12 free photos in the article)
+[14:38:31] Visuals 1/6
+[14:38:48] Visuals for 6/6 scenes - historical film 0, stock video 0, archive photos 2, AI pictures from the script 4, other pictures 0 (AI-made 4)
+[14:38:48] AI-made realistic pictures in the video: 4 scene(s) -> synthetic-content label ON
+[14:40:56] Short ready: short2.mp4 (36.0s, 6 lines, 'The Crash That Ended the B‑50 Era')
+[14:40:57] Shorts ready: 3
+[14:41:00] Uploaded https://youtu.be/lzjBvJCiw1c (private, publishes 2027-01-02T17:30:00Z)
+[14:41:00] Short 'What Ignited the Havana Blast?' goes public 2027-01-02T17:30:00Z (17:30 UK time)
+[14:41:02] Uploaded https://youtu.be/s7CmvcJfPmI (private, publishes 2027-01-02T21:00:00Z)
+[14:41:02] Short 'What Ended the Yorkshire Ripper Hunt in Jan 1981?' goes public 2027-01-02T21:00:00Z (21:00 UK time)
+[14:41:04] Uploaded https://youtu.be/XPfA9jZ4Ty4 (private, publishes 2027-01-03T00:30:00Z)
+[14:41:04] Short 'The Crash That Ended the B‑50 Era' goes public 2027-01-03T00:30:00Z (00:30 UK time)
+[14:41:08] Old videos' audio language set to 'en': 0 changed, 0 left for the next runs
